@@ -200,8 +200,8 @@ final class verifier_test extends \basic_testcase {
      * Command names and unknown assertion types.
      */
     public function test_commands_and_unknown_type(): void {
-        $this->assertSame(['grep', 'sort', 'uniq', 'ls', 'cd'],
-            verifier::command_names('grep 404 log | sort | uniq -c > x && LC_ALL=C ls; cd ..'));
+        $names = verifier::command_names('grep 404 log | sort | uniq -c > x && LC_ALL=C ls; cd ..');
+        $this->assertSame(['grep', 'sort', 'uniq', 'ls', 'cd'], $names);
         $f = self::fixture('logs-correct');
         $result = verifier::verify(json_encode($f['snapshot']), [['type' => 'rm_rf_root', 'weight' => 1]], $f['clock']);
         $this->assertSame(0.0, $result['fraction']);

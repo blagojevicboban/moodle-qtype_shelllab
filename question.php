@@ -113,8 +113,8 @@ class qtype_shelllab_question extends question_graded_automatically {
             return '';
         }
         $snapshot = $response['snapshot'] ?? '';
-        return get_string(is_string($snapshot) && strlen($snapshot) > verifier::MAX_BYTES ? 'error_toolarge' : 'pleaseuseterminal',
-            'qtype_shelllab');
+        $key = is_string($snapshot) && strlen($snapshot) > verifier::MAX_BYTES ? 'error_toolarge' : 'pleaseuseterminal';
+        return get_string($key, 'qtype_shelllab');
     }
 
     /**
