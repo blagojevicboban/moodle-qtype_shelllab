@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.2.0 (2026120301), 2026-12-03
+
+- The attempt uses the new terminal of filter_shelllab 0.2.0 (colours, Tab completion, Ctrl+R, file tree, nano).
+- The saved answer also carries the edits made in nano; reopening an attempt replays the commands and the edits to the
+  same state.
+- Requires filter_shelllab 0.2.0.
+
+## 0.1.0 (2026120300), 2026-12-03
+
+- Phase 0 scaffold of qtype_shelllab: version, language strings (en, sr_lt, sr_cr), privacy provider and CI.
+- Automatic grading: the attempt saves a snapshot of the final state, the server verifier checks its integrity (Git
+  object ids, refs, virtual clock against the command history) and grades the assertions like the browser grader.

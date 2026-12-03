@@ -1,0 +1,536 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Server side verifier of ShellLab snapshots.
+ *
+ * @package    qtype_shelllab
+ * @copyright  2026 Boban Blagojević
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+namespace qtype_shelllab\local;
+
+/**
+ * Checks a snapshot (files, Git repositories, command history) against the assertions of a question.
+ *
+ * The PHP twin of filter_shelllab/grader; both are tested on tests/fixtures/grading.json. Before the assertions it
+ * checks the structure and size of the snapshot, recomputes the SHA-1 id of every Git object and checks that new
+ * commits fit the command history and the virtual clock. The server does not run the commands again.
+ *
+ * @package    qtype_shelllab
+ * @copyright  2026 Boban Blagojević
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class verifier {
+    /** @var int Largest snapshot in bytes (the same limit as filter_shelllab/snapshot). */
+    public const MAX_BYTES = 262144;
+
+    /** @var int Seconds the virtual clock moves for every command line. */
+    public const CLOCK_STEP = 60;
+
+    /** @var string A command line that can create commits. */
+    public const COMMIT_COMMANDS = '/\bgit\b.*\b(commit|merge|revert|cherry-pick|rebase|pull|stash)\b/';
+
+    /** @var string[] Known assertion types. */
+    public const TYPES = ['file_exists', 'dir_exists', 'file_not_exists', 'file_content_equals', 'file_content_regex',
+        'file_mode', 'file_owner', 'symlink_target', 'cwd_equals', 'command_used', 'command_not_used', 'max_commands',
+        'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
+        'git_clean_working_tree', 'git_merged_into', 'git_tag_exists'];
+
+    /**
+     * Verify and grade a snapshot.
+     *
+     * @param string $json the snapshot sent by the attempt
+     * @param array $assertions checks of the question
+     * @param int $startclock the virtual clock of the scenario (earliest possible start of the student)
+     * @return array ['fraction' => float, 'results' => array, 'error' => string|null]
+     */
+    public static function verify(string $json, array $assertions, int $startclock): array {
+        $error = self::validate($json, $startclock, $snap);
+        if ($error !== null) {
+            return ['fraction' => 0.0, 'results' => [], 'error' => $error];
+        }
+        return self::grade($snap, $assertions) + ['error' => null];
+    }
+
+    /**
+     * Check size, structure, Git object ids and the history; returns the error key or null.
+     *
+     * @param string $json
+     * @param int $startclock
+     * @param array|null $snap the decoded snapshot (output)
+     * @return string|null toolarge, invalid, integrity or history
+     */
+    public static function validate(string $json, int $startclock, ?array &$snap = null): ?string {
+        if (strlen($json) > self::MAX_BYTES) {
+            return 'toolarge';
+        }
+        $snap = json_decode($json, true);
+        if (is_array($snap) && !empty($snap['toolarge'])) {
+            // The attempt marks a snapshot it could not send because of the size limit.
+            return 'toolarge';
+        }
+        if (
+            !is_array($snap) || ($snap['schema'] ?? '') !== 'shelllab-snapshot-v1' || !is_array($snap['files'] ?? null)
+                || !is_array($snap['repos'] ?? null) || !is_array($snap['history'] ?? null)
+                || !is_string($snap['cwd'] ?? null)
+        ) {
+            return 'invalid';
+        }
+        foreach ($snap['history'] as $line) {
+            if (!is_string($line)) {
+                return 'invalid';
+            }
+        }
+        foreach ($snap['files'] as $path => $file) {
+            if (
+                !is_string($path) || !is_array($file) || !in_array($file['type'] ?? '', ['file', 'dir', 'link'], true)
+                    || !is_string($file['mode'] ?? null)
+                    || ($file['type'] === 'file' && !is_string($file['content'] ?? null))
+                    || ($file['type'] === 'link' && !is_string($file['target'] ?? null))
+            ) {
+                return 'invalid';
+            }
+        }
+        foreach ($snap['repos'] as $repo) {
+            if (!is_array($repo) || !self::repo_is_consistent($repo)) {
+                return 'integrity';
+            }
+        }
+        // The clock moves 60 s for every command line, starting at the scenario's clock or later.
+        $start = $snap['startClock'] ?? null;
+        $clock = $snap['clock'] ?? null;
+        if (
+            !is_int($start) || !is_int($clock) || $start < $startclock
+                || $clock !== $start + self::CLOCK_STEP * count($snap['history'])
+        ) {
+            return 'history';
+        }
+        // A commit made by the student must carry the time of a command line that ran git.
+        foreach ($snap['repos'] as $repo) {
+            foreach ($repo['objects'] as $obj) {
+                if ($obj['type'] !== 'commit') {
+                    continue;
+                }
+                $t = $obj['committer']['time'];
+                if ($t <= $start) {
+                    continue;
+                }
+                $k = intdiv($t - $start, self::CLOCK_STEP);
+                if (
+                    ($t - $start) % self::CLOCK_STEP !== 0 || $k < 1 || $k > count($snap['history'])
+                        || !preg_match(self::COMMIT_COMMANDS, $snap['history'][$k - 1])
+                ) {
+                    return 'history';
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Recompute every object id of a repository and check that all references point to objects of the right type.
+     *
+     * @param array $repo
+     * @return bool
+     */
+    public static function repo_is_consistent(array $repo): bool {
+        $objects = $repo['objects'] ?? null;
+        if (
+            !is_array($objects) || !is_array($repo['refs'] ?? null) || !is_array($repo['index'] ?? null)
+                || !is_string($repo['root'] ?? null) || !is_array($repo['head'] ?? null)
+        ) {
+            return false;
+        }
+        $typeof = function ($id) use ($objects) {
+            return is_string($id) && isset($objects[$id]['type']) ? $objects[$id]['type'] : null;
+        };
+        foreach ($objects as $id => $obj) {
+            if (!is_string($id) || !preg_match('/^[0-9a-f]{40}$/', $id) || !is_array($obj)) {
+                return false;
+            }
+            $body = self::object_body($obj);
+            if ($body === null || sha1($obj['type'] . ' ' . strlen($body) . "\0" . $body) !== $id) {
+                return false;
+            }
+            if ($obj['type'] === 'tree') {
+                foreach ($obj['entries'] as $e) {
+                    $want = $e['mode'] === '40000' ? 'tree' : 'blob';
+                    if ($typeof($e['hash']) !== $want) {
+                        return false;
+                    }
+                }
+            } else if ($obj['type'] === 'commit') {
+                if ($typeof($obj['tree']) !== 'tree') {
+                    return false;
+                }
+                foreach ($obj['parents'] as $p) {
+                    if ($typeof($p) !== 'commit') {
+                        return false;
+                    }
+                }
+            }
+        }
+        foreach ($repo['refs'] as $name => $id) {
+            if (!is_string($name) || $typeof($id) !== 'commit') {
+                return false;
+            }
+        }
+        if (isset($repo['head']['detached']) && $typeof($repo['head']['detached']) !== 'commit') {
+            return false;
+        }
+        foreach ($repo['index'] as $entry) {
+            if (!is_array($entry)) {
+                return false;
+            }
+            if (!isset($entry['conflict']) && $typeof($entry['hash'] ?? null) !== 'blob') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The serialised body of a Git object, as git hashes it, or null when the object is malformed.
+     *
+     * @param array $obj
+     * @return string|null
+     */
+    public static function object_body(array $obj): ?string {
+        switch ($obj['type'] ?? '') {
+            case 'blob':
+                return is_string($obj['content'] ?? null) ? $obj['content'] : null;
+            case 'tree':
+                if (!is_array($obj['entries'] ?? null)) {
+                    return null;
+                }
+                $body = '';
+                foreach ($obj['entries'] as $e) {
+                    if (
+                        !is_array($e) || !in_array($e['mode'] ?? '', ['40000', '100644', '100755', '120000'], true)
+                            || !is_string($e['name'] ?? null) || $e['name'] === '' || strpos($e['name'], '/') !== false
+                            || !preg_match('/^[0-9a-f]{40}$/', $e['hash'] ?? '')
+                    ) {
+                        return null;
+                    }
+                    $body .= $e['mode'] . ' ' . $e['name'] . "\0" . hex2bin($e['hash']);
+                }
+                return $body;
+            case 'commit':
+                if (
+                    !is_string($obj['tree'] ?? null) || !is_array($obj['parents'] ?? null) || !is_string($obj['message'] ?? null)
+                        || !self::valid_person($obj['author'] ?? null) || !self::valid_person($obj['committer'] ?? null)
+                ) {
+                    return null;
+                }
+                $person = function (array $p): string {
+                    return $p['name'] . ' <' . $p['email'] . '> ' . $p['time'] . ' ' . ($p['tz'] ?? '+0000');
+                };
+                $text = 'tree ' . $obj['tree'] . "\n";
+                foreach ($obj['parents'] as $parent) {
+                    $text .= 'parent ' . $parent . "\n";
+                }
+                return $text . 'author ' . $person($obj['author']) . "\ncommitter " . $person($obj['committer']) . "\n\n" .
+                    $obj['message'];
+            default:
+                return null;
+        }
+    }
+
+    /**
+     * Is this an author or committer?
+     *
+     * @param mixed $p
+     * @return bool
+     */
+    private static function valid_person($p): bool {
+        return is_array($p) && is_string($p['name'] ?? null) && is_string($p['email'] ?? null) && is_int($p['time'] ?? null);
+    }
+
+    /**
+     * Grade a valid snapshot.
+     *
+     * @param array $snap
+     * @param array $assertions
+     * @return array ['fraction' => float, 'results' => array of ['index', 'type', 'passed', 'weight']]
+     */
+    public static function grade(array $snap, array $assertions): array {
+        $results = [];
+        $total = 0.0;
+        $got = 0.0;
+        foreach (array_values($assertions) as $index => $a) {
+            $a = is_array($a) ? $a : [];
+            $type = $a['type'] ?? '';
+            $weight = (float)($a['weight'] ?? 1);
+            $weight = $weight > 0 ? $weight : 0.0;
+            $passed = in_array($type, self::TYPES, true) && self::check($snap, $a);
+            $results[] = ['index' => $index, 'type' => $type, 'passed' => $passed, 'weight' => $weight];
+            $total += $weight;
+            $got += $passed ? $weight : 0;
+        }
+        return ['fraction' => $total > 0 ? $got / $total : 0.0, 'results' => $results];
+    }
+
+    /**
+     * Normalise a path (no "." or "..", no trailing slash).
+     *
+     * @param string $path
+     * @return string
+     */
+    public static function norm(string $path): string {
+        $parts = [];
+        foreach (explode('/', $path) as $p) {
+            if ($p === '' || $p === '.') {
+                continue;
+            }
+            if ($p === '..') {
+                array_pop($parts);
+            } else {
+                $parts[] = $p;
+            }
+        }
+        return '/' . implode('/', $parts);
+    }
+
+    /**
+     * Names of the commands of a command line (first word of every pipeline part).
+     *
+     * @param string $line
+     * @return string[]
+     */
+    public static function command_names(string $line): array {
+        $names = [];
+        foreach (preg_split('/\|\||&&|[|;&\n]/', $line) as $part) {
+            $part = preg_replace('/^(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*/', '', trim($part));
+            $word = preg_split('/\s+/', $part)[0];
+            if ($word !== '') {
+                $names[] = $word;
+            }
+        }
+        return $names;
+    }
+
+    /**
+     * A JavaScript style pattern as a PCRE pattern.
+     *
+     * @param string $pattern
+     * @param string $flags
+     * @return string
+     */
+    private static function pcre(string $pattern, string $flags): string {
+        return '/' . str_replace('/', '\/', $pattern) . '/u' . $flags;
+    }
+
+    /**
+     * Commit id of a branch or HEAD.
+     *
+     * @param array $repo
+     * @param string|null $name
+     * @return string|null
+     */
+    private static function tip(array $repo, ?string $name): ?string {
+        if ($name === null || $name === '' || $name === 'HEAD') {
+            if (isset($repo['head']['detached'])) {
+                return $repo['head']['detached'];
+            }
+            return $repo['refs'][$repo['head']['ref'] ?? ''] ?? null;
+        }
+        return $repo['refs']['refs/heads/' . $name] ?? null;
+    }
+
+    /**
+     * Ancestors of a commit, itself included.
+     *
+     * @param array $repo
+     * @param string|null $id
+     * @return array id => true
+     */
+    private static function ancestors(array $repo, ?string $id): array {
+        $seen = [];
+        $stack = $id ? [$id] : [];
+        while ($stack) {
+            $c = array_pop($stack);
+            if (isset($seen[$c]) || ($repo['objects'][$c]['type'] ?? '') !== 'commit') {
+                continue;
+            }
+            $seen[$c] = true;
+            foreach ($repo['objects'][$c]['parents'] as $p) {
+                $stack[] = $p;
+            }
+        }
+        return $seen;
+    }
+
+    /**
+     * Files of a tree: path => blob id.
+     *
+     * @param array $repo
+     * @param string $treeid
+     * @param string $prefix
+     * @return array
+     */
+    private static function tree_files(array $repo, string $treeid, string $prefix = ''): array {
+        $out = [];
+        foreach ($repo['objects'][$treeid]['entries'] ?? [] as $e) {
+            if ($e['mode'] === '40000') {
+                $out += self::tree_files($repo, $e['hash'], $prefix . $e['name'] . '/');
+            } else {
+                $out[$prefix . $e['name']] = $e['hash'];
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Is the work tree identical to HEAD (nothing staged, changed or untracked)?
+     *
+     * @param array $snap
+     * @param array $repo
+     * @return bool
+     */
+    private static function clean_tree(array $snap, array $repo): bool {
+        if (!empty($repo['merge'])) {
+            return false;
+        }
+        $head = self::tip($repo, 'HEAD');
+        $committed = $head ? self::tree_files($repo, $repo['objects'][$head]['tree']) : [];
+        $index = $repo['index'];
+        $prefix = $repo['root'] === '/' ? '/' : $repo['root'] . '/';
+        $work = [];
+        foreach ($snap['files'] as $path => $f) {
+            if (strpos($path, $prefix) !== 0 || $f['type'] === 'dir') {
+                continue;
+            }
+            $rel = substr($path, strlen($prefix));
+            if ($rel === '.git' || strpos($rel, '.git/') === 0) {
+                continue;
+            }
+            $content = $f['type'] === 'link' ? $f['target'] : $f['content'];
+            $work[$rel] = sha1('blob ' . strlen($content) . "\0" . $content);
+        }
+        foreach (array_keys($committed + $index + $work) as $k) {
+            $i = $index[$k] ?? null;
+            if (
+                !$i || isset($i['conflict']) || ($i['hash'] ?? null) !== ($committed[$k] ?? null)
+                    || ($work[$k] ?? null) !== ($committed[$k] ?? null)
+            ) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Evaluate one assertion.
+     *
+     * @param array $snap
+     * @param array $a
+     * @return bool
+     */
+    public static function check(array $snap, array $a): bool {
+        $files = $snap['files'];
+        $f = isset($a['path']) && is_string($a['path']) ? ($files[self::norm($a['path'])] ?? null) : null;
+        $history = $snap['history'];
+        switch ($a['type']) {
+            case 'file_exists':
+                return $f !== null && $f['type'] === 'file';
+            case 'dir_exists':
+                return $f !== null && $f['type'] === 'dir';
+            case 'file_not_exists':
+                return $f === null;
+            case 'file_content_equals':
+                if ($f === null || $f['type'] !== 'file') {
+                    return false;
+                }
+                $expected = (string)($a['expected'] ?? '');
+                if (($a['trim'] ?? true) !== false) {
+                    return rtrim($f['content']) === rtrim($expected);
+                }
+                return $f['content'] === $expected;
+            case 'file_content_regex':
+                if ($f === null || $f['type'] !== 'file') {
+                    return false;
+                }
+                $flags = ($a['flags'] ?? '') === 'i' ? 'mi' : 'm';
+                $ok = @preg_match(self::pcre((string)($a['pattern'] ?? ''), $flags), $f['content']);
+                return $ok === 1;
+            case 'file_mode':
+                return $f !== null && octdec($f['mode']) === octdec((string)($a['expected'] ?? ''));
+            case 'file_owner':
+                return $f !== null && ($f['owner'] ?? null) === ($a['expected'] ?? null);
+            case 'symlink_target':
+                return $f !== null && $f['type'] === 'link' && $f['target'] === ($a['expected'] ?? null);
+            case 'cwd_equals':
+                return self::norm($snap['cwd']) === self::norm((string)($a['expected'] ?? '/'));
+            case 'command_used':
+            case 'command_not_used':
+                $used = false;
+                foreach ($history as $line) {
+                    if (isset($a['pattern']) && is_string($a['pattern'])) {
+                        $used = @preg_match(self::pcre($a['pattern'], ''), $line) === 1;
+                    } else {
+                        $used = in_array($a['command'] ?? null, self::command_names($line), true);
+                    }
+                    if ($used) {
+                        break;
+                    }
+                }
+                return $a['type'] === 'command_used' ? $used : !$used;
+            case 'max_commands':
+                return count($history) <= (int)($a['max'] ?? $a['expected'] ?? 0);
+            case 'last_exit_code':
+                return (int)($snap['status'] ?? 0) === (int)($a['expected'] ?? 0);
+        }
+        $repo = null;
+        if (isset($a['repo']) && is_string($a['repo'])) {
+            foreach ($snap['repos'] as $r) {
+                if ($r['root'] === self::norm($a['repo'])) {
+                    $repo = $r;
+                }
+            }
+        } else {
+            $repo = $snap['repos'][0] ?? null;
+        }
+        if ($repo === null) {
+            return false;
+        }
+        switch ($a['type']) {
+            case 'git_branch_exists':
+                return isset($repo['refs']['refs/heads/' . ($a['branch'] ?? '')]);
+            case 'git_tag_exists':
+                return isset($repo['refs']['refs/tags/' . ($a['tag'] ?? '')]);
+            case 'git_head_branch':
+                return ($repo['head']['ref'] ?? null) === 'refs/heads/' . ($a['branch'] ?? '');
+            case 'git_commit_count':
+                $n = count(self::ancestors($repo, self::tip($repo, $a['branch'] ?? null)));
+                if (isset($a['min']) || isset($a['max'])) {
+                    return $n >= (int)($a['min'] ?? 0) && (!isset($a['max']) || $n <= (int)$a['max']);
+                }
+                return $n === (int)($a['expected'] ?? -1);
+            case 'git_file_tracked':
+                $tip = self::tip($repo, $a['branch'] ?? null);
+                return $tip !== null && isset(self::tree_files($repo, $repo['objects'][$tip]['tree'])[(string)($a['file'] ?? '')]);
+            case 'git_clean_working_tree':
+                return self::clean_tree($snap, $repo);
+            case 'git_merged_into':
+                $from = self::tip($repo, $a['branch'] ?? '');
+                $into = self::tip($repo, $a['into'] ?? 'HEAD');
+                return $from !== null && $into !== null && isset(self::ancestors($repo, $into)[$from]);
+        }
+        return false;
+    }
+}

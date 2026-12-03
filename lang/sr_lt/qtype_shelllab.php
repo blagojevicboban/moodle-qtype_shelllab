@@ -1,0 +1,67 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Language strings for qtype_shelllab, language 'sr_lt'.
+ *
+ * @package    qtype_shelllab
+ * @copyright  2026 Boban Blagojević
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+$string['check_command_not_used'] = 'Komanda nije korišćena';
+$string['check_command_used'] = 'Korišćena komanda';
+$string['check_cwd_equals'] = 'Trenutni direktorijum';
+$string['check_dir_exists'] = 'Direktorijum postoji';
+$string['check_file_content_equals'] = 'Sadržaj fajla';
+$string['check_file_content_regex'] = 'Sadržaj fajla odgovara';
+$string['check_file_exists'] = 'Fajl postoji';
+$string['check_file_mode'] = 'Dozvole';
+$string['check_file_not_exists'] = 'Fajl ne postoji';
+$string['check_file_owner'] = 'Vlasnik';
+$string['check_git_branch_exists'] = 'Grana postoji';
+$string['check_git_clean_working_tree'] = 'Čist radni direktorijum';
+$string['check_git_commit_count'] = 'Broj commit-ova';
+$string['check_git_file_tracked'] = 'Fajl je u commit-u';
+$string['check_git_head_branch'] = 'Trenutna grana';
+$string['check_git_merged_into'] = 'Grana je spojena';
+$string['check_git_tag_exists'] = 'Tag postoji';
+$string['check_last_exit_code'] = 'Izlazni kod poslednje komande';
+$string['check_max_commands'] = 'Najviše ovoliko komandi';
+$string['check_symlink_target'] = 'Simbolička veza';
+$string['checkfailed'] = 'Nije urađeno';
+$string['checkpassed'] = 'Urađeno';
+$string['config'] = 'Scenario (shelllab-v1 JSON)';
+$string['config_help'] = 'Početni fajlovi, početna Git istorija, korisnik, radni direktorijum i provere (assertions) koje server proverava nad krajnjim stanjem. Vizuelni Test Builder dolazi u kasnijoj verziji.';
+$string['error_assertion'] = 'Provera broj {$a} ima nepoznat tip.';
+$string['error_config'] = 'Ovo nije shelllab-v1 scenario.';
+$string['error_noassertions'] = 'Dodaj bar jednu proveru (assertions).';
+$string['error_snapshot_history'] = 'Odgovor se ne slaže sa unetim komandama, pa nije ocenjen.';
+$string['error_snapshot_integrity'] = 'Git podaci odgovora su oštećeni, pa odgovor nije ocenjen.';
+$string['error_snapshot_invalid'] = 'Odgovor ne može da se pročita.';
+$string['error_snapshot_toolarge'] = 'Odgovor je veći od 256 KB, pa nije ocenjen.';
+$string['error_toolarge'] = 'Odgovor je veći od 256 KB. Obriši velike fajlove i pokušaj ponovo.';
+$string['noresponse'] = 'Nijedna komanda nije uneta.';
+$string['pleaseuseterminal'] = 'Reši zadatak u terminalu.';
+$string['pluginname'] = 'ShellLab';
+$string['pluginname_help'] = 'Učenik rešava zadatak u simuliranom Linux terminalu sa fajl-sistemom i Git-om. Server proverava krajnje stanje: fajlove, dozvole, grane i commit-ove.';
+$string['pluginname_link'] = 'question/type/shelllab';
+$string['pluginnameadding'] = 'Dodavanje ShellLab pitanja';
+$string['pluginnameediting'] = 'Uređivanje ShellLab pitanja';
+$string['pluginnamesummary'] = 'Linux i Git: učenik radi u simuliranom terminalu, a server proverava krajnje stanje fajlova i repozitorijuma.';
+$string['privacy:metadata'] = 'Tip pitanja ShellLab ne čuva lične podatke osim onih u sistemu pitanja.';
+$string['shelllabheader'] = 'ShellLab';
+$string['summary'] = 'Komande ({$a}):';

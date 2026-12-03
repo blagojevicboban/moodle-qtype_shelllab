@@ -1,0 +1,67 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Language strings for qtype_shelllab, language 'en'.
+ *
+ * @package    qtype_shelllab
+ * @copyright  2026 Boban Blagojević
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+$string['check_command_not_used'] = 'Command not used';
+$string['check_command_used'] = 'Command used';
+$string['check_cwd_equals'] = 'Current directory';
+$string['check_dir_exists'] = 'Directory exists';
+$string['check_file_content_equals'] = 'File content';
+$string['check_file_content_regex'] = 'File content matches';
+$string['check_file_exists'] = 'File exists';
+$string['check_file_mode'] = 'Permissions';
+$string['check_file_not_exists'] = 'File does not exist';
+$string['check_file_owner'] = 'Owner';
+$string['check_git_branch_exists'] = 'Branch exists';
+$string['check_git_clean_working_tree'] = 'Clean working tree';
+$string['check_git_commit_count'] = 'Number of commits';
+$string['check_git_file_tracked'] = 'File committed';
+$string['check_git_head_branch'] = 'Current branch';
+$string['check_git_merged_into'] = 'Branch merged';
+$string['check_git_tag_exists'] = 'Tag exists';
+$string['check_last_exit_code'] = 'Exit status of the last command';
+$string['check_max_commands'] = 'At most this many commands';
+$string['check_symlink_target'] = 'Symbolic link';
+$string['checkfailed'] = 'Not done';
+$string['checkpassed'] = 'Done';
+$string['config'] = 'Scenario (shelllab-v1 JSON)';
+$string['config_help'] = 'The starting files, the starting Git history, the user, the working directory and the checks (assertions) the server evaluates on the final state. The visual Test Builder comes in a later version.';
+$string['error_assertion'] = 'Check number {$a} has an unknown type.';
+$string['error_config'] = 'This is not a shelllab-v1 scenario.';
+$string['error_noassertions'] = 'Add at least one check (assertions).';
+$string['error_snapshot_history'] = 'The answer does not match the commands that were typed, so it was not graded.';
+$string['error_snapshot_integrity'] = 'The Git data of the answer is damaged, so it was not graded.';
+$string['error_snapshot_invalid'] = 'The answer could not be read.';
+$string['error_snapshot_toolarge'] = 'The answer is larger than 256 KB, so it was not graded.';
+$string['error_toolarge'] = 'The answer is larger than 256 KB. Remove large files and try again.';
+$string['noresponse'] = 'No commands typed.';
+$string['pleaseuseterminal'] = 'Please solve the task in the terminal.';
+$string['pluginname'] = 'ShellLab';
+$string['pluginname_help'] = 'The student solves a task in a simulated Linux terminal with a file system and Git. The server checks the final state: files, permissions, branches and commits.';
+$string['pluginname_link'] = 'question/type/shelllab';
+$string['pluginnameadding'] = 'Adding a ShellLab question';
+$string['pluginnameediting'] = 'Editing a ShellLab question';
+$string['pluginnamesummary'] = 'Linux and Git: the student works in a simulated terminal and the server checks the final state of files and repositories.';
+$string['privacy:metadata'] = 'The ShellLab question type does not store any personal data beyond the question engine.';
+$string['shelllabheader'] = 'ShellLab';
+$string['summary'] = '{$a} commands:';

@@ -1,0 +1,1971 @@
+[
+ {
+  "name": "logs-correct",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "file_exists",
+    "path": "/home/student/errors.txt",
+    "weight": 20
+   },
+   {
+    "type": "file_content_equals",
+    "path": "/home/student/errors.txt",
+    "expected": "404 /missing\n404 /old\n",
+    "weight": 50
+   },
+   {
+    "type": "file_mode",
+    "path": "/home/student/errors.txt",
+    "expected": "0600",
+    "weight": 30
+   },
+   {
+    "type": "command_used",
+    "command": "grep",
+    "weight": 0
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225720,
+   "history": [
+    "grep 404 logs/access.log > errors.txt",
+    "chmod 600 errors.txt"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/errors.txt": {
+     "type": "file",
+     "mode": "0600",
+     "owner": "student",
+     "group": "student",
+     "content": "404 /missing\n404 /old\n"
+    },
+    "/home/student/logs": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/logs/access.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "200 /index.html\n404 /missing\n500 /api/err\n404 /old\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": []
+  },
+  "expected": {
+   "fraction": 1,
+   "passed": [
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "logs-wrong-mode",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "file_exists",
+    "path": "/home/student/errors.txt",
+    "weight": 20
+   },
+   {
+    "type": "file_content_equals",
+    "path": "/home/student/errors.txt",
+    "expected": "404 /missing\n404 /old\n",
+    "weight": 50
+   },
+   {
+    "type": "file_mode",
+    "path": "/home/student/errors.txt",
+    "expected": "0600",
+    "weight": 30
+   },
+   {
+    "type": "command_used",
+    "command": "grep",
+    "weight": 0
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "grep 404 logs/access.log > errors.txt"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/errors.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "404 /missing\n404 /old\n"
+    },
+    "/home/student/logs": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/logs/access.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "200 /index.html\n404 /missing\n500 /api/err\n404 /old\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": []
+  },
+  "expected": {
+   "fraction": 0.7,
+   "passed": [
+    true,
+    true,
+    false,
+    true
+   ]
+  }
+ },
+ {
+  "name": "logs-wrong-content",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "file_exists",
+    "path": "/home/student/errors.txt",
+    "weight": 20
+   },
+   {
+    "type": "file_content_equals",
+    "path": "/home/student/errors.txt",
+    "expected": "404 /missing\n404 /old\n",
+    "weight": 50
+   },
+   {
+    "type": "file_mode",
+    "path": "/home/student/errors.txt",
+    "expected": "0600",
+    "weight": 30
+   },
+   {
+    "type": "command_used",
+    "command": "grep",
+    "weight": 0
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225720,
+   "history": [
+    "grep -v 200 logs/access.log > errors.txt",
+    "chmod 600 errors.txt"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/errors.txt": {
+     "type": "file",
+     "mode": "0600",
+     "owner": "student",
+     "group": "student",
+     "content": "404 /missing\n500 /api/err\n404 /old\n"
+    },
+    "/home/student/logs": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/logs/access.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "200 /index.html\n404 /missing\n500 /api/err\n404 /old\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": []
+  },
+  "expected": {
+   "fraction": 0.5,
+   "passed": [
+    true,
+    false,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "logs-nothing",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "file_exists",
+    "path": "/home/student/errors.txt",
+    "weight": 20
+   },
+   {
+    "type": "file_content_equals",
+    "path": "/home/student/errors.txt",
+    "expected": "404 /missing\n404 /old\n",
+    "weight": 50
+   },
+   {
+    "type": "file_mode",
+    "path": "/home/student/errors.txt",
+    "expected": "0600",
+    "weight": 30
+   },
+   {
+    "type": "command_used",
+    "command": "grep",
+    "weight": 0
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225600,
+   "history": [],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/logs": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/logs/access.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "200 /index.html\n404 /missing\n500 /api/err\n404 /old\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": []
+  },
+  "expected": {
+   "fraction": 0,
+   "passed": [
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "git-merged",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_merged_into",
+    "branch": "feature",
+    "into": "main",
+    "weight": 40
+   },
+   {
+    "type": "git_head_branch",
+    "branch": "main",
+    "weight": 10
+   },
+   {
+    "type": "git_file_tracked",
+    "file": "app.sh",
+    "weight": 20
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 20
+   },
+   {
+    "type": "git_branch_exists",
+    "branch": "feature",
+    "weight": 10
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/projekat",
+   "status": 0,
+   "startClock": 1767226260,
+   "clock": 1767226320,
+   "history": [
+    "git merge --no-edit feature"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/projekat": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/projekat/README.md": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "# Projekat\n"
+    },
+    "/home/student/projekat/app.sh": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "echo zdravo\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/projekat",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "67976e0c59f1cdfbfa89d879e25362aca18048eb",
+      "refs/heads/feature": "67976e0c59f1cdfbfa89d879e25362aca18048eb"
+     },
+     "objects": {
+      "4239d9b28774e73533126e9a328170d02435e49d": {
+       "type": "blob",
+       "content": "# Projekat\n"
+      },
+      "17e3e54c04bb00ac7910ce5546a6972c245933ee": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "README.md",
+         "hash": "4239d9b28774e73533126e9a328170d02435e49d"
+        }
+       ]
+      },
+      "5f5e339258b3a34a5c9a353d229d71b438a585dc": {
+       "type": "commit",
+       "tree": "17e3e54c04bb00ac7910ce5546a6972c245933ee",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Prvi commit\n"
+      },
+      "f922cae6ab2a7fa7af15392554bf629172647fb2": {
+       "type": "blob",
+       "content": "echo zdravo\n"
+      },
+      "9b83c3a7e28f346742a3bb947a287381da9b9f9e": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "README.md",
+         "hash": "4239d9b28774e73533126e9a328170d02435e49d"
+        },
+        {
+         "mode": "100644",
+         "name": "app.sh",
+         "hash": "f922cae6ab2a7fa7af15392554bf629172647fb2"
+        }
+       ]
+      },
+      "67976e0c59f1cdfbfa89d879e25362aca18048eb": {
+       "type": "commit",
+       "tree": "9b83c3a7e28f346742a3bb947a287381da9b9f9e",
+       "parents": [
+        "5f5e339258b3a34a5c9a353d229d71b438a585dc"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226200,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226200,
+        "tz": "+0000"
+       },
+       "message": "Dodata funkcija\n"
+      }
+     },
+     "index": {
+      "README.md": {
+       "hash": "4239d9b28774e73533126e9a328170d02435e49d",
+       "mode": "100644"
+      },
+      "app.sh": {
+       "hash": "f922cae6ab2a7fa7af15392554bf629172647fb2",
+       "mode": "100644"
+      }
+     },
+     "merge": null
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 1,
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "git-not-merged",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_merged_into",
+    "branch": "feature",
+    "into": "main",
+    "weight": 40
+   },
+   {
+    "type": "git_head_branch",
+    "branch": "main",
+    "weight": 10
+   },
+   {
+    "type": "git_file_tracked",
+    "file": "app.sh",
+    "weight": 20
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 20
+   },
+   {
+    "type": "git_branch_exists",
+    "branch": "feature",
+    "weight": 10
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/projekat",
+   "status": 0,
+   "startClock": 1767226260,
+   "clock": 1767226320,
+   "history": [
+    "git log --oneline --all"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/projekat": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/projekat/README.md": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "# Projekat\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/projekat",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "5f5e339258b3a34a5c9a353d229d71b438a585dc",
+      "refs/heads/feature": "67976e0c59f1cdfbfa89d879e25362aca18048eb"
+     },
+     "objects": {
+      "4239d9b28774e73533126e9a328170d02435e49d": {
+       "type": "blob",
+       "content": "# Projekat\n"
+      },
+      "17e3e54c04bb00ac7910ce5546a6972c245933ee": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "README.md",
+         "hash": "4239d9b28774e73533126e9a328170d02435e49d"
+        }
+       ]
+      },
+      "5f5e339258b3a34a5c9a353d229d71b438a585dc": {
+       "type": "commit",
+       "tree": "17e3e54c04bb00ac7910ce5546a6972c245933ee",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Prvi commit\n"
+      },
+      "f922cae6ab2a7fa7af15392554bf629172647fb2": {
+       "type": "blob",
+       "content": "echo zdravo\n"
+      },
+      "9b83c3a7e28f346742a3bb947a287381da9b9f9e": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "README.md",
+         "hash": "4239d9b28774e73533126e9a328170d02435e49d"
+        },
+        {
+         "mode": "100644",
+         "name": "app.sh",
+         "hash": "f922cae6ab2a7fa7af15392554bf629172647fb2"
+        }
+       ]
+      },
+      "67976e0c59f1cdfbfa89d879e25362aca18048eb": {
+       "type": "commit",
+       "tree": "9b83c3a7e28f346742a3bb947a287381da9b9f9e",
+       "parents": [
+        "5f5e339258b3a34a5c9a353d229d71b438a585dc"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226200,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226200,
+        "tz": "+0000"
+       },
+       "message": "Dodata funkcija\n"
+      }
+     },
+     "index": {
+      "README.md": {
+       "hash": "4239d9b28774e73533126e9a328170d02435e49d",
+       "mode": "100644"
+      }
+     },
+     "merge": null
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.4,
+   "passed": [
+    false,
+    true,
+    false,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "git-merged-dirty",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_merged_into",
+    "branch": "feature",
+    "into": "main",
+    "weight": 40
+   },
+   {
+    "type": "git_head_branch",
+    "branch": "main",
+    "weight": 10
+   },
+   {
+    "type": "git_file_tracked",
+    "file": "app.sh",
+    "weight": 20
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 20
+   },
+   {
+    "type": "git_branch_exists",
+    "branch": "feature",
+    "weight": 10
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/projekat",
+   "status": 0,
+   "startClock": 1767226260,
+   "clock": 1767226380,
+   "history": [
+    "git merge feature",
+    "echo tmp > notes.txt"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/projekat": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/projekat/README.md": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "# Projekat\n"
+    },
+    "/home/student/projekat/app.sh": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "echo zdravo\n"
+    },
+    "/home/student/projekat/notes.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "tmp\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/projekat",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "67976e0c59f1cdfbfa89d879e25362aca18048eb",
+      "refs/heads/feature": "67976e0c59f1cdfbfa89d879e25362aca18048eb"
+     },
+     "objects": {
+      "4239d9b28774e73533126e9a328170d02435e49d": {
+       "type": "blob",
+       "content": "# Projekat\n"
+      },
+      "17e3e54c04bb00ac7910ce5546a6972c245933ee": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "README.md",
+         "hash": "4239d9b28774e73533126e9a328170d02435e49d"
+        }
+       ]
+      },
+      "5f5e339258b3a34a5c9a353d229d71b438a585dc": {
+       "type": "commit",
+       "tree": "17e3e54c04bb00ac7910ce5546a6972c245933ee",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Prvi commit\n"
+      },
+      "f922cae6ab2a7fa7af15392554bf629172647fb2": {
+       "type": "blob",
+       "content": "echo zdravo\n"
+      },
+      "9b83c3a7e28f346742a3bb947a287381da9b9f9e": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "README.md",
+         "hash": "4239d9b28774e73533126e9a328170d02435e49d"
+        },
+        {
+         "mode": "100644",
+         "name": "app.sh",
+         "hash": "f922cae6ab2a7fa7af15392554bf629172647fb2"
+        }
+       ]
+      },
+      "67976e0c59f1cdfbfa89d879e25362aca18048eb": {
+       "type": "commit",
+       "tree": "9b83c3a7e28f346742a3bb947a287381da9b9f9e",
+       "parents": [
+        "5f5e339258b3a34a5c9a353d229d71b438a585dc"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226200,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226200,
+        "tz": "+0000"
+       },
+       "message": "Dodata funkcija\n"
+      }
+     },
+     "index": {
+      "README.md": {
+       "hash": "4239d9b28774e73533126e9a328170d02435e49d",
+       "mode": "100644"
+      },
+      "app.sh": {
+       "hash": "f922cae6ab2a7fa7af15392554bf629172647fb2",
+       "mode": "100644"
+      }
+     },
+     "merge": null
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.8,
+   "passed": [
+    true,
+    true,
+    true,
+    false,
+    true
+   ]
+  }
+ },
+ {
+  "name": "git-merged-on-feature",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_merged_into",
+    "branch": "feature",
+    "into": "main",
+    "weight": 40
+   },
+   {
+    "type": "git_head_branch",
+    "branch": "main",
+    "weight": 10
+   },
+   {
+    "type": "git_file_tracked",
+    "file": "app.sh",
+    "weight": 20
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 20
+   },
+   {
+    "type": "git_branch_exists",
+    "branch": "feature",
+    "weight": 10
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/projekat",
+   "status": 0,
+   "startClock": 1767226260,
+   "clock": 1767226380,
+   "history": [
+    "git switch feature",
+    "git merge main"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/projekat": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/projekat/README.md": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "# Projekat\n"
+    },
+    "/home/student/projekat/app.sh": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "echo zdravo\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/projekat",
+     "head": {
+      "ref": "refs/heads/feature"
+     },
+     "refs": {
+      "refs/heads/main": "5f5e339258b3a34a5c9a353d229d71b438a585dc",
+      "refs/heads/feature": "67976e0c59f1cdfbfa89d879e25362aca18048eb"
+     },
+     "objects": {
+      "4239d9b28774e73533126e9a328170d02435e49d": {
+       "type": "blob",
+       "content": "# Projekat\n"
+      },
+      "17e3e54c04bb00ac7910ce5546a6972c245933ee": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "README.md",
+         "hash": "4239d9b28774e73533126e9a328170d02435e49d"
+        }
+       ]
+      },
+      "5f5e339258b3a34a5c9a353d229d71b438a585dc": {
+       "type": "commit",
+       "tree": "17e3e54c04bb00ac7910ce5546a6972c245933ee",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Prvi commit\n"
+      },
+      "f922cae6ab2a7fa7af15392554bf629172647fb2": {
+       "type": "blob",
+       "content": "echo zdravo\n"
+      },
+      "9b83c3a7e28f346742a3bb947a287381da9b9f9e": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "README.md",
+         "hash": "4239d9b28774e73533126e9a328170d02435e49d"
+        },
+        {
+         "mode": "100644",
+         "name": "app.sh",
+         "hash": "f922cae6ab2a7fa7af15392554bf629172647fb2"
+        }
+       ]
+      },
+      "67976e0c59f1cdfbfa89d879e25362aca18048eb": {
+       "type": "commit",
+       "tree": "9b83c3a7e28f346742a3bb947a287381da9b9f9e",
+       "parents": [
+        "5f5e339258b3a34a5c9a353d229d71b438a585dc"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226200,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226200,
+        "tz": "+0000"
+       },
+       "message": "Dodata funkcija\n"
+      }
+     },
+     "index": {
+      "README.md": {
+       "hash": "4239d9b28774e73533126e9a328170d02435e49d",
+       "mode": "100644"
+      },
+      "app.sh": {
+       "hash": "f922cae6ab2a7fa7af15392554bf629172647fb2",
+       "mode": "100644"
+      }
+     },
+     "merge": null
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.5,
+   "passed": [
+    false,
+    false,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "conflict-resolved",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_merged_into",
+    "branch": "en",
+    "into": "main",
+    "weight": 1
+   },
+   {
+    "type": "git_commit_count",
+    "branch": "main",
+    "expected": 4,
+    "weight": 1
+   },
+   {
+    "type": "file_content_regex",
+    "path": "/home/student/repo/pozdrav.txt",
+    "pattern": "^zdravo svete / hello world$",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/repo",
+   "status": 0,
+   "startClock": 1767226440,
+   "clock": 1767226680,
+   "history": [
+    "git merge en",
+    "echo \"zdravo svete / hello world\" > pozdrav.txt",
+    "git add pozdrav.txt",
+    "git commit -m \"Spojeno\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/repo": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/repo/pozdrav.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "zdravo svete / hello world\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/repo",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "804f7aa399274eb95657d81a1c39a0ebfb5d6b36",
+      "refs/heads/en": "0d9bebf519bcd9159b1c9ac03641f36ac0d7b07d"
+     },
+     "objects": {
+      "f6de6ea006b1dc8b022291ec26eb451e1863e936": {
+       "type": "blob",
+       "content": "zdravo\n"
+      },
+      "cdde3cb6d16a17a5a9b714be2a16d0322bd28afb": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "pozdrav.txt",
+         "hash": "f6de6ea006b1dc8b022291ec26eb451e1863e936"
+        }
+       ]
+      },
+      "59b6e71f805b2faee410e1219a369bad53f287ed": {
+       "type": "commit",
+       "tree": "cdde3cb6d16a17a5a9b714be2a16d0322bd28afb",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "base\n"
+      },
+      "febc9ce387a679c968f518c698ac54531e3cdf05": {
+       "type": "blob",
+       "content": "zdravo svete\n"
+      },
+      "71982f0b1cdaeb614c0c2f5bab45c7a634d0ff19": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "pozdrav.txt",
+         "hash": "febc9ce387a679c968f518c698ac54531e3cdf05"
+        }
+       ]
+      },
+      "e80e3ffaf556284c3092db4f43fc8a90689915f5": {
+       "type": "commit",
+       "tree": "71982f0b1cdaeb614c0c2f5bab45c7a634d0ff19",
+       "parents": [
+        "59b6e71f805b2faee410e1219a369bad53f287ed"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226140,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226140,
+        "tz": "+0000"
+       },
+       "message": "srpski\n"
+      },
+      "3b18e512dba79e4c8300dd08aeb37f8e728b8dad": {
+       "type": "blob",
+       "content": "hello world\n"
+      },
+      "c0dbb6ff3278f2286d84bfc61b8e9682adb19b9e": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "pozdrav.txt",
+         "hash": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad"
+        }
+       ]
+      },
+      "0d9bebf519bcd9159b1c9ac03641f36ac0d7b07d": {
+       "type": "commit",
+       "tree": "c0dbb6ff3278f2286d84bfc61b8e9682adb19b9e",
+       "parents": [
+        "59b6e71f805b2faee410e1219a369bad53f287ed"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "message": "engleski\n"
+      },
+      "dadb4292438dc62fd4ed390d45a91db7977a320f": {
+       "type": "blob",
+       "content": "<<<<<<< HEAD\nzdravo svete\n=======\nhello world\n>>>>>>> en\n"
+      },
+      "3f6689d93bcea8b4458ca70163e8b91acc5e1ee8": {
+       "type": "blob",
+       "content": "zdravo svete / hello world\n"
+      },
+      "25cc1bd3419017da75d5a2aa965def9f3fd79506": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "pozdrav.txt",
+         "hash": "3f6689d93bcea8b4458ca70163e8b91acc5e1ee8"
+        }
+       ]
+      },
+      "804f7aa399274eb95657d81a1c39a0ebfb5d6b36": {
+       "type": "commit",
+       "tree": "25cc1bd3419017da75d5a2aa965def9f3fd79506",
+       "parents": [
+        "e80e3ffaf556284c3092db4f43fc8a90689915f5",
+        "0d9bebf519bcd9159b1c9ac03641f36ac0d7b07d"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226680,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226680,
+        "tz": "+0000"
+       },
+       "message": "Spojeno\n"
+      }
+     },
+     "index": {
+      "pozdrav.txt": {
+       "hash": "3f6689d93bcea8b4458ca70163e8b91acc5e1ee8",
+       "mode": "100644"
+      }
+     },
+     "merge": null
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 1,
+   "passed": [
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "conflict-unresolved",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_merged_into",
+    "branch": "en",
+    "into": "main",
+    "weight": 1
+   },
+   {
+    "type": "git_commit_count",
+    "branch": "main",
+    "expected": 4,
+    "weight": 1
+   },
+   {
+    "type": "file_content_regex",
+    "path": "/home/student/repo/pozdrav.txt",
+    "pattern": "^zdravo svete / hello world$",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/repo",
+   "status": 1,
+   "startClock": 1767226440,
+   "clock": 1767226500,
+   "history": [
+    "git merge en"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/repo": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/repo/pozdrav.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "<<<<<<< HEAD\nzdravo svete\n=======\nhello world\n>>>>>>> en\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/repo",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "e80e3ffaf556284c3092db4f43fc8a90689915f5",
+      "refs/heads/en": "0d9bebf519bcd9159b1c9ac03641f36ac0d7b07d"
+     },
+     "objects": {
+      "f6de6ea006b1dc8b022291ec26eb451e1863e936": {
+       "type": "blob",
+       "content": "zdravo\n"
+      },
+      "cdde3cb6d16a17a5a9b714be2a16d0322bd28afb": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "pozdrav.txt",
+         "hash": "f6de6ea006b1dc8b022291ec26eb451e1863e936"
+        }
+       ]
+      },
+      "59b6e71f805b2faee410e1219a369bad53f287ed": {
+       "type": "commit",
+       "tree": "cdde3cb6d16a17a5a9b714be2a16d0322bd28afb",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "base\n"
+      },
+      "febc9ce387a679c968f518c698ac54531e3cdf05": {
+       "type": "blob",
+       "content": "zdravo svete\n"
+      },
+      "71982f0b1cdaeb614c0c2f5bab45c7a634d0ff19": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "pozdrav.txt",
+         "hash": "febc9ce387a679c968f518c698ac54531e3cdf05"
+        }
+       ]
+      },
+      "e80e3ffaf556284c3092db4f43fc8a90689915f5": {
+       "type": "commit",
+       "tree": "71982f0b1cdaeb614c0c2f5bab45c7a634d0ff19",
+       "parents": [
+        "59b6e71f805b2faee410e1219a369bad53f287ed"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226140,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226140,
+        "tz": "+0000"
+       },
+       "message": "srpski\n"
+      },
+      "3b18e512dba79e4c8300dd08aeb37f8e728b8dad": {
+       "type": "blob",
+       "content": "hello world\n"
+      },
+      "c0dbb6ff3278f2286d84bfc61b8e9682adb19b9e": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "pozdrav.txt",
+         "hash": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad"
+        }
+       ]
+      },
+      "0d9bebf519bcd9159b1c9ac03641f36ac0d7b07d": {
+       "type": "commit",
+       "tree": "c0dbb6ff3278f2286d84bfc61b8e9682adb19b9e",
+       "parents": [
+        "59b6e71f805b2faee410e1219a369bad53f287ed"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "message": "engleski\n"
+      },
+      "dadb4292438dc62fd4ed390d45a91db7977a320f": {
+       "type": "blob",
+       "content": "<<<<<<< HEAD\nzdravo svete\n=======\nhello world\n>>>>>>> en\n"
+      }
+     },
+     "index": {
+      "pozdrav.txt": {
+       "conflict": {
+        "kind": "UU",
+        "base": {
+         "hash": "f6de6ea006b1dc8b022291ec26eb451e1863e936",
+         "mode": "100644"
+        },
+        "ours": {
+         "hash": "febc9ce387a679c968f518c698ac54531e3cdf05",
+         "mode": "100644"
+        },
+        "theirs": {
+         "hash": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad",
+         "mode": "100644"
+        }
+       }
+      }
+     },
+     "merge": {
+      "head": "0d9bebf519bcd9159b1c9ac03641f36ac0d7b07d",
+      "message": "Merge branch 'en'\n"
+     }
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0,
+   "passed": [
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "conflict-markers-committed",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_merged_into",
+    "branch": "en",
+    "into": "main",
+    "weight": 1
+   },
+   {
+    "type": "git_commit_count",
+    "branch": "main",
+    "expected": 4,
+    "weight": 1
+   },
+   {
+    "type": "file_content_regex",
+    "path": "/home/student/repo/pozdrav.txt",
+    "pattern": "^zdravo svete / hello world$",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/repo",
+   "status": 0,
+   "startClock": 1767226440,
+   "clock": 1767226620,
+   "history": [
+    "git merge en",
+    "git add .",
+    "git commit -m \"Spojeno\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/repo": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/repo/pozdrav.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "<<<<<<< HEAD\nzdravo svete\n=======\nhello world\n>>>>>>> en\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/repo",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "bddd11bb7242bf94c0dd1121aac73c2e1fea66f6",
+      "refs/heads/en": "0d9bebf519bcd9159b1c9ac03641f36ac0d7b07d"
+     },
+     "objects": {
+      "f6de6ea006b1dc8b022291ec26eb451e1863e936": {
+       "type": "blob",
+       "content": "zdravo\n"
+      },
+      "cdde3cb6d16a17a5a9b714be2a16d0322bd28afb": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "pozdrav.txt",
+         "hash": "f6de6ea006b1dc8b022291ec26eb451e1863e936"
+        }
+       ]
+      },
+      "59b6e71f805b2faee410e1219a369bad53f287ed": {
+       "type": "commit",
+       "tree": "cdde3cb6d16a17a5a9b714be2a16d0322bd28afb",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "base\n"
+      },
+      "febc9ce387a679c968f518c698ac54531e3cdf05": {
+       "type": "blob",
+       "content": "zdravo svete\n"
+      },
+      "71982f0b1cdaeb614c0c2f5bab45c7a634d0ff19": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "pozdrav.txt",
+         "hash": "febc9ce387a679c968f518c698ac54531e3cdf05"
+        }
+       ]
+      },
+      "e80e3ffaf556284c3092db4f43fc8a90689915f5": {
+       "type": "commit",
+       "tree": "71982f0b1cdaeb614c0c2f5bab45c7a634d0ff19",
+       "parents": [
+        "59b6e71f805b2faee410e1219a369bad53f287ed"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226140,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226140,
+        "tz": "+0000"
+       },
+       "message": "srpski\n"
+      },
+      "3b18e512dba79e4c8300dd08aeb37f8e728b8dad": {
+       "type": "blob",
+       "content": "hello world\n"
+      },
+      "c0dbb6ff3278f2286d84bfc61b8e9682adb19b9e": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "pozdrav.txt",
+         "hash": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad"
+        }
+       ]
+      },
+      "0d9bebf519bcd9159b1c9ac03641f36ac0d7b07d": {
+       "type": "commit",
+       "tree": "c0dbb6ff3278f2286d84bfc61b8e9682adb19b9e",
+       "parents": [
+        "59b6e71f805b2faee410e1219a369bad53f287ed"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "message": "engleski\n"
+      },
+      "dadb4292438dc62fd4ed390d45a91db7977a320f": {
+       "type": "blob",
+       "content": "<<<<<<< HEAD\nzdravo svete\n=======\nhello world\n>>>>>>> en\n"
+      },
+      "63d39e640fe82f23eac2e08c58c3ada4b1b1bb2f": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "pozdrav.txt",
+         "hash": "dadb4292438dc62fd4ed390d45a91db7977a320f"
+        }
+       ]
+      },
+      "bddd11bb7242bf94c0dd1121aac73c2e1fea66f6": {
+       "type": "commit",
+       "tree": "63d39e640fe82f23eac2e08c58c3ada4b1b1bb2f",
+       "parents": [
+        "e80e3ffaf556284c3092db4f43fc8a90689915f5",
+        "0d9bebf519bcd9159b1c9ac03641f36ac0d7b07d"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226620,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226620,
+        "tz": "+0000"
+       },
+       "message": "Spojeno\n"
+      }
+     },
+     "index": {
+      "pozdrav.txt": {
+       "hash": "dadb4292438dc62fd4ed390d45a91db7977a320f",
+       "mode": "100644"
+      }
+     },
+     "merge": null
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.75,
+   "passed": [
+    true,
+    true,
+    false,
+    true
+   ]
+  }
+ }
+]
