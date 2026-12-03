@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (2026120302), 2026-12-03
+
+- Added `git_remote_synced` assertion in the server verifier (`qtype_shelllab\local\verifier`) and language strings (en,
+  sr_lt, sr_cr).
+- Added annotated tag object integrity verification and bare repository support in snapshots.
+- Requires filter_shelllab 0.3.0.
+
 ## 0.2.0 (2026120301), 2026-12-03
 
 - The attempt uses the new terminal of filter_shelllab 0.2.0 (colours, Tab completion, Ctrl+R, file tree, nano).

@@ -38,6 +38,7 @@ $string['check_git_commit_count'] = 'Number of commits';
 $string['check_git_file_tracked'] = 'File committed';
 $string['check_git_head_branch'] = 'Current branch';
 $string['check_git_merged_into'] = 'Branch merged';
+$string['check_git_remote_synced'] = 'Remote branch synced';
 $string['check_git_tag_exists'] = 'Tag exists';
 $string['check_last_exit_code'] = 'Exit status of the last command';
 $string['check_max_commands'] = 'At most this many commands';

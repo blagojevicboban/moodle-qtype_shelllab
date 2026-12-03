@@ -49,7 +49,7 @@ class verifier {
     public const TYPES = ['file_exists', 'dir_exists', 'file_not_exists', 'file_content_equals', 'file_content_regex',
         'file_mode', 'file_owner', 'symlink_target', 'cwd_equals', 'command_used', 'command_not_used', 'max_commands',
         'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
-        'git_clean_working_tree', 'git_merged_into', 'git_tag_exists'];
+        'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced'];
 
     /**
      * Verify and grade a snapshot.
@@ -183,10 +183,15 @@ class verifier {
                         return false;
                     }
                 }
+            } else if ($obj['type'] === 'tag') {
+                if ($typeof($obj['object']) !== ($obj['objectType'] ?? null)) {
+                    return false;
+                }
             }
         }
         foreach ($repo['refs'] as $name => $id) {
-            if (!is_string($name) || $typeof($id) !== 'commit') {
+            $t = $typeof($id);
+            if (!is_string($name) || ($t !== 'commit' && !(strpos($name, 'refs/tags/') === 0 && $t === 'tag'))) {
                 return false;
             }
         }
@@ -246,6 +251,17 @@ class verifier {
                 }
                 return $text . 'author ' . $person($obj['author']) . "\ncommitter " . $person($obj['committer']) . "\n\n" .
                     $obj['message'];
+            case 'tag':
+                if (
+                    !is_string($obj['object'] ?? null) || !is_string($obj['objectType'] ?? null)
+                        || !is_string($obj['tag'] ?? null) || !is_string($obj['message'] ?? null)
+                        || !self::valid_person($obj['tagger'] ?? null)
+                ) {
+                    return null;
+                }
+                $p = $obj['tagger'];
+                return 'object ' . $obj['object'] . "\ntype " . $obj['objectType'] . "\ntag " . $obj['tag'] . "\ntagger " .
+                    $p['name'] . ' <' . $p['email'] . '> ' . $p['time'] . ' ' . ($p['tz'] ?? '+0000') . "\n\n" . $obj['message'];
             default:
                 return null;
         }
@@ -503,7 +519,15 @@ class verifier {
                 }
             }
         } else {
-            $repo = $snap['repos'][0] ?? null;
+            foreach ($snap['repos'] as $r) {
+                if (empty($r['bare'])) {
+                    $repo = $r;
+                    break;
+                }
+            }
+            if ($repo === null) {
+                $repo = $snap['repos'][0] ?? null;
+            }
         }
         if ($repo === null) {
             return false;
@@ -530,6 +554,28 @@ class verifier {
                 $from = self::tip($repo, $a['branch'] ?? '');
                 $into = self::tip($repo, $a['into'] ?? 'HEAD');
                 return $from !== null && $into !== null && isset(self::ancestors($repo, $into)[$from]);
+            case 'git_remote_synced':
+                $remotename = isset($a['remote']) && is_string($a['remote']) && $a['remote'] !== '' ? $a['remote'] : 'origin';
+                $branchname = isset($a['branch']) && is_string($a['branch']) && $a['branch'] !== ''
+                    ? $a['branch'] : preg_replace('/^refs\/heads\//', '', (string)($repo['head']['ref'] ?? 'main'));
+                $localtip = self::tip($repo, $branchname);
+                $url = $repo['remotes'][$remotename] ?? null;
+                if ($localtip === null || !is_string($url)) {
+                    return false;
+                }
+                $remoteroot = strpos($url, '/') === 0 ? self::norm($url) : self::norm($repo['root'] . '/' . $url);
+                $remoterepo = null;
+                foreach ($snap['repos'] as $r) {
+                    if ($r['root'] === $remoteroot) {
+                        $remoterepo = $r;
+                        break;
+                    }
+                }
+                if ($remoterepo === null) {
+                    return false;
+                }
+                $remotetip = $remoterepo['refs']['refs/heads/' . $branchname] ?? null;
+                return $remotetip !== null && isset(self::ancestors($remoterepo, $remotetip)[$localtip]);
         }
         return false;
     }

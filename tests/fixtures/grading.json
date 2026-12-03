@@ -596,7 +596,11 @@
        "mode": "100644"
       }
      },
-     "merge": null
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {}
     }
    ]
   },
@@ -788,7 +792,11 @@
        "mode": "100644"
       }
      },
-     "merge": null
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {}
     }
    ]
   },
@@ -999,7 +1007,11 @@
        "mode": "100644"
       }
      },
-     "merge": null
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {}
     }
    ]
   },
@@ -1203,7 +1215,11 @@
        "mode": "100644"
       }
      },
-     "merge": null
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {}
     }
    ]
   },
@@ -1463,7 +1479,11 @@
        "mode": "100644"
       }
      },
-     "merge": null
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {}
     }
    ]
   },
@@ -1700,7 +1720,11 @@
      "merge": {
       "head": "0d9bebf519bcd9159b1c9ac03641f36ac0d7b07d",
       "message": "Merge branch 'en'\n"
-     }
+     },
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {}
     }
    ]
   },
@@ -1954,7 +1978,11 @@
        "mode": "100644"
       }
      },
-     "merge": null
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {}
     }
    ]
   },
@@ -1963,6 +1991,839 @@
    "passed": [
     true,
     true,
+    false,
+    true
+   ]
+  }
+ },
+ {
+  "name": "remote-synced-and-tagged",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_tracked",
+    "branch": "main",
+    "file": "notes.txt",
+    "weight": 1
+   },
+   {
+    "type": "git_file_tracked",
+    "branch": "main",
+    "file": "mine.txt",
+    "weight": 1
+   },
+   {
+    "type": "git_remote_synced",
+    "remote": "origin",
+    "branch": "main",
+    "weight": 2
+   },
+   {
+    "type": "git_tag_exists",
+    "tag": "v1.0",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/repo",
+   "status": 0,
+   "startClock": 1767226440,
+   "clock": 1767226800,
+   "history": [
+    "git pull",
+    "echo mine > mine.txt",
+    "git add mine.txt",
+    "git commit -m \"My work\"",
+    "git tag -a v1.0 -m \"Release 1\"",
+    "git push"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/repo": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/repo/mine.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "mine\n"
+    },
+    "/home/student/repo/notes.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "hi\n"
+    },
+    "/home/student/repo/team.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "base\n"
+    },
+    "/srv": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/git": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/git/team.git": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/repo",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "2c0e5ae69777f1698769a07b7cacdf04e079f15e",
+      "refs/remotes/origin/main": "2c0e5ae69777f1698769a07b7cacdf04e079f15e",
+      "refs/tags/v1.0": "317193fa989a58f00161d684b3adcd12b2d399df"
+     },
+     "objects": {
+      "df967b96a579e45a18b8251732d16804b2e56a55": {
+       "type": "blob",
+       "content": "base\n"
+      },
+      "4c36fa0ae6a5b92d8eb967407af11823410051b1": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "team.txt",
+         "hash": "df967b96a579e45a18b8251732d16804b2e56a55"
+        }
+       ]
+      },
+      "a39fb981c085e888ef99a167d230f49a93347802": {
+       "type": "commit",
+       "tree": "4c36fa0ae6a5b92d8eb967407af11823410051b1",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Shared base\n"
+      },
+      "45b983be36b73c0788dc9cbcb76cbb80fc7bb057": {
+       "type": "blob",
+       "content": "hi\n"
+      },
+      "f086ab7e7589e823097565d959e3ff4d0a92d547": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "notes.txt",
+         "hash": "45b983be36b73c0788dc9cbcb76cbb80fc7bb057"
+        },
+        {
+         "mode": "100644",
+         "name": "team.txt",
+         "hash": "df967b96a579e45a18b8251732d16804b2e56a55"
+        }
+       ]
+      },
+      "91f4b901dedc89a4da6e7f92d5a194abd4f5e8c4": {
+       "type": "commit",
+       "tree": "f086ab7e7589e823097565d959e3ff4d0a92d547",
+       "parents": [
+        "a39fb981c085e888ef99a167d230f49a93347802"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "message": "Teammate\n"
+      },
+      "351be5bf6e17c59ea560546d69654115ecb2fd8d": {
+       "type": "blob",
+       "content": "mine\n"
+      },
+      "20ab4145423e4ccbb0b84f855b4cd0f2682660ff": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "mine.txt",
+         "hash": "351be5bf6e17c59ea560546d69654115ecb2fd8d"
+        },
+        {
+         "mode": "100644",
+         "name": "notes.txt",
+         "hash": "45b983be36b73c0788dc9cbcb76cbb80fc7bb057"
+        },
+        {
+         "mode": "100644",
+         "name": "team.txt",
+         "hash": "df967b96a579e45a18b8251732d16804b2e56a55"
+        }
+       ]
+      },
+      "2c0e5ae69777f1698769a07b7cacdf04e079f15e": {
+       "type": "commit",
+       "tree": "20ab4145423e4ccbb0b84f855b4cd0f2682660ff",
+       "parents": [
+        "91f4b901dedc89a4da6e7f92d5a194abd4f5e8c4"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226680,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226680,
+        "tz": "+0000"
+       },
+       "message": "My work\n"
+      },
+      "317193fa989a58f00161d684b3adcd12b2d399df": {
+       "type": "tag",
+       "object": "2c0e5ae69777f1698769a07b7cacdf04e079f15e",
+       "objectType": "commit",
+       "tag": "v1.0",
+       "tagger": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226740,
+        "tz": "+0000"
+       },
+       "message": "Release 1\n"
+      }
+     },
+     "index": {
+      "team.txt": {
+       "hash": "df967b96a579e45a18b8251732d16804b2e56a55",
+       "mode": "100644"
+      },
+      "notes.txt": {
+       "hash": "45b983be36b73c0788dc9cbcb76cbb80fc7bb057",
+       "mode": "100644"
+      },
+      "mine.txt": {
+       "hash": "351be5bf6e17c59ea560546d69654115ecb2fd8d",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {
+      "origin": "/srv/git/team.git"
+     },
+     "upstream": {
+      "main": {
+       "remote": "origin",
+       "branch": "main"
+      }
+     }
+    },
+    {
+     "root": "/srv/git/team.git",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "2c0e5ae69777f1698769a07b7cacdf04e079f15e"
+     },
+     "objects": {
+      "df967b96a579e45a18b8251732d16804b2e56a55": {
+       "type": "blob",
+       "content": "base\n"
+      },
+      "4c36fa0ae6a5b92d8eb967407af11823410051b1": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "team.txt",
+         "hash": "df967b96a579e45a18b8251732d16804b2e56a55"
+        }
+       ]
+      },
+      "a39fb981c085e888ef99a167d230f49a93347802": {
+       "type": "commit",
+       "tree": "4c36fa0ae6a5b92d8eb967407af11823410051b1",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Shared base\n"
+      },
+      "45b983be36b73c0788dc9cbcb76cbb80fc7bb057": {
+       "type": "blob",
+       "content": "hi\n"
+      },
+      "f086ab7e7589e823097565d959e3ff4d0a92d547": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "notes.txt",
+         "hash": "45b983be36b73c0788dc9cbcb76cbb80fc7bb057"
+        },
+        {
+         "mode": "100644",
+         "name": "team.txt",
+         "hash": "df967b96a579e45a18b8251732d16804b2e56a55"
+        }
+       ]
+      },
+      "91f4b901dedc89a4da6e7f92d5a194abd4f5e8c4": {
+       "type": "commit",
+       "tree": "f086ab7e7589e823097565d959e3ff4d0a92d547",
+       "parents": [
+        "a39fb981c085e888ef99a167d230f49a93347802"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "message": "Teammate\n"
+      },
+      "351be5bf6e17c59ea560546d69654115ecb2fd8d": {
+       "type": "blob",
+       "content": "mine\n"
+      },
+      "20ab4145423e4ccbb0b84f855b4cd0f2682660ff": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "mine.txt",
+         "hash": "351be5bf6e17c59ea560546d69654115ecb2fd8d"
+        },
+        {
+         "mode": "100644",
+         "name": "notes.txt",
+         "hash": "45b983be36b73c0788dc9cbcb76cbb80fc7bb057"
+        },
+        {
+         "mode": "100644",
+         "name": "team.txt",
+         "hash": "df967b96a579e45a18b8251732d16804b2e56a55"
+        }
+       ]
+      },
+      "2c0e5ae69777f1698769a07b7cacdf04e079f15e": {
+       "type": "commit",
+       "tree": "20ab4145423e4ccbb0b84f855b4cd0f2682660ff",
+       "parents": [
+        "91f4b901dedc89a4da6e7f92d5a194abd4f5e8c4"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226680,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226680,
+        "tz": "+0000"
+       },
+       "message": "My work\n"
+      },
+      "317193fa989a58f00161d684b3adcd12b2d399df": {
+       "type": "tag",
+       "object": "2c0e5ae69777f1698769a07b7cacdf04e079f15e",
+       "objectType": "commit",
+       "tag": "v1.0",
+       "tagger": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226740,
+        "tz": "+0000"
+       },
+       "message": "Release 1\n"
+      }
+     },
+     "index": {},
+     "merge": null,
+     "stash": [],
+     "bare": true,
+     "remotes": {},
+     "upstream": {}
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 1,
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "remote-not-pushed",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_tracked",
+    "branch": "main",
+    "file": "notes.txt",
+    "weight": 1
+   },
+   {
+    "type": "git_file_tracked",
+    "branch": "main",
+    "file": "mine.txt",
+    "weight": 1
+   },
+   {
+    "type": "git_remote_synced",
+    "remote": "origin",
+    "branch": "main",
+    "weight": 2
+   },
+   {
+    "type": "git_tag_exists",
+    "tag": "v1.0",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/repo",
+   "status": 0,
+   "startClock": 1767226440,
+   "clock": 1767226680,
+   "history": [
+    "git pull",
+    "echo mine > mine.txt",
+    "git add mine.txt",
+    "git commit -m \"My work\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/repo": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/repo/mine.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "mine\n"
+    },
+    "/home/student/repo/notes.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "hi\n"
+    },
+    "/home/student/repo/team.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "base\n"
+    },
+    "/srv": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/git": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/git/team.git": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/repo",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "2c0e5ae69777f1698769a07b7cacdf04e079f15e",
+      "refs/remotes/origin/main": "91f4b901dedc89a4da6e7f92d5a194abd4f5e8c4"
+     },
+     "objects": {
+      "df967b96a579e45a18b8251732d16804b2e56a55": {
+       "type": "blob",
+       "content": "base\n"
+      },
+      "4c36fa0ae6a5b92d8eb967407af11823410051b1": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "team.txt",
+         "hash": "df967b96a579e45a18b8251732d16804b2e56a55"
+        }
+       ]
+      },
+      "a39fb981c085e888ef99a167d230f49a93347802": {
+       "type": "commit",
+       "tree": "4c36fa0ae6a5b92d8eb967407af11823410051b1",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Shared base\n"
+      },
+      "45b983be36b73c0788dc9cbcb76cbb80fc7bb057": {
+       "type": "blob",
+       "content": "hi\n"
+      },
+      "f086ab7e7589e823097565d959e3ff4d0a92d547": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "notes.txt",
+         "hash": "45b983be36b73c0788dc9cbcb76cbb80fc7bb057"
+        },
+        {
+         "mode": "100644",
+         "name": "team.txt",
+         "hash": "df967b96a579e45a18b8251732d16804b2e56a55"
+        }
+       ]
+      },
+      "91f4b901dedc89a4da6e7f92d5a194abd4f5e8c4": {
+       "type": "commit",
+       "tree": "f086ab7e7589e823097565d959e3ff4d0a92d547",
+       "parents": [
+        "a39fb981c085e888ef99a167d230f49a93347802"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "message": "Teammate\n"
+      },
+      "351be5bf6e17c59ea560546d69654115ecb2fd8d": {
+       "type": "blob",
+       "content": "mine\n"
+      },
+      "20ab4145423e4ccbb0b84f855b4cd0f2682660ff": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "mine.txt",
+         "hash": "351be5bf6e17c59ea560546d69654115ecb2fd8d"
+        },
+        {
+         "mode": "100644",
+         "name": "notes.txt",
+         "hash": "45b983be36b73c0788dc9cbcb76cbb80fc7bb057"
+        },
+        {
+         "mode": "100644",
+         "name": "team.txt",
+         "hash": "df967b96a579e45a18b8251732d16804b2e56a55"
+        }
+       ]
+      },
+      "2c0e5ae69777f1698769a07b7cacdf04e079f15e": {
+       "type": "commit",
+       "tree": "20ab4145423e4ccbb0b84f855b4cd0f2682660ff",
+       "parents": [
+        "91f4b901dedc89a4da6e7f92d5a194abd4f5e8c4"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226680,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226680,
+        "tz": "+0000"
+       },
+       "message": "My work\n"
+      }
+     },
+     "index": {
+      "team.txt": {
+       "hash": "df967b96a579e45a18b8251732d16804b2e56a55",
+       "mode": "100644"
+      },
+      "notes.txt": {
+       "hash": "45b983be36b73c0788dc9cbcb76cbb80fc7bb057",
+       "mode": "100644"
+      },
+      "mine.txt": {
+       "hash": "351be5bf6e17c59ea560546d69654115ecb2fd8d",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {
+      "origin": "/srv/git/team.git"
+     },
+     "upstream": {
+      "main": {
+       "remote": "origin",
+       "branch": "main"
+      }
+     }
+    },
+    {
+     "root": "/srv/git/team.git",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "91f4b901dedc89a4da6e7f92d5a194abd4f5e8c4"
+     },
+     "objects": {
+      "df967b96a579e45a18b8251732d16804b2e56a55": {
+       "type": "blob",
+       "content": "base\n"
+      },
+      "4c36fa0ae6a5b92d8eb967407af11823410051b1": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "team.txt",
+         "hash": "df967b96a579e45a18b8251732d16804b2e56a55"
+        }
+       ]
+      },
+      "a39fb981c085e888ef99a167d230f49a93347802": {
+       "type": "commit",
+       "tree": "4c36fa0ae6a5b92d8eb967407af11823410051b1",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Shared base\n"
+      },
+      "45b983be36b73c0788dc9cbcb76cbb80fc7bb057": {
+       "type": "blob",
+       "content": "hi\n"
+      },
+      "f086ab7e7589e823097565d959e3ff4d0a92d547": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "notes.txt",
+         "hash": "45b983be36b73c0788dc9cbcb76cbb80fc7bb057"
+        },
+        {
+         "mode": "100644",
+         "name": "team.txt",
+         "hash": "df967b96a579e45a18b8251732d16804b2e56a55"
+        }
+       ]
+      },
+      "91f4b901dedc89a4da6e7f92d5a194abd4f5e8c4": {
+       "type": "commit",
+       "tree": "f086ab7e7589e823097565d959e3ff4d0a92d547",
+       "parents": [
+        "a39fb981c085e888ef99a167d230f49a93347802"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "message": "Teammate\n"
+      }
+     },
+     "index": {},
+     "merge": null,
+     "stash": [],
+     "bare": true,
+     "remotes": {},
+     "upstream": {}
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.5,
+   "passed": [
+    true,
+    true,
+    false,
     false,
     true
    ]

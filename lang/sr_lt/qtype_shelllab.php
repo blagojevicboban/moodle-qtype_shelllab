@@ -38,6 +38,7 @@ $string['check_git_commit_count'] = 'Broj commit-ova';
 $string['check_git_file_tracked'] = 'Fajl je u commit-u';
 $string['check_git_head_branch'] = 'Trenutna grana';
 $string['check_git_merged_into'] = 'Grana je spojena';
+$string['check_git_remote_synced'] = 'Udaljena grana je sinhronizovana';
 $string['check_git_tag_exists'] = 'Tag postoji';
 $string['check_last_exit_code'] = 'Izlazni kod poslednje komande';
 $string['check_max_commands'] = 'Najviše ovoliko komandi';
