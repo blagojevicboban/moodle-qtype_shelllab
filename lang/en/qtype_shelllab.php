@@ -35,6 +35,7 @@ $string['check_file_owner'] = 'Owner';
 $string['check_git_branch_exists'] = 'Branch exists';
 $string['check_git_clean_working_tree'] = 'Clean working tree';
 $string['check_git_commit_count'] = 'Number of commits';
+$string['check_git_file_not_tracked'] = 'File not committed';
 $string['check_git_file_tracked'] = 'File committed';
 $string['check_git_head_branch'] = 'Current branch';
 $string['check_git_merged_into'] = 'Branch merged';

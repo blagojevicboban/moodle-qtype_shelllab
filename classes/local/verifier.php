@@ -49,7 +49,7 @@ class verifier {
     public const TYPES = ['file_exists', 'dir_exists', 'file_not_exists', 'file_content_equals', 'file_content_regex',
         'file_mode', 'file_owner', 'symlink_target', 'cwd_equals', 'command_used', 'command_not_used', 'max_commands',
         'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
-        'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced'];
+        'git_file_not_tracked', 'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced'];
 
     /**
      * Verify and grade a snapshot.
@@ -412,7 +412,8 @@ class verifier {
     }
 
     /**
-     * Is the work tree identical to HEAD (nothing staged, changed or untracked)?
+     * Is the work tree identical to HEAD (nothing staged, changed or untracked)? Untracked files that the ignore rules
+     * ignore do not count, as in git status.
      *
      * @param array $snap
      * @param array $repo
@@ -438,8 +439,15 @@ class verifier {
             $content = $f['type'] === 'link' ? $f['target'] : $f['content'];
             $work[$rel] = sha1('blob ' . strlen($content) . "\0" . $content);
         }
+        $ignore = null;
         foreach (array_keys($committed + $index + $work) as $k) {
             $i = $index[$k] ?? null;
+            if (!$i && !isset($committed[$k])) {
+                $ignore = $ignore ?? new ignore_rules($snap, $repo);
+                if ($ignore->ignored((string)$k, false)) {
+                    continue;
+                }
+            }
             if (
                 !$i || isset($i['conflict']) || ($i['hash'] ?? null) !== ($committed[$k] ?? null)
                     || ($work[$k] ?? null) !== ($committed[$k] ?? null)
@@ -548,6 +556,9 @@ class verifier {
             case 'git_file_tracked':
                 $tip = self::tip($repo, $a['branch'] ?? null);
                 return $tip !== null && isset(self::tree_files($repo, $repo['objects'][$tip]['tree'])[(string)($a['file'] ?? '')]);
+            case 'git_file_not_tracked':
+                $tip = self::tip($repo, $a['branch'] ?? null);
+                return $tip !== null && !isset(self::tree_files($repo, $repo['objects'][$tip]['tree'])[(string)($a['file'] ?? '')]);
             case 'git_clean_working_tree':
                 return self::clean_tree($snap, $repo);
             case 'git_merged_into':

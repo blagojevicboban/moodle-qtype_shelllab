@@ -21,8 +21,8 @@ use qtype_shelllab\local\verifier;
 /**
  * Tests of the server side verifier on the fixtures that the JS grader of filter_shelllab produced.
  *
- * tests/fixtures/grading.json is written by devtools/shelllab-fixtures.mjs: real engine snapshots and the results
- * of the JS grader. The PHP verifier must give the same results and must reject changed snapshots.
+ * tests/fixtures/grading.json is written by tests/fixtures/write-grading-json.mjs of filter_shelllab: real engine
+ * snapshots and the results of the JS grader. The PHP verifier must give the same results and must reject changed snapshots.
  *
  * @package    qtype_shelllab
  * @copyright  2026 Boban Blagojević

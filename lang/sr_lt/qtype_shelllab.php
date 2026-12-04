@@ -35,6 +35,7 @@ $string['check_file_owner'] = 'Vlasnik';
 $string['check_git_branch_exists'] = 'Grana postoji';
 $string['check_git_clean_working_tree'] = 'Čist radni direktorijum';
 $string['check_git_commit_count'] = 'Broj commit-ova';
+$string['check_git_file_not_tracked'] = 'Fajl nije u commit-u';
 $string['check_git_file_tracked'] = 'Fajl je u commit-u';
 $string['check_git_head_branch'] = 'Trenutna grana';
 $string['check_git_merged_into'] = 'Grana je spojena';
