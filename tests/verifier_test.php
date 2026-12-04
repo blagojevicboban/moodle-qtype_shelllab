@@ -261,6 +261,23 @@ final class verifier_test extends \basic_testcase {
     }
 
     /**
+     * Service checks need every expected word, and a snapshot with malformed records is rejected.
+     */
+    public function test_service_checks(): void {
+        $f = self::fixture('services-correct');
+        $snap = $f['snapshot'];
+        $check = ['type' => 'service_state', 'service' => 'nginx.service', 'expected' => 'active enabled'];
+        $this->assertTrue(verifier::check($snap, $check));
+        $this->assertFalse(verifier::check($snap, ['expected' => 'active disabled'] + $check));
+        $this->assertFalse(verifier::check($snap, ['expected' => ''] + $check));
+        $this->assertFalse(verifier::check($snap, ['expected' => 'running'] + $check));
+        $this->assertFalse(verifier::check($snap, ['service' => 'nosuch', 'expected' => 'inactive'] + $check));
+        $snap['services'][0]['enabled'] = 'yes';
+        $result = verifier::verify(json_encode($snap), [$check], $f['clock']);
+        $this->assertSame('invalid', $result['error']);
+    }
+
+    /**
      * ACL checks handle base permissions, short forms, symlinks, malformed entries and snapshot validation.
      */
     public function test_acl_checks(): void {

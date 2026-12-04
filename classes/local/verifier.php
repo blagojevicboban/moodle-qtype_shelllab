@@ -48,7 +48,7 @@ class verifier {
     /** @var string[] Known assertion types. */
     public const TYPES = ['file_exists', 'dir_exists', 'file_not_exists', 'file_content_equals', 'file_content_regex',
         'file_mode', 'file_owner', 'file_acl', 'quota_limits',
-        'symlink_target', 'cwd_equals', 'command_used', 'command_not_used', 'max_commands',
+        'service_state', 'symlink_target', 'cwd_equals', 'command_used', 'command_not_used', 'max_commands',
         'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
         'git_file_not_tracked', 'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced'];
 
@@ -66,6 +66,28 @@ class verifier {
             return ['fraction' => 0.0, 'results' => [], 'error' => $error];
         }
         return self::grade($snap, $assertions) + ['error' => null];
+    }
+
+    /**
+     * Are the service records of a snapshot well formed?
+     *
+     * @param mixed $services
+     * @return bool
+     */
+    private static function services_are_valid($services): bool {
+        if (!is_array($services)) {
+            return false;
+        }
+        foreach ($services as $service) {
+            if (
+                !is_array($service) || !is_string($service['name'] ?? null)
+                    || !in_array($service['active'] ?? null, ['active', 'inactive', 'failed'], true)
+                    || !is_bool($service['enabled'] ?? null)
+            ) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -136,6 +158,9 @@ class verifier {
             }
         }
         if (isset($snap['quotas']) && !self::quotas_are_valid($snap['quotas'])) {
+            return 'invalid';
+        }
+        if (isset($snap['services']) && !self::services_are_valid($snap['services'])) {
             return 'invalid';
         }
         foreach ($snap['repos'] as $repo) {
@@ -578,6 +603,42 @@ class verifier {
     }
 
     /**
+     * Check a service: expected holds words of "active", "inactive", "failed", "enabled" and "disabled" that must all hold.
+     *
+     * @param array $snap
+     * @param array $a assertion with service
+     * @return bool
+     */
+    private static function check_service(array $snap, array $a): bool {
+        $name = is_string($a['service'] ?? null) ? preg_replace('/\.service$/D', '', $a['service']) : '';
+        $expected = $a['expected'] ?? null;
+        if (!is_string($expected) || trim($expected) === '') {
+            return false;
+        }
+        $record = null;
+        foreach (is_array($snap['services'] ?? null) ? $snap['services'] : [] as $service) {
+            if (is_array($service) && ($service['name'] ?? null) === $name) {
+                $record = $service;
+                break;
+            }
+        }
+        if ($record === null) {
+            return false;
+        }
+        foreach (preg_split('/\s+/', trim($expected)) as $word) {
+            if ($word === 'enabled' || $word === 'disabled') {
+                $holds = ($record['enabled'] ?? null) === ($word === 'enabled');
+            } else {
+                $holds = in_array($word, ['active', 'inactive', 'failed'], true) && ($record['active'] ?? null) === $word;
+            }
+            if (!$holds) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Check the limits of a user or group: expected is "bsoft bhard isoft ihard" as setquota takes them.
      *
      * @param array $snap
@@ -655,6 +716,8 @@ class verifier {
                 return self::check_acl($f, $a['expected'] ?? null);
             case 'quota_limits':
                 return self::check_quota($snap, $a);
+            case 'service_state':
+                return self::check_service($snap, $a);
             case 'symlink_target':
                 return $f !== null && $f['type'] === 'link' && $f['target'] === ($a['expected'] ?? null);
             case 'cwd_equals':
