@@ -16,7 +16,7 @@ a later phase.
   refs point to existing commits of the right type, and checks the virtual clock: every commit after the start of the
   scenario must fall on a command line that runs a Git command that makes commits. Then it grades the assertions.
 - The browser grader of `filter_shelllab` and the server verifier give the same results on the shared fixtures in
-  `tests/fixtures/grading.json` (written by `devtools/shelllab-fixtures.mjs`).
+  `tests/fixtures/grading.json` (written by `tests/fixtures/write-grading-json.mjs` of filter_shelllab).
 - Known limit: the server does not run the commands again. A student who edits the snapshot by hand, keeps the clock
   consistent and types matching command lines can make it pass. The checks above stop casual tampering, not a
   determined attacker; use ShellLab questions for practice and formative quizzes.

@@ -600,7 +600,9 @@
      "stash": [],
      "bare": false,
      "remotes": {},
-     "upstream": {}
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
    ]
   },
@@ -796,7 +798,9 @@
      "stash": [],
      "bare": false,
      "remotes": {},
-     "upstream": {}
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
    ]
   },
@@ -1011,7 +1015,9 @@
      "stash": [],
      "bare": false,
      "remotes": {},
-     "upstream": {}
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
    ]
   },
@@ -1219,7 +1225,9 @@
      "stash": [],
      "bare": false,
      "remotes": {},
-     "upstream": {}
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
    ]
   },
@@ -1483,7 +1491,9 @@
      "stash": [],
      "bare": false,
      "remotes": {},
-     "upstream": {}
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
    ]
   },
@@ -1724,7 +1734,9 @@
      "stash": [],
      "bare": false,
      "remotes": {},
-     "upstream": {}
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
    ]
   },
@@ -1982,7 +1994,9 @@
      "stash": [],
      "bare": false,
      "remotes": {},
-     "upstream": {}
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
    ]
   },
@@ -2289,7 +2303,9 @@
        "remote": "origin",
        "branch": "main"
       }
-     }
+     },
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     },
     {
      "root": "/srv/git/team.git",
@@ -2434,7 +2450,8 @@
      "stash": [],
      "bare": true,
      "remotes": {},
-     "upstream": {}
+     "upstream": {},
+     "config": {}
     }
    ]
   },
@@ -2726,7 +2743,9 @@
        "remote": "origin",
        "branch": "main"
       }
-     }
+     },
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     },
     {
      "root": "/srv/git/team.git",
@@ -2814,7 +2833,8 @@
      "stash": [],
      "bare": true,
      "remotes": {},
-     "upstream": {}
+     "upstream": {},
+     "config": {}
     }
    ]
   },
@@ -2826,6 +2846,2365 @@
     false,
     false,
     true
+   ]
+  }
+ },
+ {
+  "name": "ignore-correct",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_not_tracked",
+    "file": ".env",
+    "weight": 1
+   },
+   {
+    "type": "git_file_tracked",
+    "file": ".gitignore",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 2
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/app",
+   "status": 0,
+   "startClock": 1767226140,
+   "clock": 1767226320,
+   "history": [
+    "printf 'build/\\n*.log\\n.env\\n' > .gitignore",
+    "git add .",
+    "git commit -m \"Ignore\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/.env": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "KEY=1\n"
+    },
+    "/home/student/app/.gitignore": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "build/\n*.log\n.env\n"
+    },
+    "/home/student/app/app.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run();\n"
+    },
+    "/home/student/app/build": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/build/out.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run()\n"
+    },
+    "/home/student/app/debug.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "x\n"
+    },
+    "/home/student/app/src": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs/today.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "y\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/app",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "a41e02abf2464347c8e111948b84573f73103252"
+     },
+     "objects": {
+      "1100eda91fbc5167be5f8c03e8a6cd73110c1be5": {
+       "type": "blob",
+       "content": "run();\n"
+      },
+      "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "64cca20b2e0d86cb2077ec845482c9ce63e6cc10": {
+       "type": "commit",
+       "tree": "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Initial commit\n"
+      },
+      "3fa65dcff33840405df7f65acb6320668fcc930e": {
+       "type": "blob",
+       "content": "build/\n*.log\n.env\n"
+      },
+      "05afa97f00582bc5611985540d1a00329b68c295": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": ".gitignore",
+         "hash": "3fa65dcff33840405df7f65acb6320668fcc930e"
+        },
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "a41e02abf2464347c8e111948b84573f73103252": {
+       "type": "commit",
+       "tree": "05afa97f00582bc5611985540d1a00329b68c295",
+       "parents": [
+        "64cca20b2e0d86cb2077ec845482c9ce63e6cc10"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "message": "Ignore\n"
+      }
+     },
+     "index": {
+      "app.js": {
+       "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5",
+       "mode": "100644"
+      },
+      ".gitignore": {
+       "hash": "3fa65dcff33840405df7f65acb6320668fcc930e",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 1,
+   "passed": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "ignore-missing-rule",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_not_tracked",
+    "file": ".env",
+    "weight": 1
+   },
+   {
+    "type": "git_file_tracked",
+    "file": ".gitignore",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 2
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/app",
+   "status": 0,
+   "startClock": 1767226140,
+   "clock": 1767226320,
+   "history": [
+    "printf 'build/\\n.env\\n' > .gitignore",
+    "git add .gitignore",
+    "git commit -m \"Ignore\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/.env": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "KEY=1\n"
+    },
+    "/home/student/app/.gitignore": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "build/\n.env\n"
+    },
+    "/home/student/app/app.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run();\n"
+    },
+    "/home/student/app/build": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/build/out.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run()\n"
+    },
+    "/home/student/app/debug.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "x\n"
+    },
+    "/home/student/app/src": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs/today.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "y\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/app",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "2e94da5fd7d4bf67e56aabdd23cda430b65e227b"
+     },
+     "objects": {
+      "1100eda91fbc5167be5f8c03e8a6cd73110c1be5": {
+       "type": "blob",
+       "content": "run();\n"
+      },
+      "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "64cca20b2e0d86cb2077ec845482c9ce63e6cc10": {
+       "type": "commit",
+       "tree": "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Initial commit\n"
+      },
+      "d5e60da7ea0a34820ac123f3e3dfe0f3850e5ee2": {
+       "type": "blob",
+       "content": "build/\n.env\n"
+      },
+      "226ff4865bd725091340aef1e11d16440676c8b8": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": ".gitignore",
+         "hash": "d5e60da7ea0a34820ac123f3e3dfe0f3850e5ee2"
+        },
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "2e94da5fd7d4bf67e56aabdd23cda430b65e227b": {
+       "type": "commit",
+       "tree": "226ff4865bd725091340aef1e11d16440676c8b8",
+       "parents": [
+        "64cca20b2e0d86cb2077ec845482c9ce63e6cc10"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "message": "Ignore\n"
+      }
+     },
+     "index": {
+      "app.js": {
+       "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5",
+       "mode": "100644"
+      },
+      ".gitignore": {
+       "hash": "d5e60da7ea0a34820ac123f3e3dfe0f3850e5ee2",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.5,
+   "passed": [
+    true,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "ignore-negated",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_not_tracked",
+    "file": ".env",
+    "weight": 1
+   },
+   {
+    "type": "git_file_tracked",
+    "file": ".gitignore",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 2
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/app",
+   "status": 0,
+   "startClock": 1767226140,
+   "clock": 1767226380,
+   "history": [
+    "printf '*.log\\n!keep.log\\nbuild/\\n.env\\n' > .gitignore",
+    "echo k > keep.log",
+    "git add .gitignore",
+    "git commit -m \"Ignore\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/.env": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "KEY=1\n"
+    },
+    "/home/student/app/.gitignore": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "*.log\n!keep.log\nbuild/\n.env\n"
+    },
+    "/home/student/app/app.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run();\n"
+    },
+    "/home/student/app/build": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/build/out.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run()\n"
+    },
+    "/home/student/app/debug.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "x\n"
+    },
+    "/home/student/app/keep.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "k\n"
+    },
+    "/home/student/app/src": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs/today.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "y\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/app",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "bb7f2016eee3574cdde0fb2d89a6a0dd9835b750"
+     },
+     "objects": {
+      "1100eda91fbc5167be5f8c03e8a6cd73110c1be5": {
+       "type": "blob",
+       "content": "run();\n"
+      },
+      "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "64cca20b2e0d86cb2077ec845482c9ce63e6cc10": {
+       "type": "commit",
+       "tree": "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Initial commit\n"
+      },
+      "67fa029c2670752f1fbef70264b5bbed8b4e53f9": {
+       "type": "blob",
+       "content": "*.log\n!keep.log\nbuild/\n.env\n"
+      },
+      "43872d65c6ba381ffc7120b99b005e811e3c662d": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": ".gitignore",
+         "hash": "67fa029c2670752f1fbef70264b5bbed8b4e53f9"
+        },
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "bb7f2016eee3574cdde0fb2d89a6a0dd9835b750": {
+       "type": "commit",
+       "tree": "43872d65c6ba381ffc7120b99b005e811e3c662d",
+       "parents": [
+        "64cca20b2e0d86cb2077ec845482c9ce63e6cc10"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "message": "Ignore\n"
+      }
+     },
+     "index": {
+      "app.js": {
+       "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5",
+       "mode": "100644"
+      },
+      ".gitignore": {
+       "hash": "67fa029c2670752f1fbef70264b5bbed8b4e53f9",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.5,
+   "passed": [
+    true,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "ignore-nested-and-anchored",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_not_tracked",
+    "file": ".env",
+    "weight": 1
+   },
+   {
+    "type": "git_file_tracked",
+    "file": ".gitignore",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 2
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/app",
+   "status": 0,
+   "startClock": 1767226140,
+   "clock": 1767226380,
+   "history": [
+    "echo '*' > build/.gitignore",
+    "printf '/*.log\\nsrc/**/*.log\\n/.env\\n' > .gitignore",
+    "git add .gitignore",
+    "git commit -m \"Ignore\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/.env": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "KEY=1\n"
+    },
+    "/home/student/app/.gitignore": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "/*.log\nsrc/**/*.log\n/.env\n"
+    },
+    "/home/student/app/app.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run();\n"
+    },
+    "/home/student/app/build": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/build/.gitignore": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "*\n"
+    },
+    "/home/student/app/build/out.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run()\n"
+    },
+    "/home/student/app/debug.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "x\n"
+    },
+    "/home/student/app/src": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs/today.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "y\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/app",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "7842c7b5a8206de21f726160a83fe1ca96e88eef"
+     },
+     "objects": {
+      "1100eda91fbc5167be5f8c03e8a6cd73110c1be5": {
+       "type": "blob",
+       "content": "run();\n"
+      },
+      "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "64cca20b2e0d86cb2077ec845482c9ce63e6cc10": {
+       "type": "commit",
+       "tree": "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Initial commit\n"
+      },
+      "1657041c67fde2b0618ba0b3adab55caa0691953": {
+       "type": "blob",
+       "content": "/*.log\nsrc/**/*.log\n/.env\n"
+      },
+      "d0ac6e7cc98337e8b9768078ae73188686762ba0": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": ".gitignore",
+         "hash": "1657041c67fde2b0618ba0b3adab55caa0691953"
+        },
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "7842c7b5a8206de21f726160a83fe1ca96e88eef": {
+       "type": "commit",
+       "tree": "d0ac6e7cc98337e8b9768078ae73188686762ba0",
+       "parents": [
+        "64cca20b2e0d86cb2077ec845482c9ce63e6cc10"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "message": "Ignore\n"
+      }
+     },
+     "index": {
+      "app.js": {
+       "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5",
+       "mode": "100644"
+      },
+      ".gitignore": {
+       "hash": "1657041c67fde2b0618ba0b3adab55caa0691953",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 1,
+   "passed": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "ignore-exclude-and-global",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_not_tracked",
+    "file": ".env",
+    "weight": 1
+   },
+   {
+    "type": "git_file_tracked",
+    "file": ".gitignore",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 2
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/app",
+   "status": 0,
+   "startClock": 1767226140,
+   "clock": 1767226500,
+   "history": [
+    "echo .env >> .git/info/exclude",
+    "printf 'build/\\n*.log\\n' > ~/.ignore-global",
+    "git config core.excludesFile ~/.ignore-global",
+    "touch .gitignore",
+    "git add .gitignore",
+    "git commit -m \"Ignore\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/.ignore-global": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "build/\n*.log\n"
+    },
+    "/home/student/app": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/.env": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "KEY=1\n"
+    },
+    "/home/student/app/.gitignore": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": ""
+    },
+    "/home/student/app/app.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run();\n"
+    },
+    "/home/student/app/build": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/build/out.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run()\n"
+    },
+    "/home/student/app/debug.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "x\n"
+    },
+    "/home/student/app/src": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs/today.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "y\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/app",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "88269b3a8b722932096e228c904028cd6b48c647"
+     },
+     "objects": {
+      "1100eda91fbc5167be5f8c03e8a6cd73110c1be5": {
+       "type": "blob",
+       "content": "run();\n"
+      },
+      "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "64cca20b2e0d86cb2077ec845482c9ce63e6cc10": {
+       "type": "commit",
+       "tree": "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Initial commit\n"
+      },
+      "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391": {
+       "type": "blob",
+       "content": ""
+      },
+      "0bcc81ed400edb381d423e26ea79cc14ca0730ff": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": ".gitignore",
+         "hash": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "88269b3a8b722932096e228c904028cd6b48c647": {
+       "type": "commit",
+       "tree": "0bcc81ed400edb381d423e26ea79cc14ca0730ff",
+       "parents": [
+        "64cca20b2e0d86cb2077ec845482c9ce63e6cc10"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226500,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226500,
+        "tz": "+0000"
+       },
+       "message": "Ignore\n"
+      }
+     },
+     "index": {
+      "app.js": {
+       "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5",
+       "mode": "100644"
+      },
+      ".gitignore": {
+       "hash": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {},
+     "config": {
+      "core.excludesFile": "/home/student/.ignore-global"
+     },
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n.env\n"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 1,
+   "passed": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "ignore-env-forced",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_not_tracked",
+    "file": ".env",
+    "weight": 1
+   },
+   {
+    "type": "git_file_tracked",
+    "file": ".gitignore",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 2
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/app",
+   "status": 0,
+   "startClock": 1767226140,
+   "clock": 1767226380,
+   "history": [
+    "printf 'build/\\n*.log\\n.env\\n' > .gitignore",
+    "git add -f .env",
+    "git add .gitignore",
+    "git commit -m \"Ignore\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/.env": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "KEY=1\n"
+    },
+    "/home/student/app/.gitignore": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "build/\n*.log\n.env\n"
+    },
+    "/home/student/app/app.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run();\n"
+    },
+    "/home/student/app/build": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/build/out.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run()\n"
+    },
+    "/home/student/app/debug.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "x\n"
+    },
+    "/home/student/app/src": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs/today.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "y\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/app",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "36104db478a5f878591334da79a355a1ca07222d"
+     },
+     "objects": {
+      "1100eda91fbc5167be5f8c03e8a6cd73110c1be5": {
+       "type": "blob",
+       "content": "run();\n"
+      },
+      "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "64cca20b2e0d86cb2077ec845482c9ce63e6cc10": {
+       "type": "commit",
+       "tree": "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Initial commit\n"
+      },
+      "ea3edc85c7fdbbe7eac53532a7199bd72e90e4b8": {
+       "type": "blob",
+       "content": "KEY=1\n"
+      },
+      "3fa65dcff33840405df7f65acb6320668fcc930e": {
+       "type": "blob",
+       "content": "build/\n*.log\n.env\n"
+      },
+      "3a462a37647b186e321cd76cb0c47c9e972a41b7": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": ".env",
+         "hash": "ea3edc85c7fdbbe7eac53532a7199bd72e90e4b8"
+        },
+        {
+         "mode": "100644",
+         "name": ".gitignore",
+         "hash": "3fa65dcff33840405df7f65acb6320668fcc930e"
+        },
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "36104db478a5f878591334da79a355a1ca07222d": {
+       "type": "commit",
+       "tree": "3a462a37647b186e321cd76cb0c47c9e972a41b7",
+       "parents": [
+        "64cca20b2e0d86cb2077ec845482c9ce63e6cc10"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "message": "Ignore\n"
+      }
+     },
+     "index": {
+      "app.js": {
+       "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5",
+       "mode": "100644"
+      },
+      ".env": {
+       "hash": "ea3edc85c7fdbbe7eac53532a7199bd72e90e4b8",
+       "mode": "100644"
+      },
+      ".gitignore": {
+       "hash": "3fa65dcff33840405df7f65acb6320668fcc930e",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.75,
+   "passed": [
+    false,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "ignore-tracked-changed",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_not_tracked",
+    "file": ".env",
+    "weight": 1
+   },
+   {
+    "type": "git_file_tracked",
+    "file": ".gitignore",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 2
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/app",
+   "status": 0,
+   "startClock": 1767226140,
+   "clock": 1767226380,
+   "history": [
+    "printf 'build/\\n*.log\\n.env\\napp.js\\n' > .gitignore",
+    "git add .gitignore",
+    "git commit -m \"Ignore\"",
+    "echo changed > app.js"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/.env": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "KEY=1\n"
+    },
+    "/home/student/app/.gitignore": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "build/\n*.log\n.env\napp.js\n"
+    },
+    "/home/student/app/app.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "changed\n"
+    },
+    "/home/student/app/build": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/build/out.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run()\n"
+    },
+    "/home/student/app/debug.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "x\n"
+    },
+    "/home/student/app/src": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/src/logs/today.log": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "y\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/app",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "337c62fb64e1b8a63de37199d6404c5a286e3dfc"
+     },
+     "objects": {
+      "1100eda91fbc5167be5f8c03e8a6cd73110c1be5": {
+       "type": "blob",
+       "content": "run();\n"
+      },
+      "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "64cca20b2e0d86cb2077ec845482c9ce63e6cc10": {
+       "type": "commit",
+       "tree": "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225900,
+        "tz": "+0000"
+       },
+       "message": "Initial commit\n"
+      },
+      "e2f68cbffa59a902199bd42b3a16070c5ef18b68": {
+       "type": "blob",
+       "content": "build/\n*.log\n.env\napp.js\n"
+      },
+      "7b9e6f1bbb23519440d7140a442dc5dd988bc405": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": ".gitignore",
+         "hash": "e2f68cbffa59a902199bd42b3a16070c5ef18b68"
+        },
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "337c62fb64e1b8a63de37199d6404c5a286e3dfc": {
+       "type": "commit",
+       "tree": "7b9e6f1bbb23519440d7140a442dc5dd988bc405",
+       "parents": [
+        "64cca20b2e0d86cb2077ec845482c9ce63e6cc10"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "message": "Ignore\n"
+      }
+     },
+     "index": {
+      "app.js": {
+       "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5",
+       "mode": "100644"
+      },
+      ".gitignore": {
+       "hash": "e2f68cbffa59a902199bd42b3a16070c5ef18b68",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.5,
+   "passed": [
+    true,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "untrack-correct",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_not_tracked",
+    "branch": "main",
+    "file": ".env",
+    "weight": 1
+   },
+   {
+    "type": "file_exists",
+    "path": "/home/student/app/.env",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 1
+   },
+   {
+    "type": "git_file_not_tracked",
+    "branch": "nope",
+    "file": ".env",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/app",
+   "status": 0,
+   "startClock": 1767225960,
+   "clock": 1767226200,
+   "history": [
+    "git rm --cached .env",
+    "echo .env > .gitignore",
+    "git add .gitignore",
+    "git commit -m \"Untrack\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/.env": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "KEY=1\n"
+    },
+    "/home/student/app/.gitignore": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": ".env\n"
+    },
+    "/home/student/app/app.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run();\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/app",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "3d7277f6f97503a69c08135ab9b5733d8b548936"
+     },
+     "objects": {
+      "ea3edc85c7fdbbe7eac53532a7199bd72e90e4b8": {
+       "type": "blob",
+       "content": "KEY=1\n"
+      },
+      "1100eda91fbc5167be5f8c03e8a6cd73110c1be5": {
+       "type": "blob",
+       "content": "run();\n"
+      },
+      "6a8572189ec16d629b6ed4275b587da82f517e2e": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": ".env",
+         "hash": "ea3edc85c7fdbbe7eac53532a7199bd72e90e4b8"
+        },
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "47b5393ee0ab1843687a63dedaa68b7cb0112160": {
+       "type": "commit",
+       "tree": "6a8572189ec16d629b6ed4275b587da82f517e2e",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225960,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225960,
+        "tz": "+0000"
+       },
+       "message": "Initial commit\n"
+      },
+      "4c49bd78f1d08f2bc09fa0bd8191ed38b7dce5e3": {
+       "type": "blob",
+       "content": ".env\n"
+      },
+      "eec465ef70dad5831b8a6c682dc807e2713ffe60": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": ".gitignore",
+         "hash": "4c49bd78f1d08f2bc09fa0bd8191ed38b7dce5e3"
+        },
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "3d7277f6f97503a69c08135ab9b5733d8b548936": {
+       "type": "commit",
+       "tree": "eec465ef70dad5831b8a6c682dc807e2713ffe60",
+       "parents": [
+        "47b5393ee0ab1843687a63dedaa68b7cb0112160"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226200,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226200,
+        "tz": "+0000"
+       },
+       "message": "Untrack\n"
+      }
+     },
+     "index": {
+      "app.js": {
+       "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5",
+       "mode": "100644"
+      },
+      ".gitignore": {
+       "hash": "4c49bd78f1d08f2bc09fa0bd8191ed38b7dce5e3",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.75,
+   "passed": [
+    true,
+    true,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "untrack-not-ignored",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_not_tracked",
+    "branch": "main",
+    "file": ".env",
+    "weight": 1
+   },
+   {
+    "type": "file_exists",
+    "path": "/home/student/app/.env",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 1
+   },
+   {
+    "type": "git_file_not_tracked",
+    "branch": "nope",
+    "file": ".env",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/app",
+   "status": 0,
+   "startClock": 1767225960,
+   "clock": 1767226080,
+   "history": [
+    "git rm --cached .env",
+    "git commit -m \"Untrack\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/.env": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "KEY=1\n"
+    },
+    "/home/student/app/app.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run();\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/app",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "38ac8b2b970f1ef3e33a24ada21c7cfaeec855ba"
+     },
+     "objects": {
+      "ea3edc85c7fdbbe7eac53532a7199bd72e90e4b8": {
+       "type": "blob",
+       "content": "KEY=1\n"
+      },
+      "1100eda91fbc5167be5f8c03e8a6cd73110c1be5": {
+       "type": "blob",
+       "content": "run();\n"
+      },
+      "6a8572189ec16d629b6ed4275b587da82f517e2e": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": ".env",
+         "hash": "ea3edc85c7fdbbe7eac53532a7199bd72e90e4b8"
+        },
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "47b5393ee0ab1843687a63dedaa68b7cb0112160": {
+       "type": "commit",
+       "tree": "6a8572189ec16d629b6ed4275b587da82f517e2e",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225960,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225960,
+        "tz": "+0000"
+       },
+       "message": "Initial commit\n"
+      },
+      "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "38ac8b2b970f1ef3e33a24ada21c7cfaeec855ba": {
+       "type": "commit",
+       "tree": "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c",
+       "parents": [
+        "47b5393ee0ab1843687a63dedaa68b7cb0112160"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226080,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226080,
+        "tz": "+0000"
+       },
+       "message": "Untrack\n"
+      }
+     },
+     "index": {
+      "app.js": {
+       "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.5,
+   "passed": [
+    true,
+    true,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "untrack-deleted",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "git_file_not_tracked",
+    "branch": "main",
+    "file": ".env",
+    "weight": 1
+   },
+   {
+    "type": "file_exists",
+    "path": "/home/student/app/.env",
+    "weight": 1
+   },
+   {
+    "type": "git_clean_working_tree",
+    "weight": 1
+   },
+   {
+    "type": "git_file_not_tracked",
+    "branch": "nope",
+    "file": ".env",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student/app",
+   "status": 0,
+   "startClock": 1767225960,
+   "clock": 1767226080,
+   "history": [
+    "git rm .env",
+    "git commit -m \"Remove\""
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/app/app.js": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "run();\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/app",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "5e4747745562e9e636dea9a25a70bd176b994be4"
+     },
+     "objects": {
+      "ea3edc85c7fdbbe7eac53532a7199bd72e90e4b8": {
+       "type": "blob",
+       "content": "KEY=1\n"
+      },
+      "1100eda91fbc5167be5f8c03e8a6cd73110c1be5": {
+       "type": "blob",
+       "content": "run();\n"
+      },
+      "6a8572189ec16d629b6ed4275b587da82f517e2e": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": ".env",
+         "hash": "ea3edc85c7fdbbe7eac53532a7199bd72e90e4b8"
+        },
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "47b5393ee0ab1843687a63dedaa68b7cb0112160": {
+       "type": "commit",
+       "tree": "6a8572189ec16d629b6ed4275b587da82f517e2e",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225960,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767225960,
+        "tz": "+0000"
+       },
+       "message": "Initial commit\n"
+      },
+      "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "app.js",
+         "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5"
+        }
+       ]
+      },
+      "5e4747745562e9e636dea9a25a70bd176b994be4": {
+       "type": "commit",
+       "tree": "a8300a75f6575c6c73d1f96c92fdd6a36b6c191c",
+       "parents": [
+        "47b5393ee0ab1843687a63dedaa68b7cb0112160"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226080,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226080,
+        "tz": "+0000"
+       },
+       "message": "Remove\n"
+      }
+     },
+     "index": {
+      "app.js": {
+       "hash": "1100eda91fbc5167be5f8c03e8a6cd73110c1be5",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.5,
+   "passed": [
+    true,
+    false,
+    true,
+    false
    ]
   }
  }
