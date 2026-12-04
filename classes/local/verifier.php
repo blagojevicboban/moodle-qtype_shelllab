@@ -48,7 +48,8 @@ class verifier {
     /** @var string[] Known assertion types. */
     public const TYPES = ['file_exists', 'dir_exists', 'file_not_exists', 'file_content_equals', 'file_content_regex',
         'file_mode', 'file_owner', 'file_acl', 'quota_limits',
-        'service_state', 'disk_partition', 'mounted', 'symlink_target', 'cwd_equals', 'command_used', 'command_not_used',
+        'service_state', 'disk_partition', 'mounted', 'package_state', 'symlink_target', 'cwd_equals',
+        'command_used', 'command_not_used',
         'max_commands', 'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
         'git_file_not_tracked', 'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced'];
 
@@ -111,6 +112,16 @@ class verifier {
             }
         }
         return true;
+    }
+
+    /**
+     * Is the package list of a snapshot well formed?
+     *
+     * @param mixed $packages
+     * @return bool
+     */
+    private static function packages_are_valid($packages): bool {
+        return is_array($packages) && count(array_filter($packages, 'is_string')) === count($packages);
     }
 
     /**
@@ -187,6 +198,9 @@ class verifier {
             return 'invalid';
         }
         if (isset($snap['disks']) && !self::disks_are_valid($snap['disks'])) {
+            return 'invalid';
+        }
+        if (isset($snap['packages']) && !self::packages_are_valid($snap['packages'])) {
             return 'invalid';
         }
         foreach ($snap['repos'] as $repo) {
@@ -669,6 +683,22 @@ class verifier {
     }
 
     /**
+     * Check a package: expected is "installed" or "removed".
+     *
+     * @param array $snap
+     * @param array $a assertion with package
+     * @return bool
+     */
+    private static function check_package(array $snap, array $a): bool {
+        if (!is_array($snap['packages'] ?? null) || !is_string($a['package'] ?? null) || $a['package'] === '') {
+            return false;
+        }
+        $installed = in_array($a['package'], $snap['packages'], true);
+        $expected = $a['expected'] ?? null;
+        return $expected === 'installed' ? $installed : $expected === 'removed' && !$installed;
+    }
+
+    /**
      * Check that a partition (the one given, or any) is mounted on a directory.
      *
      * @param array $snap
@@ -811,6 +841,8 @@ class verifier {
                 return self::check_partition($snap, $a);
             case 'mounted':
                 return self::check_mounted($snap, $a);
+            case 'package_state':
+                return self::check_package($snap, $a);
             case 'symlink_target':
                 return $f !== null && $f['type'] === 'link' && $f['target'] === ($a['expected'] ?? null);
             case 'cwd_equals':

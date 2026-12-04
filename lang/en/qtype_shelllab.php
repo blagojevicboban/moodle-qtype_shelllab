@@ -46,6 +46,7 @@ $string['check_git_tag_exists'] = 'Tag exists';
 $string['check_last_exit_code'] = 'Exit status of the last command';
 $string['check_max_commands'] = 'At most this many commands';
 $string['check_mounted'] = 'Mounted file system';
+$string['check_package_state'] = 'Package state';
 $string['check_quota_limits'] = 'Disk quota';
 $string['check_service_state'] = 'Service state';
 $string['check_symlink_target'] = 'Symbolic link';
