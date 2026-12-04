@@ -5209,6 +5209,335 @@
   }
  },
  {
+  "name": "quota-correct",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10M 12M 100 120",
+    "weight": 2
+   },
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10240 12288 100 120",
+    "weight": 1
+   },
+   {
+    "type": "quota_limits",
+    "group": "ana",
+    "expected": "0 0 0 0",
+    "weight": 1
+   },
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10M 12M 100",
+    "weight": 1
+   },
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10m 12M 100 120",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "quotas": [
+    {
+     "type": "user",
+     "name": "ana",
+     "bsoft": 10240,
+     "bhard": 12288,
+     "isoft": 100,
+     "ihard": 120
+    }
+   ],
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "sudo setquota -u ana 10M 12M 100 120 -a"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": []
+  },
+  "expected": {
+   "fraction": 0.6666666666666666,
+   "passed": [
+    true,
+    true,
+    true,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "quota-wrong-limit",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10M 12M 100 120",
+    "weight": 2
+   },
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10240 12288 100 120",
+    "weight": 1
+   },
+   {
+    "type": "quota_limits",
+    "group": "ana",
+    "expected": "0 0 0 0",
+    "weight": 1
+   },
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10M 12M 100",
+    "weight": 1
+   },
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10m 12M 100 120",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "quotas": [
+    {
+     "type": "user",
+     "name": "ana",
+     "bsoft": 10240,
+     "bhard": 20480,
+     "isoft": 100,
+     "ihard": 120
+    }
+   ],
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "sudo setquota -u ana 10M 20M 100 120 -a"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": []
+  },
+  "expected": {
+   "fraction": 0.16666666666666666,
+   "passed": [
+    false,
+    false,
+    true,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "quota-group-and-removed",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10M 12M 100 120",
+    "weight": 2
+   },
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10240 12288 100 120",
+    "weight": 1
+   },
+   {
+    "type": "quota_limits",
+    "group": "ana",
+    "expected": "0 0 0 0",
+    "weight": 1
+   },
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10M 12M 100",
+    "weight": 1
+   },
+   {
+    "type": "quota_limits",
+    "user": "ana",
+    "expected": "10m 12M 100 120",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "quotas": [
+    {
+     "type": "group",
+     "name": "ana",
+     "bsoft": 1,
+     "bhard": 2,
+     "isoft": 3,
+     "ihard": 4
+    }
+   ],
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225780,
+   "history": [
+    "sudo setquota -g ana 1 2 3 4 -a",
+    "sudo setquota -u ana 10M 12M 100 120 -a",
+    "sudo setquota -u ana 0 0 0 0 -a"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": []
+  },
+  "expected": {
+   "fraction": 0,
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ {
   "name": "acl-correct",
   "clock": 1767225600,
   "assertions": [
