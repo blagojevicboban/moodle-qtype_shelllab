@@ -1,5 +1,384 @@
 [
  {
+  "name": "packages-correct",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "package_state",
+    "package": "tree",
+    "expected": "installed"
+   },
+   {
+    "type": "package_state",
+    "package": "cowsay",
+    "expected": "installed"
+   },
+   {
+    "type": "package_state",
+    "package": "rsync",
+    "expected": "removed"
+   },
+   {
+    "type": "package_state",
+    "package": "rsync",
+    "expected": "gone"
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225840,
+   "history": [
+    "sudo apt update",
+    "sudo apt install -y tree cowsay",
+    "sudo apt remove rsync",
+    "y"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "cowsay",
+    "libtext-charwidth-perl",
+    "quota",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.75,
+   "passed": [
+    true,
+    true,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "packages-no-update",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "package_state",
+    "package": "tree",
+    "expected": "installed"
+   },
+   {
+    "type": "package_state",
+    "package": "cowsay",
+    "expected": "installed"
+   },
+   {
+    "type": "package_state",
+    "package": "rsync",
+    "expected": "removed"
+   },
+   {
+    "type": "package_state",
+    "package": "rsync",
+    "expected": "gone"
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 1,
+   "startClock": 1767225600,
+   "clock": 1767225780,
+   "history": [
+    "sudo apt install -y tree",
+    "sudo apt remove rsync",
+    "n"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0,
+   "passed": [
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "packages-untouched",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "package_state",
+    "package": "tree",
+    "expected": "installed"
+   },
+   {
+    "type": "package_state",
+    "package": "cowsay",
+    "expected": "installed"
+   },
+   {
+    "type": "package_state",
+    "package": "rsync",
+    "expected": "removed"
+   },
+   {
+    "type": "package_state",
+    "package": "rsync",
+    "expected": "gone"
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "dpkg -l"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0,
+   "passed": [
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ {
   "name": "logs-correct",
   "clock": 1767225600,
   "assertions": [
@@ -127,6 +506,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -266,6 +653,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -406,6 +801,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -536,6 +939,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -779,6 +1190,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -1012,6 +1431,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -1264,6 +1691,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -1509,6 +1944,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -1810,6 +2253,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -2088,6 +2539,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -2383,6 +2842,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -2873,6 +3340,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -3291,6 +3766,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -3571,6 +4054,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -3849,6 +4340,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -4135,6 +4634,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -4421,6 +4928,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -4711,6 +5226,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -5003,6 +5526,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -5282,6 +5813,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -5538,6 +6077,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -5773,6 +6320,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -6001,6 +6556,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -6144,6 +6707,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -6288,6 +6859,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -6434,6 +7013,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -6599,6 +7186,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -6765,6 +7360,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -6933,6 +7536,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -7095,6 +7706,14 @@
      "uuid": "9544d866-2fad-43b1-a6e5-4567fa15607a",
      "mountpoint": "/mnt/data"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -7227,6 +7846,14 @@
      "uuid": "9544d866-2fad-43b1-a6e5-4567fa15607a",
      "mountpoint": ""
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -7367,6 +7994,14 @@
      "uuid": "9544-D866",
      "mountpoint": "/media"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -7489,6 +8124,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -7662,6 +8305,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -7832,6 +8483,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -8005,6 +8664,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
@@ -8176,6 +8843,14 @@
      "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
      "mountpoint": "/"
     }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
    ]
   },
   "expected": {
