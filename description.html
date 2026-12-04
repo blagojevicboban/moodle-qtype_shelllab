@@ -10,17 +10,17 @@
   <p><strong>Live demo:</strong> try the plugins on <a href="https://demo.codelabedu.com/course/view.php?id=18" target="_blank" rel="noreferrer noopener">demo.codelabedu.com</a>. Log in as a guest, or use the demo accounts <strong>teacher</strong> and <strong>student</strong>, password <strong>Demo-2026</strong>.</p>
 
   <hr>
-  <p><strong>What's new in 0.3.0</strong></p>
+  <p><strong>What's new in 0.4.0</strong></p>
   <ul>
-    <li><strong>Git checks:</strong> branch exists, HEAD branch, commit count, file tracked, clean working tree, merged into, tag exists and remote synced.</li>
-    <li><strong>Server verification</strong> of the snapshot, including annotated tag objects and bare repositories.</li>
-    <li>Requires filter_shelllab 0.3.0.</li>
+    <li><strong>New checks:</strong> ACL entry, disk quota limits and a file that must not be committed to Git.</li>
+    <li><strong>Ignore rules:</strong> the clean working tree check respects .gitignore.</li>
+    <li>Requires filter_shelllab 0.4.0.</li>
   </ul>
 
   <hr>
   <p><strong>Features</strong></p>
   <ul>
-    <li><strong>Automatic grading</strong> from a snapshot of the final state: files, content, permissions, owners, links, commands used, history and repositories.</li>
+    <li><strong>Automatic grading</strong> from a snapshot of the final state: files, content, permissions, ACLs, disk quotas, owners, links, commands used, history and repositories.</li>
     <li><strong>Weights and partial credit</strong> for every check, with a review of what passed.</li>
     <li><strong>Server check:</strong> the browser sends the snapshot and the server checks its integrity again.</li>
     <li><strong>Backup and restore</strong>, and replay of the attempt when it is reopened.</li>
