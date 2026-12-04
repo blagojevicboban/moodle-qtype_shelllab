@@ -5207,5 +5207,552 @@
     false
    ]
   }
+ },
+ {
+  "name": "acl-correct",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "file_acl",
+    "path": "/srv/project",
+    "expected": "u:ana:rwx,u:bob:rx",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project",
+    "expected": "default:user:ana:rwx",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/spec.txt",
+    "expected": "user:ana:rw-",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/spec.txt",
+    "expected": "mask::rw-",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/plan.txt",
+    "expected": "user:ana:rwx",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/srv/project",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225840,
+   "history": [
+    "setfacl -m u:ana:rwx,u:bob:rx /srv/project",
+    "setfacl -m u:ana:rw,u:bob:r /srv/project/spec.txt",
+    "setfacl -d -m u:ana:rwx /srv/project",
+    "touch /srv/project/plan.txt"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\nbob:x:1005:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\nbob:x:1005:1005::/home/bob:/bin/bash\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/bob": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "bob",
+     "group": "bob"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/project": {
+     "type": "dir",
+     "mode": "0770",
+     "owner": "student",
+     "group": "student",
+     "acl": "user::rwx,user:ana:rwx,user:bob:r-x,group::r-x,mask::rwx,other::---",
+     "defaultAcl": "user::rwx,user:ana:rwx,group::r-x,mask::rwx,other::---"
+    },
+    "/srv/project/plan.txt": {
+     "type": "file",
+     "mode": "0660",
+     "owner": "student",
+     "group": "student",
+     "content": "",
+     "acl": "user::rw-,user:ana:rwx,group::r-x,mask::rw-,other::---"
+    },
+    "/srv/project/spec.txt": {
+     "type": "file",
+     "mode": "0660",
+     "owner": "student",
+     "group": "student",
+     "content": "spec\n",
+     "acl": "user::rw-,user:ana:rw-,user:bob:r--,group::r--,mask::rw-,other::---"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": []
+  },
+  "expected": {
+   "fraction": 1,
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "acl-no-default",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "file_acl",
+    "path": "/srv/project",
+    "expected": "u:ana:rwx,u:bob:rx",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project",
+    "expected": "default:user:ana:rwx",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/spec.txt",
+    "expected": "user:ana:rw-",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/spec.txt",
+    "expected": "mask::rw-",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/plan.txt",
+    "expected": "user:ana:rwx",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/srv/project",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225780,
+   "history": [
+    "setfacl -m u:ana:rwx,u:bob:rx /srv/project",
+    "setfacl -m u:ana:rw /srv/project/spec.txt",
+    "touch /srv/project/plan.txt"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\nbob:x:1005:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\nbob:x:1005:1005::/home/bob:/bin/bash\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/bob": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "bob",
+     "group": "bob"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/project": {
+     "type": "dir",
+     "mode": "0770",
+     "owner": "student",
+     "group": "student",
+     "acl": "user::rwx,user:ana:rwx,user:bob:r-x,group::r-x,mask::rwx,other::---"
+    },
+    "/srv/project/plan.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": ""
+    },
+    "/srv/project/spec.txt": {
+     "type": "file",
+     "mode": "0660",
+     "owner": "student",
+     "group": "student",
+     "content": "spec\n",
+     "acl": "user::rw-,user:ana:rw-,group::r--,mask::rw-,other::---"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": []
+  },
+  "expected": {
+   "fraction": 0.6,
+   "passed": [
+    true,
+    false,
+    true,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "acl-wrong-mask",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "file_acl",
+    "path": "/srv/project",
+    "expected": "u:ana:rwx,u:bob:rx",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project",
+    "expected": "default:user:ana:rwx",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/spec.txt",
+    "expected": "user:ana:rw-",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/spec.txt",
+    "expected": "mask::rw-",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/plan.txt",
+    "expected": "user:ana:rwx",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/srv/project",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225840,
+   "history": [
+    "setfacl -m u:ana:rwx,u:bob:rx /srv/project",
+    "setfacl -d -m u:ana:rwx /srv/project",
+    "setfacl -n -m u:ana:rw /srv/project/spec.txt",
+    "touch /srv/project/plan.txt"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\nbob:x:1005:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\nbob:x:1005:1005::/home/bob:/bin/bash\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/bob": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "bob",
+     "group": "bob"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/project": {
+     "type": "dir",
+     "mode": "0770",
+     "owner": "student",
+     "group": "student",
+     "acl": "user::rwx,user:ana:rwx,user:bob:r-x,group::r-x,mask::rwx,other::---",
+     "defaultAcl": "user::rwx,user:ana:rwx,group::r-x,mask::rwx,other::---"
+    },
+    "/srv/project/plan.txt": {
+     "type": "file",
+     "mode": "0660",
+     "owner": "student",
+     "group": "student",
+     "content": "",
+     "acl": "user::rw-,user:ana:rwx,group::r-x,mask::rw-,other::---"
+    },
+    "/srv/project/spec.txt": {
+     "type": "file",
+     "mode": "0640",
+     "owner": "student",
+     "group": "student",
+     "content": "spec\n",
+     "acl": "user::rw-,user:ana:rw-,group::r--,mask::r--,other::---"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": []
+  },
+  "expected": {
+   "fraction": 0.8,
+   "passed": [
+    true,
+    true,
+    true,
+    false,
+    true
+   ]
+  }
+ },
+ {
+  "name": "acl-removed",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "file_acl",
+    "path": "/srv/project",
+    "expected": "u:ana:rwx,u:bob:rx",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project",
+    "expected": "default:user:ana:rwx",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/spec.txt",
+    "expected": "user:ana:rw-",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/spec.txt",
+    "expected": "mask::rw-",
+    "weight": 1
+   },
+   {
+    "type": "file_acl",
+    "path": "/srv/project/plan.txt",
+    "expected": "user:ana:rwx",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/srv/project",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225900,
+   "history": [
+    "setfacl -m u:ana:rwx,u:bob:rx /srv/project",
+    "setfacl -d -m u:ana:rwx /srv/project",
+    "setfacl -m u:ana:rw /srv/project/spec.txt",
+    "setfacl -b /srv/project",
+    "touch /srv/project/plan.txt"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\nbob:x:1005:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\nbob:x:1005:1005::/home/bob:/bin/bash\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/bob": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "bob",
+     "group": "bob"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/project": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/project/plan.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": ""
+    },
+    "/srv/project/spec.txt": {
+     "type": "file",
+     "mode": "0660",
+     "owner": "student",
+     "group": "student",
+     "content": "spec\n",
+     "acl": "user::rw-,user:ana:rw-,group::r--,mask::rw-,other::---"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": []
+  },
+  "expected": {
+   "fraction": 0.4,
+   "passed": [
+    false,
+    false,
+    true,
+    true,
+    false
+   ]
+  }
  }
 ]

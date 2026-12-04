@@ -26,6 +26,7 @@ $string['check_command_not_used'] = 'Komanda nije korišćena';
 $string['check_command_used'] = 'Korišćena komanda';
 $string['check_cwd_equals'] = 'Trenutni direktorijum';
 $string['check_dir_exists'] = 'Direktorijum postoji';
+$string['check_file_acl'] = 'ACL stavka';
 $string['check_file_content_equals'] = 'Sadržaj fajla';
 $string['check_file_content_regex'] = 'Sadržaj fajla odgovara';
 $string['check_file_exists'] = 'Fajl postoji';

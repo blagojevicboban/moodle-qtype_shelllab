@@ -243,4 +243,29 @@ final class verifier_test extends \basic_testcase {
         $this->assertFalse(verifier::check($snap, ['type' => 'git_tag_exists', 'tag' => 'v1']));
         $this->assertTrue(verifier::check($snap, ['type' => 'git_file_tracked', 'file' => 'pozdrav.txt', 'branch' => 'en']));
     }
+
+    /**
+     * ACL checks handle base permissions, short forms, symlinks, malformed entries and snapshot validation.
+     */
+    public function test_acl_checks(): void {
+        $f = self::fixture('acl-correct');
+        $snap = $f['snapshot'];
+        $this->assertTrue(verifier::check($snap, [
+            'type' => 'file_acl',
+            'path' => '/srv/project',
+            'expected' => 'u:ana:7,d:u:ana:rwx',
+        ]));
+        $this->assertTrue(verifier::check($snap, ['type' => 'file_acl', 'path' => '/srv/project/spec.txt', 'expected' => 'o::-']));
+        foreach (['', 'u:ana', 'x:ana:r', 'mask:ana:r', 'u:ana:rr', 'u:ana:9'] as $bad) {
+            $this->assertFalse(verifier::check($snap, ['type' => 'file_acl', 'path' => '/srv/project', 'expected' => $bad]), $bad);
+        }
+        $snap['files']['/srv/project/link'] = ['type' => 'link', 'mode' => '0777', 'target' => 'spec.txt'];
+        $this->assertFalse(verifier::check($snap, ['type' => 'file_acl', 'path' => '/srv/project/link', 'expected' => 'u::rwx']));
+        $badacl = $snap;
+        $badacl['files']['/srv/project']['acl'] = 123;
+        $this->assertSame('invalid', verifier::verify(json_encode($badacl), $f['assertions'], $f['clock'])['error']);
+        $baddacl = $snap;
+        $baddacl['files']['/srv/project/spec.txt']['defaultAcl'] = 'user::rw-';
+        $this->assertSame('invalid', verifier::verify(json_encode($baddacl), $f['assertions'], $f['clock'])['error']);
+    }
 }

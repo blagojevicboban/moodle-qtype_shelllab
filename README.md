@@ -1,7 +1,7 @@
 # ShellLab question type for Moodle (qtype_shelllab)
 
 Linux and Git questions: the student solves a task in the simulated ShellLab terminal (from `filter_shelllab`), and
-the question is graded automatically from the final state: files, permissions, owners, the working directory, the
+the question is graded automatically from the final state: files, permissions, ACLs, owners, the working directory, the
 commands used, branches and commits.
 
 **Status: 0.2.0 alpha (phase 1).** The student works in the full terminal of filter_shelllab 0.2.0 (colours, Tab

@@ -47,7 +47,7 @@ class verifier {
 
     /** @var string[] Known assertion types. */
     public const TYPES = ['file_exists', 'dir_exists', 'file_not_exists', 'file_content_equals', 'file_content_regex',
-        'file_mode', 'file_owner', 'symlink_target', 'cwd_equals', 'command_used', 'command_not_used', 'max_commands',
+        'file_mode', 'file_owner', 'file_acl', 'symlink_target', 'cwd_equals', 'command_used', 'command_not_used', 'max_commands',
         'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
         'git_file_not_tracked', 'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced'];
 
@@ -102,6 +102,8 @@ class verifier {
                     || !is_string($file['mode'] ?? null)
                     || ($file['type'] === 'file' && !is_string($file['content'] ?? null))
                     || ($file['type'] === 'link' && !is_string($file['target'] ?? null))
+                    || (isset($file['acl']) && ($file['type'] === 'link' || !is_string($file['acl'])))
+                    || (isset($file['defaultAcl']) && ($file['type'] !== 'dir' || !is_string($file['defaultAcl'])))
             ) {
                 return 'invalid';
             }
@@ -459,6 +461,93 @@ class verifier {
     }
 
     /**
+     * Format 3 permission bits (0..7) as rwx.
+     *
+     * @param int $n
+     * @return string
+     */
+    private static function rwx_text(int $n): string {
+        return (($n & 4) ? 'r' : '-') . (($n & 2) ? 'w' : '-') . (($n & 1) ? 'x' : '-');
+    }
+
+    /**
+     * Parse and canonicalise one expected ACL entry like "u:ana:rw" or "default:group:devs:r-x".
+     *
+     * @param string $raw
+     * @return array|null [bool $isdefault, string $entry]
+     */
+    private static function parse_acl_entry(string $raw): ?array {
+        $tags = ['u' => 'user', 'user' => 'user', 'g' => 'group', 'group' => 'group',
+            'm' => 'mask', 'mask' => 'mask', 'o' => 'other', 'other' => 'other'];
+        $parts = explode(':', trim($raw));
+        $isdefault = false;
+        if ($parts[0] === 'd' || $parts[0] === 'default') {
+            $isdefault = true;
+            array_shift($parts);
+        }
+        if (count($parts) !== 3 || !isset($tags[$parts[0]])) {
+            return null;
+        }
+        $tag = $tags[$parts[0]];
+        $who = $parts[1];
+        if (($tag === 'mask' || $tag === 'other') && $who !== '') {
+            return null;
+        }
+        $p = $parts[2];
+        $perm = null;
+        if (preg_match('/^[0-7]$/', $p) === 1) {
+            $perm = self::rwx_text((int)$p);
+        } else if (preg_match('/^[rwx-]{1,3}$/', $p) === 1) {
+            $counts = ['r' => 0, 'w' => 0, 'x' => 0];
+            $len = strlen($p);
+            for ($i = 0; $i < $len; $i++) {
+                $c = $p[$i];
+                if ($c !== '-' && ++$counts[$c] > 1) {
+                    return null;
+                }
+            }
+            $perm = ($counts['r'] ? 'r' : '-') . ($counts['w'] ? 'w' : '-') . ($counts['x'] ? 'x' : '-');
+        }
+        return $perm !== null ? [$isdefault, $tag . ':' . $who . ':' . $perm] : null;
+    }
+
+    /**
+     * Check that every comma-separated ACL entry in expected is present on the file snapshot.
+     *
+     * @param array|null $file
+     * @param mixed $expected
+     * @return bool
+     */
+    private static function check_acl(?array $file, $expected): bool {
+        if ($file === null || $file['type'] === 'link' || !is_string($expected) || trim($expected) === '') {
+            return false;
+        }
+        if (isset($file['acl']) && is_string($file['acl']) && $file['acl'] !== '') {
+            $access = explode(',', $file['acl']);
+        } else {
+            $m = octdec($file['mode']);
+            $access = [
+                'user::' . self::rwx_text(($m >> 6) & 7),
+                'group::' . self::rwx_text(($m >> 3) & 7),
+                'other::' . self::rwx_text($m & 7),
+            ];
+        }
+        $def = $file['type'] === 'dir' && isset($file['defaultAcl']) && is_string($file['defaultAcl']) && $file['defaultAcl'] !== ''
+            ? explode(',', $file['defaultAcl']) : [];
+        foreach (explode(',', $expected) as $item) {
+            $parsed = self::parse_acl_entry($item);
+            if ($parsed === null) {
+                return false;
+            }
+            [$isdefault, $entry] = $parsed;
+            if (!in_array($entry, $isdefault ? $def : $access, true)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Evaluate one assertion.
      *
      * @param array $snap
@@ -496,6 +585,8 @@ class verifier {
                 return $f !== null && octdec($f['mode']) === octdec((string)($a['expected'] ?? ''));
             case 'file_owner':
                 return $f !== null && ($f['owner'] ?? null) === ($a['expected'] ?? null);
+            case 'file_acl':
+                return self::check_acl($f, $a['expected'] ?? null);
             case 'symlink_target':
                 return $f !== null && $f['type'] === 'link' && $f['target'] === ($a['expected'] ?? null);
             case 'cwd_equals':

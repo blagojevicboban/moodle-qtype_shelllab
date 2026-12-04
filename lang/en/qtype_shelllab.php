@@ -26,6 +26,7 @@ $string['check_command_not_used'] = 'Command not used';
 $string['check_command_used'] = 'Command used';
 $string['check_cwd_equals'] = 'Current directory';
 $string['check_dir_exists'] = 'Directory exists';
+$string['check_file_acl'] = 'ACL entry';
 $string['check_file_content_equals'] = 'File content';
 $string['check_file_content_regex'] = 'File content matches';
 $string['check_file_exists'] = 'File exists';
