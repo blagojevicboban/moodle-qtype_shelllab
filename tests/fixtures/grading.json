@@ -39,6 +39,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -109,6 +116,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -160,6 +178,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -230,6 +255,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -282,6 +318,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -352,6 +395,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -401,6 +455,13 @@
    "history": [],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -464,6 +525,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -518,6 +590,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -689,6 +768,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -744,6 +834,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -904,6 +1001,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -960,6 +1068,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -1138,6 +1253,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -1194,6 +1320,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -1365,6 +1498,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -1420,6 +1564,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -1648,6 +1799,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -1699,6 +1861,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -1908,6 +2077,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -1961,6 +2141,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -2185,6 +2372,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -2246,6 +2444,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -2657,6 +2862,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -2717,6 +2933,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -3057,6 +3280,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -3103,6 +3337,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -3319,6 +3560,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -3363,6 +3615,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -3579,6 +3838,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -3624,6 +3894,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -3847,6 +4124,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -3892,6 +4180,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -4115,6 +4410,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -4162,6 +4468,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -4387,6 +4700,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -4432,6 +4756,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -4661,6 +4992,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -4706,6 +5048,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -4922,6 +5271,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -4974,6 +5334,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -5160,6 +5527,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -5211,6 +5589,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -5377,6 +5762,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -5428,6 +5824,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -5587,6 +5990,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -5656,6 +6070,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -5711,6 +6132,17 @@
      "name": "ssh",
      "active": "inactive",
      "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
     }
    ]
   },
@@ -5782,6 +6214,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -5837,6 +6276,17 @@
      "name": "ssh",
      "active": "inactive",
      "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
     }
    ]
   },
@@ -5910,6 +6360,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -5965,6 +6422,17 @@
      "name": "ssh",
      "active": "inactive",
      "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
     }
    ]
   },
@@ -6043,6 +6511,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -6112,6 +6587,17 @@
      "name": "ssh",
      "active": "active",
      "enabled": true
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
     }
    ]
   },
@@ -6191,6 +6677,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -6260,6 +6753,17 @@
      "name": "ssh",
      "active": "inactive",
      "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
     }
    ]
   },
@@ -6341,6 +6845,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -6411,6 +6922,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -6423,6 +6945,558 @@
     false,
     false,
     true,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "disks-correct",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb1",
+    "expected": "500M"
+   },
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb1",
+    "expected": "ext4 label=data"
+   },
+   {
+    "type": "mounted",
+    "path": "/mnt/data/",
+    "device": "/dev/sdb1"
+   },
+   {
+    "type": "mounted",
+    "path": "/media"
+   },
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb2",
+    "expected": "unformatted"
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767226200,
+   "history": [
+    "sudo fdisk /dev/sdb",
+    "n",
+    "",
+    "",
+    "",
+    "+500M",
+    "w",
+    "sudo mkfs.ext4 -L data /dev/sdb1",
+    "sudo mkdir -p /mnt/data",
+    "sudo mount /dev/sdb1 /mnt/data"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/mnt": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/mnt/data": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/mnt/data/lost+found": {
+     "type": "dir",
+     "mode": "0700",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    },
+    {
+     "device": "/dev/sdb1",
+     "sectors": 1024000,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "data",
+     "uuid": "9544d866-2fad-43b1-a6e5-4567fa15607a",
+     "mountpoint": "/mnt/data"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.6,
+   "passed": [
+    true,
+    true,
+    true,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "disks-wrong-size-not-mounted",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb1",
+    "expected": "500M"
+   },
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb1",
+    "expected": "ext4 label=data"
+   },
+   {
+    "type": "mounted",
+    "path": "/mnt/data/",
+    "device": "/dev/sdb1"
+   },
+   {
+    "type": "mounted",
+    "path": "/media"
+   },
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb2",
+    "expected": "unformatted"
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225720,
+   "history": [
+    "printf 'n\n\n\n\n+600M\nw\n' | sudo fdisk /dev/sdb",
+    "sudo mkfs.ext4 -L data /dev/sdb1"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    },
+    {
+     "device": "/dev/sdb1",
+     "sectors": 1228800,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "data",
+     "uuid": "9544d866-2fad-43b1-a6e5-4567fa15607a",
+     "mountpoint": ""
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.2,
+   "passed": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "disks-vfat-elsewhere",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb1",
+    "expected": "500M"
+   },
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb1",
+    "expected": "ext4 label=data"
+   },
+   {
+    "type": "mounted",
+    "path": "/mnt/data/",
+    "device": "/dev/sdb1"
+   },
+   {
+    "type": "mounted",
+    "path": "/media"
+   },
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb2",
+    "expected": "unformatted"
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225840,
+   "history": [
+    "printf 'n\n\n\n\n+500M\nw\n' | sudo fdisk /dev/sdb",
+    "sudo mkfs.vfat -n data /dev/sdb1",
+    "sudo mkdir /media",
+    "sudo mount /dev/sdb1 /media"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/media": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    },
+    {
+     "device": "/dev/sdb1",
+     "sectors": 1024000,
+     "type": "83",
+     "fstype": "vfat",
+     "label": "data",
+     "uuid": "9544-D866",
+     "mountpoint": "/media"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.4,
+   "passed": [
+    true,
+    false,
+    false,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "disks-untouched",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb1",
+    "expected": "500M"
+   },
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb1",
+    "expected": "ext4 label=data"
+   },
+   {
+    "type": "mounted",
+    "path": "/mnt/data/",
+    "device": "/dev/sdb1"
+   },
+   {
+    "type": "mounted",
+    "path": "/media"
+   },
+   {
+    "type": "disk_partition",
+    "device": "/dev/sdb2",
+    "expected": "unformatted"
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "lsblk"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0,
+   "passed": [
+    false,
+    false,
+    false,
     false,
     false
    ]
@@ -6478,6 +7552,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -6570,6 +7651,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -6632,6 +7724,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -6722,6 +7821,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -6785,6 +7895,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -6877,6 +7994,17 @@
      "active": "inactive",
      "enabled": false
     }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
    ]
   },
   "expected": {
@@ -6941,6 +8069,13 @@
    ],
    "edits": [],
    "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
     "/etc/group": {
      "type": "file",
      "mode": "0644",
@@ -7029,6 +8164,17 @@
      "name": "ssh",
      "active": "inactive",
      "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
     }
    ]
   },
