@@ -48,8 +48,8 @@ class verifier {
     /** @var string[] Known assertion types. */
     public const TYPES = ['file_exists', 'dir_exists', 'file_not_exists', 'file_content_equals', 'file_content_regex',
         'file_mode', 'file_owner', 'file_acl', 'quota_limits',
-        'service_state', 'symlink_target', 'cwd_equals', 'command_used', 'command_not_used', 'max_commands',
-        'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
+        'service_state', 'disk_partition', 'mounted', 'symlink_target', 'cwd_equals', 'command_used', 'command_not_used',
+        'max_commands', 'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
         'git_file_not_tracked', 'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced'];
 
     /**
@@ -85,6 +85,29 @@ class verifier {
                     || !is_bool($service['enabled'] ?? null)
             ) {
                 return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Are the partition records of a snapshot well formed?
+     *
+     * @param mixed $disks
+     * @return bool
+     */
+    private static function disks_are_valid($disks): bool {
+        if (!is_array($disks)) {
+            return false;
+        }
+        foreach ($disks as $partition) {
+            if (!is_array($partition) || !is_int($partition['sectors'] ?? null)) {
+                return false;
+            }
+            foreach (['device', 'fstype', 'label', 'mountpoint'] as $key) {
+                if (!is_string($partition[$key] ?? null)) {
+                    return false;
+                }
             }
         }
         return true;
@@ -161,6 +184,9 @@ class verifier {
             return 'invalid';
         }
         if (isset($snap['services']) && !self::services_are_valid($snap['services'])) {
+            return 'invalid';
+        }
+        if (isset($snap['disks']) && !self::disks_are_valid($snap['disks'])) {
             return 'invalid';
         }
         foreach ($snap['repos'] as $repo) {
@@ -603,6 +629,69 @@ class verifier {
     }
 
     /**
+     * Check a partition: expected holds words like "500M" (exact size), "ext4", "vfat", "unformatted" or "label=data".
+     *
+     * @param array $snap
+     * @param array $a assertion with device
+     * @return bool
+     */
+    private static function check_partition(array $snap, array $a): bool {
+        $expected = $a['expected'] ?? null;
+        if (!is_string($expected) || trim($expected) === '') {
+            return false;
+        }
+        $record = null;
+        foreach (is_array($snap['disks'] ?? null) ? $snap['disks'] : [] as $partition) {
+            if (is_array($partition) && ($partition['device'] ?? null) === ($a['device'] ?? null)) {
+                $record = $partition;
+                break;
+            }
+        }
+        if ($record === null) {
+            return false;
+        }
+        foreach (preg_split('/\s+/', trim($expected)) as $word) {
+            if (preg_match('/^([0-9]{1,9})([KMG])$/D', $word, $m)) {
+                // Sectors of 512 bytes.
+                $holds = ($record['sectors'] ?? null) === (int)$m[1] * ['K' => 2, 'M' => 2048, 'G' => 2097152][$m[2]];
+            } else if ($word === 'ext4' || $word === 'vfat') {
+                $holds = ($record['fstype'] ?? null) === $word;
+            } else if ($word === 'unformatted') {
+                $holds = ($record['fstype'] ?? null) === '';
+            } else {
+                $holds = strncmp($word, 'label=', 6) === 0 && ($record['label'] ?? null) === (string)substr($word, 6);
+            }
+            if (!$holds) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Check that a partition (the one given, or any) is mounted on a directory.
+     *
+     * @param array $snap
+     * @param array $a assertion with path and optionally device
+     * @return bool
+     */
+    private static function check_mounted(array $snap, array $a): bool {
+        if (!is_string($a['path'] ?? null) || $a['path'] === '') {
+            return false;
+        }
+        $path = self::norm($a['path']);
+        foreach (is_array($snap['disks'] ?? null) ? $snap['disks'] : [] as $partition) {
+            if (
+                is_array($partition) && ($partition['mountpoint'] ?? null) === $path
+                    && (!is_string($a['device'] ?? null) || ($partition['device'] ?? null) === $a['device'])
+            ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Check a service: expected holds words of "active", "inactive", "failed", "enabled" and "disabled" that must all hold.
      *
      * @param array $snap
@@ -718,6 +807,10 @@ class verifier {
                 return self::check_quota($snap, $a);
             case 'service_state':
                 return self::check_service($snap, $a);
+            case 'disk_partition':
+                return self::check_partition($snap, $a);
+            case 'mounted':
+                return self::check_mounted($snap, $a);
             case 'symlink_target':
                 return $f !== null && $f['type'] === 'link' && $f['target'] === ($a['expected'] ?? null);
             case 'cwd_equals':
