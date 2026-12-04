@@ -92,7 +92,24 @@
      "group": "root"
     }
    },
-   "repos": []
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
   },
   "expected": {
    "fraction": 1,
@@ -196,7 +213,24 @@
      "group": "root"
     }
    },
-   "repos": []
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
   },
   "expected": {
    "fraction": 0.7,
@@ -301,7 +335,24 @@
      "group": "root"
     }
    },
-   "repos": []
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
   },
   "expected": {
    "fraction": 0.5,
@@ -396,7 +447,24 @@
      "group": "root"
     }
    },
-   "repos": []
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
   },
   "expected": {
    "fraction": 0,
@@ -604,6 +672,23 @@
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -801,6 +886,23 @@
      "upstream": {},
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
     }
    ]
   },
@@ -1019,6 +1121,23 @@
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -1228,6 +1347,23 @@
      "upstream": {},
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
     }
    ]
   },
@@ -1495,6 +1631,23 @@
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -1737,6 +1890,23 @@
      "upstream": {},
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
     }
    ]
   },
@@ -1997,6 +2167,23 @@
      "upstream": {},
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
     }
    ]
   },
@@ -2453,6 +2640,23 @@
      "upstream": {},
      "config": {}
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -2836,6 +3040,23 @@
      "upstream": {},
      "config": {}
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -3081,6 +3302,23 @@
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -3323,6 +3561,23 @@
      "upstream": {},
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
     }
    ]
   },
@@ -3575,6 +3830,23 @@
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -3825,6 +4097,23 @@
      "upstream": {},
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
     }
    ]
   },
@@ -4080,6 +4369,23 @@
       "core.excludesFile": "/home/student/.ignore-global"
      },
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n.env\n"
+    }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
     }
    ]
   },
@@ -4338,6 +4644,23 @@
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -4582,6 +4905,23 @@
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -4803,6 +5143,23 @@
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -5003,6 +5360,23 @@
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -5196,6 +5570,23 @@
      "config": {},
      "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
     }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
    ]
   },
   "expected": {
@@ -5304,7 +5695,24 @@
      "group": "root"
     }
    },
-   "repos": []
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
   },
   "expected": {
    "fraction": 0.6666666666666666,
@@ -5413,7 +5821,24 @@
      "group": "root"
     }
    },
-   "repos": []
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
   },
   "expected": {
    "fraction": 0.16666666666666666,
@@ -5524,7 +5949,24 @@
      "group": "root"
     }
    },
-   "repos": []
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
   },
   "expected": {
    "fraction": 0,
@@ -5532,6 +5974,455 @@
     false,
     false,
     false,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "services-correct",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "command_used",
+    "pattern": "\\bjournalctl\\b|\\bnginx\\s+-t\\b|\\bsystemctl\\s+status\\b"
+   },
+   {
+    "type": "file_content_regex",
+    "path": "/etc/nginx/nginx.conf",
+    "pattern": "listen\\s+80\\s*;"
+   },
+   {
+    "type": "service_state",
+    "service": "nginx",
+    "expected": "active enabled"
+   },
+   {
+    "type": "service_state",
+    "service": "ssh",
+    "expected": "active enabled"
+   },
+   {
+    "type": "service_state",
+    "service": "cron",
+    "expected": "active enabled"
+   },
+   {
+    "type": "service_state",
+    "service": "nginx.service",
+    "expected": "failed"
+   },
+   {
+    "type": "service_state",
+    "service": "ssh",
+    "expected": "inactive disabled"
+   },
+   {
+    "type": "service_state",
+    "service": "nosuch",
+    "expected": "inactive"
+   },
+   {
+    "type": "service_state",
+    "service": "ssh",
+    "expected": ""
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225840,
+   "history": [
+    "sudo journalctl -u nginx",
+    "sudo sed -i 's/listen 80$/listen 80;/' /etc/nginx/nginx.conf",
+    "sudo systemctl enable --now nginx",
+    "sudo systemctl enable --now ssh"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/nginx": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/nginx/nginx.conf": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "events {\n}\n\nhttp {\n    server {\n        listen 80;\n        server_name lab01;\n        root /var/www/html;\n    }\n}\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/var/log/syslog": {
+     "type": "file",
+     "mode": "0640",
+     "owner": "root",
+     "group": "root",
+     "content": "2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\n2026-01-01T00:00:00.000000+00:00 lab01 nginx[624]: 2026/01/01 00:00:00 [emerg] 624#624: directive \"listen\" is not terminated by \";\" in /etc/nginx/nginx.conf:6\n2026-01-01T00:00:00.000000+00:00 lab01 nginx[624]: nginx: configuration file /etc/nginx/nginx.conf test failed\n2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE\n2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: nginx.service: Failed with result 'exit-code'.\n2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: Failed to start nginx.service - A high performance web server and a reverse proxy server.\n2026-01-01T00:03:00.000000+00:00 lab01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\n2026-01-01T00:03:00.000000+00:00 lab01 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\n2026-01-01T00:04:00.000000+00:00 lab01 systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...\n2026-01-01T00:04:00.000000+00:00 lab01 systemd[1]: Started ssh.service - OpenBSD Secure Shell server.\n"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "ssh",
+     "active": "active",
+     "enabled": true
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.5555555555555556,
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "services-untouched",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "command_used",
+    "pattern": "\\bjournalctl\\b|\\bnginx\\s+-t\\b|\\bsystemctl\\s+status\\b"
+   },
+   {
+    "type": "file_content_regex",
+    "path": "/etc/nginx/nginx.conf",
+    "pattern": "listen\\s+80\\s*;"
+   },
+   {
+    "type": "service_state",
+    "service": "nginx",
+    "expected": "active enabled"
+   },
+   {
+    "type": "service_state",
+    "service": "ssh",
+    "expected": "active enabled"
+   },
+   {
+    "type": "service_state",
+    "service": "cron",
+    "expected": "active enabled"
+   },
+   {
+    "type": "service_state",
+    "service": "nginx.service",
+    "expected": "failed"
+   },
+   {
+    "type": "service_state",
+    "service": "ssh",
+    "expected": "inactive disabled"
+   },
+   {
+    "type": "service_state",
+    "service": "nosuch",
+    "expected": "inactive"
+   },
+   {
+    "type": "service_state",
+    "service": "ssh",
+    "expected": ""
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 3,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "systemctl status nginx"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/nginx": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/nginx/nginx.conf": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "events {\n}\n\nhttp {\n    server {\n        listen 80\n        server_name lab01;\n        root /var/www/html;\n    }\n}\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/var/log/syslog": {
+     "type": "file",
+     "mode": "0640",
+     "owner": "root",
+     "group": "root",
+     "content": "2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\n2026-01-01T00:00:00.000000+00:00 lab01 nginx[624]: 2026/01/01 00:00:00 [emerg] 624#624: directive \"listen\" is not terminated by \";\" in /etc/nginx/nginx.conf:6\n2026-01-01T00:00:00.000000+00:00 lab01 nginx[624]: nginx: configuration file /etc/nginx/nginx.conf test failed\n2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE\n2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: nginx.service: Failed with result 'exit-code'.\n2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: Failed to start nginx.service - A high performance web server and a reverse proxy server.\n"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "failed",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.4444444444444444,
+   "passed": [
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "services-started-not-enabled",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "command_used",
+    "pattern": "\\bjournalctl\\b|\\bnginx\\s+-t\\b|\\bsystemctl\\s+status\\b"
+   },
+   {
+    "type": "file_content_regex",
+    "path": "/etc/nginx/nginx.conf",
+    "pattern": "listen\\s+80\\s*;"
+   },
+   {
+    "type": "service_state",
+    "service": "nginx",
+    "expected": "active enabled"
+   },
+   {
+    "type": "service_state",
+    "service": "ssh",
+    "expected": "active enabled"
+   },
+   {
+    "type": "service_state",
+    "service": "cron",
+    "expected": "active enabled"
+   },
+   {
+    "type": "service_state",
+    "service": "nginx.service",
+    "expected": "failed"
+   },
+   {
+    "type": "service_state",
+    "service": "ssh",
+    "expected": "inactive disabled"
+   },
+   {
+    "type": "service_state",
+    "service": "nosuch",
+    "expected": "inactive"
+   },
+   {
+    "type": "service_state",
+    "service": "ssh",
+    "expected": ""
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225780,
+   "history": [
+    "sudo sed -i 's/listen 80$/listen 80;/' /etc/nginx/nginx.conf",
+    "sudo systemctl start nginx",
+    "sudo systemctl stop cron"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/nginx": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/nginx/nginx.conf": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "events {\n}\n\nhttp {\n    server {\n        listen 80;\n        server_name lab01;\n        root /var/www/html;\n    }\n}\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/var/log/syslog": {
+     "type": "file",
+     "mode": "0640",
+     "owner": "root",
+     "group": "root",
+     "content": "2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\n2026-01-01T00:00:00.000000+00:00 lab01 nginx[624]: 2026/01/01 00:00:00 [emerg] 624#624: directive \"listen\" is not terminated by \";\" in /etc/nginx/nginx.conf:6\n2026-01-01T00:00:00.000000+00:00 lab01 nginx[624]: nginx: configuration file /etc/nginx/nginx.conf test failed\n2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE\n2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: nginx.service: Failed with result 'exit-code'.\n2026-01-01T00:00:00.000000+00:00 lab01 systemd[1]: Failed to start nginx.service - A high performance web server and a reverse proxy server.\n2026-01-01T00:02:00.000000+00:00 lab01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\n2026-01-01T00:02:00.000000+00:00 lab01 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\n2026-01-01T00:03:00.000000+00:00 lab01 systemd[1]: Stopping cron.service - Regular background program processing daemon...\n2026-01-01T00:03:00.000000+00:00 lab01 systemd[1]: cron.service: Deactivated successfully.\n2026-01-01T00:03:00.000000+00:00 lab01 systemd[1]: Stopped cron.service - Regular background program processing daemon.\n"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "inactive",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "active",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
+  },
+  "expected": {
+   "fraction": 0.2222222222222222,
+   "passed": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
     false,
     false
    ]
@@ -5662,7 +6553,24 @@
      "group": "root"
     }
    },
-   "repos": []
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
   },
   "expected": {
    "fraction": 1,
@@ -5797,7 +6705,24 @@
      "group": "root"
     }
    },
-   "repos": []
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
   },
   "expected": {
    "fraction": 0.6,
@@ -5935,7 +6860,24 @@
      "group": "root"
     }
    },
-   "repos": []
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
   },
   "expected": {
    "fraction": 0.8,
@@ -6071,7 +7013,24 @@
      "group": "root"
     }
    },
-   "repos": []
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ]
   },
   "expected": {
    "fraction": 0.4,

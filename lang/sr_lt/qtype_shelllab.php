@@ -45,6 +45,7 @@ $string['check_git_tag_exists'] = 'Tag postoji';
 $string['check_last_exit_code'] = 'Izlazni kod poslednje komande';
 $string['check_max_commands'] = 'Najviše ovoliko komandi';
 $string['check_quota_limits'] = 'Kvota diska';
+$string['check_service_state'] = 'Stanje servisa';
 $string['check_symlink_target'] = 'Simbolička veza';
 $string['checkfailed'] = 'Nije urađeno';
 $string['checkpassed'] = 'Urađeno';
