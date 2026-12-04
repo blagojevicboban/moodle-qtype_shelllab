@@ -1,5 +1,283 @@
 [
  {
+  "name": "cron-running",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "file_content_regex",
+    "path": "/var/spool/cron/crontabs/student",
+    "pattern": "ticks"
+   },
+   {
+    "type": "file_content_regex",
+    "path": "/home/student/ticks",
+    "pattern": "^tick\\ntick"
+   },
+   {
+    "type": "service_state",
+    "service": "cron",
+    "expected": "active"
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225780,
+   "history": [
+    "echo \"* * * * * echo tick >> ticks\" | crontab -",
+    "pwd",
+    "pwd"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/ticks": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "tick\ntick\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/var/log/syslog": {
+     "type": "file",
+     "mode": "0640",
+     "owner": "root",
+     "group": "root",
+     "content": "2026-01-01T00:02:00.000000+00:00 lab01 CRON[624]: (student) CMD (echo tick >> ticks)\n2026-01-01T00:03:00.000000+00:00 lab01 CRON[636]: (student) CMD (echo tick >> ticks)\n"
+    },
+    "/var/spool/cron/crontabs/student": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "* * * * * echo tick >> ticks\n"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 1,
+   "passed": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "name": "cron-stopped",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "file_content_regex",
+    "path": "/var/spool/cron/crontabs/student",
+    "pattern": "ticks"
+   },
+   {
+    "type": "file_content_regex",
+    "path": "/home/student/ticks",
+    "pattern": "^tick\\ntick"
+   },
+   {
+    "type": "service_state",
+    "service": "cron",
+    "expected": "active"
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225840,
+   "history": [
+    "sudo systemctl stop cron",
+    "echo \"* * * * * echo tick >> ticks\" | crontab -",
+    "pwd",
+    "pwd"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/var/log/syslog": {
+     "type": "file",
+     "mode": "0640",
+     "owner": "root",
+     "group": "root",
+     "content": "2026-01-01T00:01:00.000000+00:00 lab01 systemd[1]: Stopping cron.service - Regular background program processing daemon...\n2026-01-01T00:01:00.000000+00:00 lab01 systemd[1]: cron.service: Deactivated successfully.\n2026-01-01T00:01:00.000000+00:00 lab01 systemd[1]: Stopped cron.service - Regular background program processing daemon.\n"
+    },
+    "/var/spool/cron/crontabs/student": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "* * * * * echo tick >> ticks\n"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "inactive",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.3333333333333333,
+   "passed": [
+    true,
+    false,
+    false
+   ]
+  }
+ },
+ {
   "name": "packages-correct",
   "clock": 1767225600,
   "assertions": [
