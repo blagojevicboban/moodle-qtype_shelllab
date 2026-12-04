@@ -44,6 +44,7 @@ $string['check_git_remote_synced'] = 'Remote branch synced';
 $string['check_git_tag_exists'] = 'Tag exists';
 $string['check_last_exit_code'] = 'Exit status of the last command';
 $string['check_max_commands'] = 'At most this many commands';
+$string['check_quota_limits'] = 'Disk quota';
 $string['check_symlink_target'] = 'Symbolic link';
 $string['checkfailed'] = 'Not done';
 $string['checkpassed'] = 'Done';

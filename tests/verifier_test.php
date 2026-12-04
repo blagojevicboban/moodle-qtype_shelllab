@@ -245,6 +245,22 @@ final class verifier_test extends \basic_testcase {
     }
 
     /**
+     * Quota checks read the limits of the snapshot and reject malformed records and expectations.
+     */
+    public function test_quota_checks(): void {
+        $f = self::fixture('quota-correct');
+        $snap = $f['snapshot'];
+        $check = ['type' => 'quota_limits', 'user' => 'ana', 'expected' => '10M 12M 100 120'];
+        $this->assertTrue(verifier::check($snap, $check));
+        $this->assertFalse(verifier::check($snap, ['expected' => '10M 12M 100 121'] + $check));
+        $this->assertFalse(verifier::check($snap, ['expected' => "10M 12M 100"] + $check));
+        $this->assertFalse(verifier::check($snap, ['type' => 'quota_limits', 'expected' => '10M 12M 100 120']));
+        $snap['quotas'][0]['bsoft'] = '10240';
+        $result = verifier::verify(json_encode($snap), [$check], $f['clock']);
+        $this->assertSame('invalid', $result['error']);
+    }
+
+    /**
      * ACL checks handle base permissions, short forms, symlinks, malformed entries and snapshot validation.
      */
     public function test_acl_checks(): void {

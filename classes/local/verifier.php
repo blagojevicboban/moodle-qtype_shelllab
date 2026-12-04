@@ -47,7 +47,8 @@ class verifier {
 
     /** @var string[] Known assertion types. */
     public const TYPES = ['file_exists', 'dir_exists', 'file_not_exists', 'file_content_equals', 'file_content_regex',
-        'file_mode', 'file_owner', 'file_acl', 'symlink_target', 'cwd_equals', 'command_used', 'command_not_used', 'max_commands',
+        'file_mode', 'file_owner', 'file_acl', 'quota_limits',
+        'symlink_target', 'cwd_equals', 'command_used', 'command_not_used', 'max_commands',
         'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
         'git_file_not_tracked', 'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced'];
 
@@ -65,6 +66,32 @@ class verifier {
             return ['fraction' => 0.0, 'results' => [], 'error' => $error];
         }
         return self::grade($snap, $assertions) + ['error' => null];
+    }
+
+    /**
+     * Are the quota records of a snapshot well formed?
+     *
+     * @param mixed $quotas
+     * @return bool
+     */
+    private static function quotas_are_valid($quotas): bool {
+        if (!is_array($quotas)) {
+            return false;
+        }
+        foreach ($quotas as $quota) {
+            if (
+                !is_array($quota) || !in_array($quota['type'] ?? null, ['user', 'group'], true)
+                    || !is_string($quota['name'] ?? null)
+            ) {
+                return false;
+            }
+            foreach (['bsoft', 'bhard', 'isoft', 'ihard'] as $key) {
+                if (!is_int($quota[$key] ?? null) && !is_float($quota[$key] ?? null)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     /**
@@ -107,6 +134,9 @@ class verifier {
             ) {
                 return 'invalid';
             }
+        }
+        if (isset($snap['quotas']) && !self::quotas_are_valid($snap['quotas'])) {
+            return 'invalid';
         }
         foreach ($snap['repos'] as $repo) {
             if (!is_array($repo) || !self::repo_is_consistent($repo)) {
@@ -548,6 +578,42 @@ class verifier {
     }
 
     /**
+     * Check the limits of a user or group: expected is "bsoft bhard isoft ihard" as setquota takes them.
+     *
+     * @param array $snap
+     * @param array $a assertion with user or group
+     * @return bool
+     */
+    private static function check_quota(array $snap, array $a): bool {
+        $type = isset($a['group']) && is_string($a['group']) ? 'group' : 'user';
+        $name = $a[$type] ?? null;
+        $expected = $a['expected'] ?? null;
+        $fields = is_string($expected) ? preg_split('/\s+/', trim($expected)) : [];
+        if (!is_string($name) || $name === '' || count($fields) !== 4) {
+            return false;
+        }
+        $record = ['bsoft' => 0, 'bhard' => 0, 'isoft' => 0, 'ihard' => 0];
+        foreach (is_array($snap['quotas'] ?? null) ? $snap['quotas'] : [] as $quota) {
+            if (is_array($quota) && ($quota['type'] ?? null) === $type && ($quota['name'] ?? null) === $name) {
+                $record = $quota;
+                break;
+            }
+        }
+        $space = ['' => 1, 'K' => 1, 'M' => 1024, 'G' => 1048576, 'T' => 1073741824];
+        $count = ['' => 1, 'k' => 1000, 'm' => 1000000, 'g' => 1000000000, 't' => 1000000000000];
+        foreach (['bsoft', 'bhard', 'isoft', 'ihard'] as $i => $key) {
+            $units = $i < 2 ? $space : $count;
+            if (!preg_match('/^([0-9]{1,12})([A-Za-z]?)$/D', $fields[$i], $m) || !isset($units[$m[2]])) {
+                return false;
+            }
+            if ((float)$m[1] * $units[$m[2]] !== (float)($record[$key] ?? -1)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Evaluate one assertion.
      *
      * @param array $snap
@@ -587,6 +653,8 @@ class verifier {
                 return $f !== null && ($f['owner'] ?? null) === ($a['expected'] ?? null);
             case 'file_acl':
                 return self::check_acl($f, $a['expected'] ?? null);
+            case 'quota_limits':
+                return self::check_quota($snap, $a);
             case 'symlink_target':
                 return $f !== null && $f['type'] === 'link' && $f['target'] === ($a['expected'] ?? null);
             case 'cwd_equals':
