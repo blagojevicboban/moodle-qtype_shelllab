@@ -48,8 +48,9 @@ class verifier {
     /** @var string[] Known assertion types. */
     public const TYPES = ['file_exists', 'dir_exists', 'file_not_exists', 'file_content_equals', 'file_content_regex',
         'file_mode', 'file_owner', 'file_acl', 'quota_limits',
-        'symlink_target', 'cwd_equals', 'command_used', 'command_not_used', 'max_commands',
-        'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
+        'sudo_allowed', 'service_state', 'disk_partition', 'mounted', 'package_state', 'symlink_target', 'cwd_equals',
+        'command_used', 'command_not_used',
+        'max_commands', 'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
         'git_file_not_tracked', 'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced'];
 
     /**
@@ -66,6 +67,61 @@ class verifier {
             return ['fraction' => 0.0, 'results' => [], 'error' => $error];
         }
         return self::grade($snap, $assertions) + ['error' => null];
+    }
+
+    /**
+     * Are the service records of a snapshot well formed?
+     *
+     * @param mixed $services
+     * @return bool
+     */
+    private static function services_are_valid($services): bool {
+        if (!is_array($services)) {
+            return false;
+        }
+        foreach ($services as $service) {
+            if (
+                !is_array($service) || !is_string($service['name'] ?? null)
+                    || !in_array($service['active'] ?? null, ['active', 'inactive', 'failed'], true)
+                    || !is_bool($service['enabled'] ?? null)
+            ) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Are the partition records of a snapshot well formed?
+     *
+     * @param mixed $disks
+     * @return bool
+     */
+    private static function disks_are_valid($disks): bool {
+        if (!is_array($disks)) {
+            return false;
+        }
+        foreach ($disks as $partition) {
+            if (!is_array($partition) || !is_int($partition['sectors'] ?? null)) {
+                return false;
+            }
+            foreach (['device', 'fstype', 'label', 'mountpoint'] as $key) {
+                if (!is_string($partition[$key] ?? null)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Is the package list of a snapshot well formed?
+     *
+     * @param mixed $packages
+     * @return bool
+     */
+    private static function packages_are_valid($packages): bool {
+        return is_array($packages) && count(array_filter($packages, 'is_string')) === count($packages);
     }
 
     /**
@@ -136,6 +192,15 @@ class verifier {
             }
         }
         if (isset($snap['quotas']) && !self::quotas_are_valid($snap['quotas'])) {
+            return 'invalid';
+        }
+        if (isset($snap['services']) && !self::services_are_valid($snap['services'])) {
+            return 'invalid';
+        }
+        if (isset($snap['disks']) && !self::disks_are_valid($snap['disks'])) {
+            return 'invalid';
+        }
+        if (isset($snap['packages']) && !self::packages_are_valid($snap['packages'])) {
             return 'invalid';
         }
         foreach ($snap['repos'] as $repo) {
@@ -578,6 +643,121 @@ class verifier {
     }
 
     /**
+     * Check a partition: expected holds words like "500M" (exact size), "ext4", "vfat", "unformatted" or "label=data".
+     *
+     * @param array $snap
+     * @param array $a assertion with device
+     * @return bool
+     */
+    private static function check_partition(array $snap, array $a): bool {
+        $expected = $a['expected'] ?? null;
+        if (!is_string($expected) || trim($expected) === '') {
+            return false;
+        }
+        $record = null;
+        foreach (is_array($snap['disks'] ?? null) ? $snap['disks'] : [] as $partition) {
+            if (is_array($partition) && ($partition['device'] ?? null) === ($a['device'] ?? null)) {
+                $record = $partition;
+                break;
+            }
+        }
+        if ($record === null) {
+            return false;
+        }
+        foreach (preg_split('/\s+/', trim($expected)) as $word) {
+            if (preg_match('/^([0-9]{1,9})([KMG])$/D', $word, $m)) {
+                // Sectors of 512 bytes.
+                $holds = ($record['sectors'] ?? null) === (int)$m[1] * ['K' => 2, 'M' => 2048, 'G' => 2097152][$m[2]];
+            } else if ($word === 'ext4' || $word === 'vfat') {
+                $holds = ($record['fstype'] ?? null) === $word;
+            } else if ($word === 'unformatted') {
+                $holds = ($record['fstype'] ?? null) === '';
+            } else {
+                $holds = strncmp($word, 'label=', 6) === 0 && ($record['label'] ?? null) === (string)substr($word, 6);
+            }
+            if (!$holds) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Check a package: expected is "installed" or "removed".
+     *
+     * @param array $snap
+     * @param array $a assertion with package
+     * @return bool
+     */
+    private static function check_package(array $snap, array $a): bool {
+        if (!is_array($snap['packages'] ?? null) || !is_string($a['package'] ?? null) || $a['package'] === '') {
+            return false;
+        }
+        $installed = in_array($a['package'], $snap['packages'], true);
+        $expected = $a['expected'] ?? null;
+        return $expected === 'installed' ? $installed : $expected === 'removed' && !$installed;
+    }
+
+    /**
+     * Check that a partition (the one given, or any) is mounted on a directory.
+     *
+     * @param array $snap
+     * @param array $a assertion with path and optionally device
+     * @return bool
+     */
+    private static function check_mounted(array $snap, array $a): bool {
+        if (!is_string($a['path'] ?? null) || $a['path'] === '') {
+            return false;
+        }
+        $path = self::norm($a['path']);
+        foreach (is_array($snap['disks'] ?? null) ? $snap['disks'] : [] as $partition) {
+            if (
+                is_array($partition) && ($partition['mountpoint'] ?? null) === $path
+                    && (!is_string($a['device'] ?? null) || ($partition['device'] ?? null) === $a['device'])
+            ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Check a service: expected holds words of "active", "inactive", "failed", "enabled" and "disabled" that must all hold.
+     *
+     * @param array $snap
+     * @param array $a assertion with service
+     * @return bool
+     */
+    private static function check_service(array $snap, array $a): bool {
+        $name = is_string($a['service'] ?? null) ? preg_replace('/\.service$/D', '', $a['service']) : '';
+        $expected = $a['expected'] ?? null;
+        if (!is_string($expected) || trim($expected) === '') {
+            return false;
+        }
+        $record = null;
+        foreach (is_array($snap['services'] ?? null) ? $snap['services'] : [] as $service) {
+            if (is_array($service) && ($service['name'] ?? null) === $name) {
+                $record = $service;
+                break;
+            }
+        }
+        if ($record === null) {
+            return false;
+        }
+        foreach (preg_split('/\s+/', trim($expected)) as $word) {
+            if ($word === 'enabled' || $word === 'disabled') {
+                $holds = ($record['enabled'] ?? null) === ($word === 'enabled');
+            } else {
+                $holds = in_array($word, ['active', 'inactive', 'failed'], true) && ($record['active'] ?? null) === $word;
+            }
+            if (!$holds) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Check the limits of a user or group: expected is "bsoft bhard isoft ihard" as setquota takes them.
      *
      * @param array $snap
@@ -611,6 +791,50 @@ class verifier {
             }
         }
         return true;
+    }
+
+    /**
+     * May a user run a command with sudo under the rules in the files? The command is written with its full path;
+     * expected false asks that the user may not run it.
+     *
+     * @param array $snap
+     * @param array $a assertion with user, command, [runas], [expected]
+     * @return bool
+     */
+    private static function check_sudo(array $snap, array $a): bool {
+        $user = $a['user'] ?? null;
+        $command = $a['command'] ?? null;
+        $words = is_string($command) ? preg_split('/ +/', trim($command)) : [''];
+        if (!is_string($user) || $user === '' || substr($words[0], 0, 1) !== '/') {
+            return false;
+        }
+        $files = $snap['files'];
+        $records = static function (string $path) use ($files): array {
+            $f = $files[$path] ?? null;
+            $content = $f !== null && ($f['type'] ?? null) === 'file' ? (string)($f['content'] ?? '') : '';
+            return array_map(static fn($line) => explode(':', $line), explode("\n", $content));
+        };
+        $account = null;
+        foreach ($records('/etc/passwd') as $record) {
+            if ($record[0] === $user) {
+                $account = $record;
+                break;
+            }
+        }
+        $allowed = false;
+        if ($account !== null) {
+            $groups = [];
+            foreach ($records('/etc/group') as $record) {
+                if (($record[2] ?? null) === ($account[3] ?? null) || in_array($user, explode(',', $record[3] ?? ''), true)) {
+                    $groups[] = $record[0];
+                }
+            }
+            $runas = is_string($a['runas'] ?? null) && $a['runas'] !== '' ? $a['runas'] : 'root';
+            $host = is_string($snap['hostname'] ?? null) ? $snap['hostname'] : '';
+            $allowed = (new sudoers($files))->allows($user, $groups, $host, $runas, $words);
+        }
+        $expected = $a['expected'] ?? true;
+        return $allowed === ($expected !== false && $expected !== 'false');
     }
 
     /**
@@ -655,6 +879,16 @@ class verifier {
                 return self::check_acl($f, $a['expected'] ?? null);
             case 'quota_limits':
                 return self::check_quota($snap, $a);
+            case 'sudo_allowed':
+                return self::check_sudo($snap, $a);
+            case 'service_state':
+                return self::check_service($snap, $a);
+            case 'disk_partition':
+                return self::check_partition($snap, $a);
+            case 'mounted':
+                return self::check_mounted($snap, $a);
+            case 'package_state':
+                return self::check_package($snap, $a);
             case 'symlink_target':
                 return $f !== null && $f['type'] === 'link' && $f['target'] === ($a['expected'] ?? null);
             case 'cwd_equals':

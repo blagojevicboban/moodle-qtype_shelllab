@@ -1,9 +1,9 @@
 # Changelog
 
-## 0.4.0 (2026120400), 2026-12-04
+## 0.4.0 (2026120500), 2026-12-05
 
-- New checks in the server verifier: `git_file_not_tracked`, `file_acl` and `quota_limits`, with language strings (en,
-  sr_lt, sr_cr).
+- New checks in the server verifier: `git_file_not_tracked`, `file_acl`, `quota_limits`, `service_state`,
+  `disk_partition`, `mounted`, `package_state` and `sudo_allowed`, with language strings (en, sr_lt, sr_cr).
 - The clean working tree check respects `.gitignore`, `.git/info/exclude` and `core.excludesFile`.
 - Requires filter_shelllab 0.4.0.
 
