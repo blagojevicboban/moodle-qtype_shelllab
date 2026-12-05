@@ -643,7 +643,8 @@ class verifier {
     }
 
     /**
-     * Check a partition: expected holds words like "500M" (exact size), "ext4", "vfat", "unformatted" or "label=data".
+     * Check a partition: expected holds words like "500M" (exact size), "ext4", "vfat", "swap", "unformatted",
+     * "label=data", "active" (swap in use), "gpt" (the kind of table), "extended" or "logical".
      *
      * @param array $snap
      * @param array $a assertion with device
@@ -668,8 +669,17 @@ class verifier {
             if (preg_match('/^([0-9]{1,9})([KMG])$/D', $word, $m)) {
                 // Sectors of 512 bytes.
                 $holds = ($record['sectors'] ?? null) === (int)$m[1] * ['K' => 2, 'M' => 2048, 'G' => 2097152][$m[2]];
-            } else if ($word === 'ext4' || $word === 'vfat') {
+            } else if ($word === 'ext4' || $word === 'vfat' || $word === 'swap') {
                 $holds = ($record['fstype'] ?? null) === $word;
+            } else if ($word === 'active') {
+                $holds = ($record['mountpoint'] ?? null) === '[SWAP]';
+            } else if ($word === 'gpt') {
+                $holds = ($record['table'] ?? null) === 'gpt';
+            } else if ($word === 'extended') {
+                $holds = ($record['table'] ?? null) === 'dos' && in_array($record['type'] ?? null, ['5', '85'], true);
+            } else if ($word === 'logical') {
+                $holds = ($record['table'] ?? null) === 'dos' &&
+                    preg_match('/[0-9]+$/D', (string)($record['device'] ?? ''), $number) && (int)$number[0] > 4;
             } else if ($word === 'unformatted') {
                 $holds = ($record['fstype'] ?? null) === '';
             } else {

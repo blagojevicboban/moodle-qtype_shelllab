@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The `disk_partition` check also knows `swap`, `active`, `gpt`, `extended` and `logical`.
+- Grading fixtures for the swap, logical partition and GPT exercises of filter_shelllab.
+
 ## 0.4.0 (2026120500), 2026-12-05
 
 - New checks in the server verifier: `git_file_not_tracked`, `file_acl`, `quota_limits`, `service_state`,
