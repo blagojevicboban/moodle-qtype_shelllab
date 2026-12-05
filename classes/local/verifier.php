@@ -48,7 +48,7 @@ class verifier {
     /** @var string[] Known assertion types. */
     public const TYPES = ['file_exists', 'dir_exists', 'file_not_exists', 'file_content_equals', 'file_content_regex',
         'file_mode', 'file_owner', 'file_acl', 'quota_limits',
-        'service_state', 'disk_partition', 'mounted', 'package_state', 'symlink_target', 'cwd_equals',
+        'sudo_allowed', 'service_state', 'disk_partition', 'mounted', 'package_state', 'symlink_target', 'cwd_equals',
         'command_used', 'command_not_used',
         'max_commands', 'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
         'git_file_not_tracked', 'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced'];
@@ -794,6 +794,50 @@ class verifier {
     }
 
     /**
+     * May a user run a command with sudo under the rules in the files? The command is written with its full path;
+     * expected false asks that the user may not run it.
+     *
+     * @param array $snap
+     * @param array $a assertion with user, command, [runas], [expected]
+     * @return bool
+     */
+    private static function check_sudo(array $snap, array $a): bool {
+        $user = $a['user'] ?? null;
+        $command = $a['command'] ?? null;
+        $words = is_string($command) ? preg_split('/ +/', trim($command)) : [''];
+        if (!is_string($user) || $user === '' || substr($words[0], 0, 1) !== '/') {
+            return false;
+        }
+        $files = $snap['files'];
+        $records = static function (string $path) use ($files): array {
+            $f = $files[$path] ?? null;
+            $content = $f !== null && ($f['type'] ?? null) === 'file' ? (string)($f['content'] ?? '') : '';
+            return array_map(static fn($line) => explode(':', $line), explode("\n", $content));
+        };
+        $account = null;
+        foreach ($records('/etc/passwd') as $record) {
+            if ($record[0] === $user) {
+                $account = $record;
+                break;
+            }
+        }
+        $allowed = false;
+        if ($account !== null) {
+            $groups = [];
+            foreach ($records('/etc/group') as $record) {
+                if (($record[2] ?? null) === ($account[3] ?? null) || in_array($user, explode(',', $record[3] ?? ''), true)) {
+                    $groups[] = $record[0];
+                }
+            }
+            $runas = is_string($a['runas'] ?? null) && $a['runas'] !== '' ? $a['runas'] : 'root';
+            $host = is_string($snap['hostname'] ?? null) ? $snap['hostname'] : '';
+            $allowed = (new sudoers($files))->allows($user, $groups, $host, $runas, $words);
+        }
+        $expected = $a['expected'] ?? true;
+        return $allowed === ($expected !== false && $expected !== 'false');
+    }
+
+    /**
      * Evaluate one assertion.
      *
      * @param array $snap
@@ -835,6 +879,8 @@ class verifier {
                 return self::check_acl($f, $a['expected'] ?? null);
             case 'quota_limits':
                 return self::check_quota($snap, $a);
+            case 'sudo_allowed':
+                return self::check_sudo($snap, $a);
             case 'service_state':
                 return self::check_service($snap, $a);
             case 'disk_partition':

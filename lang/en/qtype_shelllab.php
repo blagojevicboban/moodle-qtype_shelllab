@@ -49,6 +49,7 @@ $string['check_mounted'] = 'Mounted file system';
 $string['check_package_state'] = 'Package state';
 $string['check_quota_limits'] = 'Disk quota';
 $string['check_service_state'] = 'Service state';
+$string['check_sudo_allowed'] = 'Sudo permission';
 $string['check_symlink_target'] = 'Symbolic link';
 $string['checkfailed'] = 'Not done';
 $string['checkpassed'] = 'Done';

@@ -49,6 +49,7 @@ $string['check_mounted'] = 'Montiran fajl sistem';
 $string['check_package_state'] = 'Stanje paketa';
 $string['check_quota_limits'] = 'Kvota diska';
 $string['check_service_state'] = 'Stanje servisa';
+$string['check_sudo_allowed'] = 'Sudo dozvola';
 $string['check_symlink_target'] = 'Simbolička veza';
 $string['checkfailed'] = 'Nije urađeno';
 $string['checkpassed'] = 'Urađeno';

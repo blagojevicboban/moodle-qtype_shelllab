@@ -22,6 +22,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -53,6 +54,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -164,6 +185,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -196,6 +218,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -305,6 +347,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -337,6 +380,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -434,6 +497,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 1,
    "startClock": 1767225600,
@@ -465,6 +529,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -560,6 +644,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -589,6 +674,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -686,6 +791,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -716,6 +822,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -834,6 +960,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -863,6 +990,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -981,6 +1128,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -1011,6 +1159,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -1129,6 +1297,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -1156,6 +1325,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -1270,6 +1459,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/projekat",
    "status": 0,
    "startClock": 1767226260,
@@ -1299,6 +1489,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -1522,6 +1732,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/projekat",
    "status": 0,
    "startClock": 1767226260,
@@ -1551,6 +1762,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -1763,6 +1994,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/projekat",
    "status": 0,
    "startClock": 1767226260,
@@ -1793,6 +2025,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -2023,6 +2275,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/projekat",
    "status": 0,
    "startClock": 1767226260,
@@ -2053,6 +2306,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -2273,6 +2546,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/repo",
    "status": 0,
    "startClock": 1767226440,
@@ -2305,6 +2579,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -2581,6 +2875,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/repo",
    "status": 1,
    "startClock": 1767226440,
@@ -2610,6 +2905,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -2867,6 +3182,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/repo",
    "status": 0,
    "startClock": 1767226440,
@@ -2898,6 +3214,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -3175,6 +3511,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/repo",
    "status": 0,
    "startClock": 1767226440,
@@ -3209,6 +3546,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -3674,6 +4031,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/repo",
    "status": 0,
    "startClock": 1767226440,
@@ -3706,6 +4064,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -4087,6 +4465,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/app",
    "status": 0,
    "startClock": 1767226140,
@@ -4118,6 +4497,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -4373,6 +4772,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/app",
    "status": 0,
    "startClock": 1767226140,
@@ -4404,6 +4804,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -4659,6 +5079,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/app",
    "status": 0,
    "startClock": 1767226140,
@@ -4691,6 +5112,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -4953,6 +5394,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/app",
    "status": 0,
    "startClock": 1767226140,
@@ -4985,6 +5427,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -5247,6 +5709,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/app",
    "status": 0,
    "startClock": 1767226140,
@@ -5281,6 +5744,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -5545,6 +6028,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/app",
    "status": 0,
    "startClock": 1767226140,
@@ -5577,6 +6061,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -5845,6 +6349,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/app",
    "status": 0,
    "startClock": 1767226140,
@@ -5877,6 +6382,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -6139,6 +6664,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/app",
    "status": 0,
    "startClock": 1767225960,
@@ -6171,6 +6697,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -6404,6 +6950,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/app",
    "status": 0,
    "startClock": 1767225960,
@@ -6434,6 +6981,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -6647,6 +7214,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student/app",
    "status": 0,
    "startClock": 1767225960,
@@ -6677,6 +7245,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -6902,6 +7490,7 @@
    ],
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -6931,6 +7520,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/ana": {
      "type": "dir",
@@ -7054,6 +7663,7 @@
    ],
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -7083,6 +7693,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/ana": {
      "type": "dir",
@@ -7206,6 +7836,7 @@
    ],
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -7237,6 +7868,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/ana": {
      "type": "dir",
@@ -7364,6 +8015,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -7409,6 +8061,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -7541,6 +8213,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 3,
    "startClock": 1767225600,
@@ -7583,6 +8256,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -7715,6 +8408,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -7759,6 +8453,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -7871,6 +8585,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -7909,6 +8624,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -8037,6 +8772,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -8067,6 +8803,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -8177,6 +8933,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -8209,6 +8966,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -8325,6 +9102,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/home/student",
    "status": 0,
    "startClock": 1767225600,
@@ -8354,6 +9132,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/student": {
      "type": "dir",
@@ -8461,6 +9259,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/srv/project",
    "status": 0,
    "startClock": 1767225600,
@@ -8493,6 +9292,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\nbob:x:1005:1005::/home/bob:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/ana": {
      "type": "dir",
@@ -8642,6 +9461,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/srv/project",
    "status": 0,
    "startClock": 1767225600,
@@ -8673,6 +9493,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\nbob:x:1005:1005::/home/bob:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/ana": {
      "type": "dir",
@@ -8820,6 +9660,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/srv/project",
    "status": 0,
    "startClock": 1767225600,
@@ -8852,6 +9693,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\nbob:x:1005:1005::/home/bob:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/ana": {
      "type": "dir",
@@ -9001,6 +9862,7 @@
   "snapshot": {
    "schema": "shelllab-snapshot-v1",
    "user": "student",
+   "hostname": "lab01",
    "cwd": "/srv/project",
    "status": 0,
    "startClock": 1767225600,
@@ -9034,6 +9896,26 @@
      "owner": "root",
      "group": "root",
      "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\nbob:x:1005:1005::/home/bob:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
     },
     "/home/ana": {
      "type": "dir",
@@ -9137,6 +10019,1308 @@
     false,
     false,
     true,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "sudo-untouched",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl restart nginx",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl stop ssh",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/cat /etc/shadow",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/bin/ls /srv/a,b",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/id",
+    "runas": "student",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "student",
+    "command": "/usr/bin/id",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "nobody-here",
+    "command": "/usr/bin/id",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "hostname": "lab01",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "sudo -l -U ana"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/etc/sudoers.d/ana": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "ana ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.5714285714285714,
+   "passed": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "sudo-restart-only",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl restart nginx",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl stop ssh",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/cat /etc/shadow",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/bin/ls /srv/a,b",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/id",
+    "runas": "student",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "student",
+    "command": "/usr/bin/id",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "nobody-here",
+    "command": "/usr/bin/id",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "hostname": "lab01",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "echo 'ana ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx' | sudo tee /etc/sudoers.d/ana"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/etc/sudoers.d/ana": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "ana ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.5714285714285714,
+   "passed": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "sudo-aliases-and-negation",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl restart nginx",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl stop ssh",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/cat /etc/shadow",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/bin/ls /srv/a,b",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/id",
+    "runas": "student",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "student",
+    "command": "/usr/bin/id",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "nobody-here",
+    "command": "/usr/bin/id",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "hostname": "lab01",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "echo 'Cmnd_Alias WEB = /usr/bin/systemctl restart nginx, /bin/ls /srv/*\nUser_Alias OPS = ana\nOPS ALL = (root, student) ALL, !/usr/bin/cat /etc/shadow, !WEB\nOPS lab01 = WEB' | sudo tee /etc/sudoers.d/ana"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/etc/sudoers.d/ana": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "Cmnd_Alias WEB = /usr/bin/systemctl restart nginx, /bin/ls /srv/*\nUser_Alias OPS = ana\nOPS ALL = (root, student) ALL, !/usr/bin/cat /etc/shadow, !WEB\nOPS lab01 = WEB\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.7142857142857143,
+   "passed": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "sudo-group-runas-arguments",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl restart nginx",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl stop ssh",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/cat /etc/shadow",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/bin/ls /srv/a,b",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/id",
+    "runas": "student",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "student",
+    "command": "/usr/bin/id",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "nobody-here",
+    "command": "/usr/bin/id",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "hostname": "lab01",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "echo '%ana ALL = (student) /usr/bin/, (root) /usr/bin/systemctl * nginx, /bin/ls /srv/a\\,b' | sudo tee /etc/sudoers.d/ana"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/etc/sudoers.d/ana": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "%ana ALL = (student) /usr/bin/, (root) /usr/bin/systemctl * nginx, /bin/ls /srv/a\\,b\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.8571428571428571,
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "sudo-continuation-and-error",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl restart nginx",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl stop ssh",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/cat /etc/shadow",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/bin/ls /srv/a,b",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/id",
+    "runas": "student",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "student",
+    "command": "/usr/bin/id",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "nobody-here",
+    "command": "/usr/bin/id",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "hostname": "lab01",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "echo 'ana ALL = /usr/bin/systemctl restart nginx, \\\n  /bin/ls\nana ALL = (root cat' | sudo tee /etc/sudoers.d/ana"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/etc/sudoers.d/ana": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "ana ALL = /usr/bin/systemctl restart nginx, \\\n  /bin/ls\nana ALL = (root cat\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.7142857142857143,
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "sudo-world-writable-file",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl restart nginx",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl stop ssh",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/cat /etc/shadow",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/bin/ls /srv/a,b",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/id",
+    "runas": "student",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "student",
+    "command": "/usr/bin/id",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "nobody-here",
+    "command": "/usr/bin/id",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "hostname": "lab01",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "sudo chmod 666 /etc/sudoers.d/ana"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/etc/sudoers.d/ana": {
+     "type": "file",
+     "mode": "0666",
+     "owner": "root",
+     "group": "root",
+     "content": "ana ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.42857142857142855,
+   "passed": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "sudo-removed",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl restart nginx",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/systemctl stop ssh",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/cat /etc/shadow",
+    "expected": false,
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/bin/ls /srv/a,b",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "ana",
+    "command": "/usr/bin/id",
+    "runas": "student",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "student",
+    "command": "/usr/bin/id",
+    "weight": 1
+   },
+   {
+    "type": "sudo_allowed",
+    "user": "nobody-here",
+    "command": "/usr/bin/id",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "hostname": "lab01",
+   "cwd": "/home/student",
+   "status": 0,
+   "startClock": 1767225600,
+   "clock": 1767225660,
+   "history": [
+    "sudo rm /etc/sudoers.d/ana"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\nana:x:1004:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\nana:x:1004:1004::/home/ana:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/home/ana": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "ana",
+     "group": "ana"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    }
+   },
+   "repos": [],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.42857142857142855,
+   "passed": [
+    false,
+    true,
+    true,
+    false,
+    false,
     true,
     false
    ]
