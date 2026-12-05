@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (2026120500), 2026-12-05
+
+- New checks in the server verifier: `git_file_not_tracked`, `file_acl`, `quota_limits`, `service_state`,
+  `disk_partition`, `mounted`, `package_state` and `sudo_allowed`, with language strings (en, sr_lt, sr_cr).
+- The clean working tree check respects `.gitignore`, `.git/info/exclude` and `core.excludesFile`.
+- Requires filter_shelllab 0.4.0.
+
 ## 0.3.0 (2026120302), 2026-12-03
 
 - Added `git_remote_synced` assertion in the server verifier (`qtype_shelllab\local\verifier`) and language strings (en,
