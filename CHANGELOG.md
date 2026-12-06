@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 (2026120701), 2026-12-07
+
+- Test Builder on the editing form: a list of forms for all checks (files, commands, Git), with weight, text for the
+  student, up, down and remove; system checks (ACL, quota, sudo, service, partition, mount, package) are edited as JSON.
+  The scenario field stays in step in both directions.
+- Replay bar in the review of an attempt: a slider and step buttons show the terminal after the first N commands.
+- Behat test for the preview, Node test for the builder schema, browser tests for the builder and the review.
+
 ## 0.4.1 (2026120601), 2026-12-06
 
 - The `disk_partition` check also knows `swap`, `active`, `gpt`, `extended` and `logical`.

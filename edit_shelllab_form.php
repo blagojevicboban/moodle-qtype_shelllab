@@ -23,7 +23,7 @@
  */
 
 /**
- * ShellLab question editing form: the shelllab-v1 scenario as JSON (the visual Test Builder comes in phase 4).
+ * ShellLab question editing form: the shelllab-v1 scenario as JSON with a visual Test Builder.
  *
  * @package    qtype_shelllab
  * @copyright  2026 Boban Blagojević
@@ -40,7 +40,11 @@ class qtype_shelllab_edit_form extends question_edit_form {
      * @param MoodleQuickForm $mform
      */
     protected function definition_inner($mform) {
+        global $PAGE;
+        $PAGE->requires->js_call_amd('qtype_shelllab/edit', 'init');
+
         $mform->addElement('header', 'shelllabheader', get_string('shelllabheader', 'qtype_shelllab'));
+        $mform->addElement('html', html_writer::div('', 'qtype-shelllab-builder', ['id' => 'qtype-shelllab-builder']));
         $mform->addElement(
             'textarea',
             'config',

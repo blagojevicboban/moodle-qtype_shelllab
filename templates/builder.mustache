@@ -1,0 +1,118 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qtype_shelllab/builder
+
+    The Test Builder on the editing form: the list of checks of the question with the fields of every check type
+    and a menu that adds a new check. A check of a system type (ACL, quota, sudo, service, partition, mount, package)
+    is edited as JSON.
+
+    Context variables required for this template:
+    * uniq - string, unique part of the element ids
+    * rows - list of checks: index, number, typelabel, advanced, json, label, weight, fields, canup, candown
+    * groups - the menu of check types: label and types (value, label)
+
+    Example context (json):
+    {
+        "uniq": "x1y2z3",
+        "rows": [
+            {
+                "index": 0, "number": 1, "typelabel": "File exists", "advanced": false, "json": "", "label": "",
+                "weight": 1, "canup": false, "candown": true,
+                "fields": [
+                    {"name": "path", "label": "Path", "istext": true, "value": "/home/student/hello.txt"},
+                    {"name": "trim", "label": "Ignore trailing newlines", "isflag": true, "checked": true}
+                ]
+            }
+        ],
+        "groups": [
+            {"label": "Files", "types": [{"value": "file_exists", "label": "File exists"}]}
+        ]
+    }
+}}
+<div class="qtype-shelllab-builder-body">
+    <p class="text-muted">{{#str}} builder_intro, qtype_shelllab {{/str}}</p>
+    {{#rows}}
+    <fieldset class="border rounded p-2 mb-2" data-region="check" data-index="{{index}}">
+        <legend class="h6 w-auto px-1 mb-1">{{number}}. {{typelabel}}</legend>
+        {{#advanced}}
+        <div class="form-group">
+            <label for="qsl-json-{{uniq}}-{{index}}">{{#str}} builder_json, qtype_shelllab {{/str}}</label>
+            <textarea class="form-control text-monospace" rows="5" id="qsl-json-{{uniq}}-{{index}}" data-field="json">{{json}}</textarea>
+            <div class="invalid-feedback d-none" data-region="jsonerror">{{#str}} builder_error_json, qtype_shelllab {{/str}}</div>
+        </div>
+        {{/advanced}}
+        {{#fields}}
+        {{#istext}}
+        <div class="form-group mb-2">
+            <label for="qsl-{{name}}-{{uniq}}-{{index}}" class="mb-0">{{label}}</label>
+            <input type="text" class="form-control text-monospace" id="qsl-{{name}}-{{uniq}}-{{index}}" data-field="{{name}}" value="{{value}}">
+        </div>
+        {{/istext}}
+        {{#isarea}}
+        <div class="form-group mb-2">
+            <label for="qsl-{{name}}-{{uniq}}-{{index}}" class="mb-0">{{label}}</label>
+            <textarea class="form-control text-monospace" rows="3" id="qsl-{{name}}-{{uniq}}-{{index}}" data-field="{{name}}">{{value}}</textarea>
+        </div>
+        {{/isarea}}
+        {{#isnumber}}
+        <div class="form-group mb-2">
+            <label for="qsl-{{name}}-{{uniq}}-{{index}}" class="mb-0">{{label}}</label>
+            <input type="number" class="form-control" id="qsl-{{name}}-{{uniq}}-{{index}}" data-field="{{name}}" value="{{value}}">
+        </div>
+        {{/isnumber}}
+        {{#isflag}}
+        <div class="form-check mb-2">
+            <input type="checkbox" class="form-check-input" id="qsl-{{name}}-{{uniq}}-{{index}}" data-field="{{name}}" {{#checked}}checked{{/checked}}>
+            <label class="form-check-label" for="qsl-{{name}}-{{uniq}}-{{index}}">{{label}}</label>
+        </div>
+        {{/isflag}}
+        {{/fields}}
+        <div class="form-row">
+            <div class="form-group col-md-8 mb-1">
+                <label for="qsl-label-{{uniq}}-{{index}}" class="mb-0">{{#str}} builder_label, qtype_shelllab {{/str}}</label>
+                <input type="text" class="form-control" id="qsl-label-{{uniq}}-{{index}}" data-field="label" value="{{label}}">
+            </div>
+            <div class="form-group col-md-4 mb-1">
+                <label for="qsl-weight-{{uniq}}-{{index}}" class="mb-0">{{#str}} builder_weight, qtype_shelllab {{/str}}</label>
+                <input type="number" min="0" step="any" class="form-control" id="qsl-weight-{{uniq}}-{{index}}" data-field="weight" value="{{weight}}">
+            </div>
+        </div>
+        <div class="mt-2">
+            <button type="button" class="btn btn-sm btn-secondary" data-action="up" {{^canup}}disabled{{/canup}}>{{#str}} builder_up, qtype_shelllab {{/str}}</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-action="down" {{^candown}}disabled{{/candown}}>{{#str}} builder_down, qtype_shelllab {{/str}}</button>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-action="remove">{{#str}} builder_remove, qtype_shelllab {{/str}}</button>
+        </div>
+    </fieldset>
+    {{/rows}}
+    {{^rows}}
+    <p class="alert alert-warning">{{#str}} error_noassertions, qtype_shelllab {{/str}}</p>
+    {{/rows}}
+    <div class="form-inline mt-2">
+        <label for="qsl-add-{{uniq}}" class="mr-2">{{#str}} builder_add, qtype_shelllab {{/str}}</label>
+        <select id="qsl-add-{{uniq}}" class="custom-select mr-2" data-field="addtype">
+            {{#groups}}
+            <optgroup label="{{label}}">
+                {{#types}}
+                <option value="{{value}}">{{label}}</option>
+                {{/types}}
+            </optgroup>
+            {{/groups}}
+        </select>
+        <button type="button" class="btn btn-primary" data-action="add">{{#str}} builder_addbutton, qtype_shelllab {{/str}}</button>
+    </div>
+</div>

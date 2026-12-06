@@ -25,6 +25,8 @@
  */
 
 import Notification from 'core/notification';
+import Templates from 'core/templates';
+import {get_string as getString} from 'core/str';
 import {mount} from 'filter_shelllab/viewer';
 import {serialiseSnapshot} from 'filter_shelllab/snapshot';
 
@@ -57,6 +59,10 @@ export const init = (params) => {
         replay = [];
         edits = [];
     }
+    const replayHost = params.readOnly && replay.length > 0 ? document.createElement('div') : null;
+    if (replayHost) {
+        container.before(replayHost);
+    }
     mount(container, params.config, {
         readOnly: params.readOnly,
         replay,
@@ -66,5 +72,41 @@ export const init = (params) => {
             // Too large: keep the marker so that the server reports it instead of grading an old state.
             input.value = json === null ? JSON.stringify({schema: 'shelllab-snapshot-v1', toolarge: true}) : json;
         },
-    }).catch(Notification.exception);
+    }).then((widget) => (replayHost ? mountReplay(replayHost, widget, replay, edits) : null)).catch(Notification.exception);
+};
+
+/**
+ * The replay bar of the review: the terminal shows the state after the first N commands of the student.
+ *
+ * @param {HTMLElement} host element that receives the bar
+ * @param {Object} widget the mounted terminal
+ * @param {string[]} lines the commands of the attempt
+ * @param {Object[]} edits the saved edits of nano
+ */
+const mountReplay = async(host, widget, lines, edits) => {
+    const uniq = Math.random().toString(36).slice(2, 8);
+    const {html, js} = await Templates.renderForPromise('qtype_shelllab/replay', {uniq, total: lines.length});
+    Templates.replaceNodeContents(host, html, js);
+    const slider = host.querySelector('[data-field="step"]');
+    const status = host.querySelector('[data-region="replaystatus"]');
+    const show = async(step) => {
+        const n = Math.max(0, Math.min(lines.length, step));
+        slider.value = String(n);
+        widget.work.load(JSON.stringify({h: lines.slice(0, n), e: edits}));
+        status.textContent = n === 0 ? await getString('replay_start', 'qtype_shelllab') :
+            await getString('replay_status', 'qtype_shelllab', {current: n, total: lines.length, command: lines[n - 1]});
+    };
+    slider.addEventListener('input', () => show(Number(slider.value)).catch(Notification.exception));
+    host.addEventListener('click', (e) => {
+        const action = e.target.closest('[data-action]')?.dataset.action;
+        const step = Number(slider.value);
+        if (action === 'prev') {
+            show(step - 1).catch(Notification.exception);
+        } else if (action === 'next') {
+            show(step + 1).catch(Notification.exception);
+        } else if (action === 'end') {
+            show(lines.length).catch(Notification.exception);
+        }
+    });
+    await show(lines.length);
 };
