@@ -38,6 +38,7 @@ export const CHECKS = [
     {type: 'file_owner', group: 'files', fields: [PATH, EXPECTED]},
     {type: 'symlink_target', group: 'files', fields: [PATH, EXPECTED]},
     {type: 'cwd_equals', group: 'files', fields: [EXPECTED]},
+    {type: 'file_yaml', group: 'files', fields: [PATH, txt('key'), txt('value')]},
     {type: 'command_used', group: 'commands', fields: [txt('command'), txt('pattern')]},
     {type: 'command_not_used', group: 'commands', fields: [txt('command'), txt('pattern')]},
     {type: 'max_commands', group: 'commands', fields: [num('max')]},
@@ -51,6 +52,9 @@ export const CHECKS = [
     {type: 'git_clean_working_tree', group: 'git', fields: [txt('repo')]},
     {type: 'git_merged_into', group: 'git', fields: [txt('branch'), txt('into'), txt('repo')]},
     {type: 'git_remote_synced', group: 'git', fields: [txt('remote'), txt('branch'), txt('repo')]},
+    {type: 'gh_issue', group: 'github', fields: [num('number'), txt('title'), txt('state')]},
+    {type: 'gh_pr', group: 'github', fields: [num('number'), txt('title'), txt('head'), txt('base'), txt('state'), txt('method')]},
+    {type: 'gh_run', group: 'github', fields: [txt('workflow'), txt('branch'), txt('event'), txt('conclusion')]},
     // The checks below have structured data (ACL entries, quotas, services, partitions): they are edited as JSON.
     {type: 'file_acl', group: 'system', fields: null},
     {type: 'quota_limits', group: 'system', fields: null},
@@ -61,7 +65,7 @@ export const CHECKS = [
     {type: 'package_state', group: 'system', fields: null},
 ];
 
-export const GROUPS = ['files', 'commands', 'git', 'system'];
+export const GROUPS = ['files', 'commands', 'git', 'github', 'system'];
 
 /**
  * The definition of a check type.

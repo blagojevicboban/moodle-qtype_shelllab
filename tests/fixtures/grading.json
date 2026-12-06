@@ -713,7 +713,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.3333333333333333,
+   "fraction": 0.333333,
    "passed": [
     true,
     false,
@@ -6709,8 +6709,8 @@
    "hostname": "lab01",
    "cwd": "/home/student/repo",
    "status": 0,
-   "startClock": 1767226440,
-   "clock": 1767226800,
+   "startClock": 1767226500,
+   "clock": 1767226860,
    "history": [
     "git pull",
     "echo mine > mine.txt",
@@ -7032,9 +7032,9 @@
       "ref": "refs/heads/main"
      },
      "refs": {
-      "refs/heads/main": "2c0e5ae69777f1698769a07b7cacdf04e079f15e",
-      "refs/remotes/origin/main": "2c0e5ae69777f1698769a07b7cacdf04e079f15e",
-      "refs/tags/v1.0": "317193fa989a58f00161d684b3adcd12b2d399df"
+      "refs/heads/main": "acdf04b2028596b941f442f09b894466f8d7bf6f",
+      "refs/remotes/origin/main": "acdf04b2028596b941f442f09b894466f8d7bf6f",
+      "refs/tags/v1.0": "a508d913222cbd96435327137c0215f9250c14fb"
      },
      "objects": {
       "df967b96a579e45a18b8251732d16804b2e56a55": {
@@ -7132,7 +7132,7 @@
         }
        ]
       },
-      "2c0e5ae69777f1698769a07b7cacdf04e079f15e": {
+      "acdf04b2028596b941f442f09b894466f8d7bf6f": {
        "type": "commit",
        "tree": "20ab4145423e4ccbb0b84f855b4cd0f2682660ff",
        "parents": [
@@ -7141,26 +7141,26 @@
        "author": {
         "name": "Student",
         "email": "student@shelllab.local",
-        "time": 1767226680,
+        "time": 1767226740,
         "tz": "+0000"
        },
        "committer": {
         "name": "Student",
         "email": "student@shelllab.local",
-        "time": 1767226680,
+        "time": 1767226740,
         "tz": "+0000"
        },
        "message": "My work\n"
       },
-      "317193fa989a58f00161d684b3adcd12b2d399df": {
+      "a508d913222cbd96435327137c0215f9250c14fb": {
        "type": "tag",
-       "object": "2c0e5ae69777f1698769a07b7cacdf04e079f15e",
+       "object": "acdf04b2028596b941f442f09b894466f8d7bf6f",
        "objectType": "commit",
        "tag": "v1.0",
        "tagger": {
         "name": "Student",
         "email": "student@shelllab.local",
-        "time": 1767226740,
+        "time": 1767226800,
         "tz": "+0000"
        },
        "message": "Release 1\n"
@@ -7201,7 +7201,7 @@
       "ref": "refs/heads/main"
      },
      "refs": {
-      "refs/heads/main": "2c0e5ae69777f1698769a07b7cacdf04e079f15e"
+      "refs/heads/main": "acdf04b2028596b941f442f09b894466f8d7bf6f"
      },
      "objects": {
       "df967b96a579e45a18b8251732d16804b2e56a55": {
@@ -7299,7 +7299,7 @@
         }
        ]
       },
-      "2c0e5ae69777f1698769a07b7cacdf04e079f15e": {
+      "acdf04b2028596b941f442f09b894466f8d7bf6f": {
        "type": "commit",
        "tree": "20ab4145423e4ccbb0b84f855b4cd0f2682660ff",
        "parents": [
@@ -7308,26 +7308,26 @@
        "author": {
         "name": "Student",
         "email": "student@shelllab.local",
-        "time": 1767226680,
+        "time": 1767226740,
         "tz": "+0000"
        },
        "committer": {
         "name": "Student",
         "email": "student@shelllab.local",
-        "time": 1767226680,
+        "time": 1767226740,
         "tz": "+0000"
        },
        "message": "My work\n"
       },
-      "317193fa989a58f00161d684b3adcd12b2d399df": {
+      "a508d913222cbd96435327137c0215f9250c14fb": {
        "type": "tag",
-       "object": "2c0e5ae69777f1698769a07b7cacdf04e079f15e",
+       "object": "acdf04b2028596b941f442f09b894466f8d7bf6f",
        "objectType": "commit",
        "tag": "v1.0",
        "tagger": {
         "name": "Student",
         "email": "student@shelllab.local",
-        "time": 1767226740,
+        "time": 1767226800,
         "tz": "+0000"
        },
        "message": "Release 1\n"
@@ -7430,8 +7430,8 @@
    "hostname": "lab01",
    "cwd": "/home/student/repo",
    "status": 0,
-   "startClock": 1767226440,
-   "clock": 1767226680,
+   "startClock": 1767226500,
+   "clock": 1767226740,
    "history": [
     "git pull",
     "echo mine > mine.txt",
@@ -7751,7 +7751,7 @@
       "ref": "refs/heads/main"
      },
      "refs": {
-      "refs/heads/main": "2c0e5ae69777f1698769a07b7cacdf04e079f15e",
+      "refs/heads/main": "acdf04b2028596b941f442f09b894466f8d7bf6f",
       "refs/remotes/origin/main": "91f4b901dedc89a4da6e7f92d5a194abd4f5e8c4"
      },
      "objects": {
@@ -7850,7 +7850,7 @@
         }
        ]
       },
-      "2c0e5ae69777f1698769a07b7cacdf04e079f15e": {
+      "acdf04b2028596b941f442f09b894466f8d7bf6f": {
        "type": "commit",
        "tree": "20ab4145423e4ccbb0b84f855b4cd0f2682660ff",
        "parents": [
@@ -7859,13 +7859,13 @@
        "author": {
         "name": "Student",
         "email": "student@shelllab.local",
-        "time": 1767226680,
+        "time": 1767226740,
         "tz": "+0000"
        },
        "committer": {
         "name": "Student",
         "email": "student@shelllab.local",
-        "time": 1767226680,
+        "time": 1767226740,
         "tz": "+0000"
        },
        "message": "My work\n"
@@ -13413,7 +13413,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.6666666666666666,
+   "fraction": 0.666667,
    "passed": [
     true,
     true,
@@ -13787,7 +13787,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.16666666666666666,
+   "fraction": 0.166667,
    "passed": [
     false,
     false,
@@ -14558,7 +14558,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.5555555555555556,
+   "fraction": 0.555556,
    "passed": [
     true,
     true,
@@ -14954,7 +14954,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.4444444444444444,
+   "fraction": 0.444444,
    "passed": [
     true,
     false,
@@ -15352,7 +15352,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.2222222222222222,
+   "fraction": 0.222222,
    "passed": [
     false,
     true,
@@ -17539,7 +17539,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.3333333333333333,
+   "fraction": 0.333333,
    "passed": [
     false,
     false,
@@ -21010,7 +21010,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.5714285714285714,
+   "fraction": 0.571429,
    "passed": [
     true,
     false,
@@ -21398,7 +21398,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.5714285714285714,
+   "fraction": 0.571429,
    "passed": [
     true,
     true,
@@ -21786,7 +21786,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.7142857142857143,
+   "fraction": 0.714286,
    "passed": [
     true,
     false,
@@ -22174,7 +22174,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.8571428571428571,
+   "fraction": 0.857143,
    "passed": [
     true,
     true,
@@ -22562,7 +22562,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.7142857142857143,
+   "fraction": 0.714286,
    "passed": [
     true,
     true,
@@ -22950,7 +22950,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.42857142857142855,
+   "fraction": 0.428571,
    "passed": [
     false,
     true,
@@ -23331,7 +23331,7 @@
    ]
   },
   "expected": {
-   "fraction": 0.42857142857142855,
+   "fraction": 0.428571,
    "passed": [
     false,
     true,
@@ -23339,6 +23339,2299 @@
     false,
     false,
     true,
+    false
+   ]
+  }
+ },
+ {
+  "name": "gh-flow-done",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "gh_issue",
+    "number": 1,
+    "state": "closed",
+    "weight": 1
+   },
+   {
+    "type": "gh_issue",
+    "title": "update the",
+    "state": "open",
+    "weight": 1
+   },
+   {
+    "type": "gh_pr",
+    "title": "Update",
+    "state": "merged",
+    "base": "main",
+    "weight": 1
+   },
+   {
+    "type": "gh_pr",
+    "head": "update",
+    "method": "squash",
+    "weight": 1
+   },
+   {
+    "type": "gh_pr",
+    "number": 7,
+    "weight": 1
+   },
+   {
+    "type": "gh_run",
+    "workflow": "CI",
+    "branch": "main",
+    "weight": 1
+   },
+   {
+    "type": "gh_run",
+    "workflow": "ci.yml",
+    "event": "push",
+    "conclusion": "failure",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "jobs.test.steps.1.run",
+    "value": "bash test.sh",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "on.push.branches.0",
+    "value": "main",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "jobs.test",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "jobs.build",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/app.txt",
+    "key": "v1",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "hostname": "lab01",
+   "cwd": "/home/student/proj",
+   "status": 0,
+   "startClock": 1767226200,
+   "clock": 1767226560,
+   "history": [
+    "git switch -c update",
+    "echo v2 > app.txt",
+    "git commit -qam \"Update app. Fixes #1\"",
+    "git push -u origin update",
+    "gh pr create -t \"Update app\" -b \"Fixes #1\"",
+    "gh pr merge 2 --squash"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/cron.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/crontab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/crontab: system-wide crontab\n# Unlike a crontab of a user, every line here and in the files of /etc/cron.d\n# names the user that runs the command.\n\nSHELL=/bin/sh\n\n# m h dom mon dow user  command\n"
+    },
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n/swapfile none swap sw 0 0\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj/.github": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj/.github/workflows": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj/.github/workflows/ci.yml": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: bash test.sh\n"
+    },
+    "/home/student/proj/app.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "v2\n"
+    },
+    "/home/student/proj/test.sh": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "test -s app.txt\n"
+    },
+    "/srv": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/git": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/git/proj.git": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/swapfile": {
+     "type": "file",
+     "mode": "0600",
+     "owner": "root",
+     "group": "root",
+     "content": ""
+    },
+    "/usr/bin/bc": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program bc\n"
+    },
+    "/usr/bin/getfacl": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program getfacl\n"
+    },
+    "/usr/bin/quota": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program quota\n"
+    },
+    "/usr/bin/repquota": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program repquota\n"
+    },
+    "/usr/bin/rsync": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program rsync\n"
+    },
+    "/usr/bin/setfacl": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program setfacl\n"
+    },
+    "/usr/bin/setquota": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program setquota\n"
+    },
+    "/usr/bin/tree": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program tree\n"
+    },
+    "/usr/bin/xxd": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program xxd\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/sbin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/sbin/nginx": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program nginx\n"
+    },
+    "/usr/share": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/acl": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/acl/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package acl is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/bc": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/bc/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package bc is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/nginx": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/nginx/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package nginx is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/quota": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/quota/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package quota is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/rsync": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/rsync/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package rsync is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/tree": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/tree/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package tree is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/xxd": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/xxd/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package xxd is simulated by ShellLab.\n"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/proj",
+     "head": {
+      "ref": "refs/heads/update"
+     },
+     "refs": {
+      "refs/heads/main": "840e940eb480984d25e310a6c7130287bd4867ef",
+      "refs/remotes/origin/main": "840e940eb480984d25e310a6c7130287bd4867ef",
+      "refs/heads/update": "e6194f1d5645f9de86a470ddfaa3ee735b094654",
+      "refs/remotes/origin/update": "e6194f1d5645f9de86a470ddfaa3ee735b094654"
+     },
+     "objects": {
+      "908ec466e0e4735695bd4e23642058938eaefc06": {
+       "type": "blob",
+       "content": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: bash test.sh\n"
+      },
+      "626799f0f85326a8c1fc522db584e86cdfccd51f": {
+       "type": "blob",
+       "content": "v1\n"
+      },
+      "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146": {
+       "type": "blob",
+       "content": "test -s app.txt\n"
+      },
+      "f011ed204c7ca5246eb953d0abbb1596ec651a48": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "ci.yml",
+         "hash": "908ec466e0e4735695bd4e23642058938eaefc06"
+        }
+       ]
+      },
+      "36c815760b8b44c6beba537632543fdac46d1d8c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": "workflows",
+         "hash": "f011ed204c7ca5246eb953d0abbb1596ec651a48"
+        }
+       ]
+      },
+      "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": ".github",
+         "hash": "36c815760b8b44c6beba537632543fdac46d1d8c"
+        },
+        {
+         "mode": "100644",
+         "name": "app.txt",
+         "hash": "626799f0f85326a8c1fc522db584e86cdfccd51f"
+        },
+        {
+         "mode": "100644",
+         "name": "test.sh",
+         "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146"
+        }
+       ]
+      },
+      "840e940eb480984d25e310a6c7130287bd4867ef": {
+       "type": "commit",
+       "tree": "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "message": "Start\n"
+      },
+      "8c1384d825dbbe41309b7dc18ee7991a9085c46e": {
+       "type": "blob",
+       "content": "v2\n"
+      },
+      "d2197a73704b7f18208252ace6bfbaec4f0cabdb": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": ".github",
+         "hash": "36c815760b8b44c6beba537632543fdac46d1d8c"
+        },
+        {
+         "mode": "100644",
+         "name": "app.txt",
+         "hash": "8c1384d825dbbe41309b7dc18ee7991a9085c46e"
+        },
+        {
+         "mode": "100644",
+         "name": "test.sh",
+         "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146"
+        }
+       ]
+      },
+      "e6194f1d5645f9de86a470ddfaa3ee735b094654": {
+       "type": "commit",
+       "tree": "d2197a73704b7f18208252ace6bfbaec4f0cabdb",
+       "parents": [
+        "840e940eb480984d25e310a6c7130287bd4867ef"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "message": "Update app. Fixes #1\n"
+      }
+     },
+     "index": {
+      ".github/workflows/ci.yml": {
+       "hash": "908ec466e0e4735695bd4e23642058938eaefc06",
+       "mode": "100644"
+      },
+      "app.txt": {
+       "hash": "8c1384d825dbbe41309b7dc18ee7991a9085c46e",
+       "mode": "100644"
+      },
+      "test.sh": {
+       "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {
+      "origin": "/srv/git/proj.git"
+     },
+     "upstream": {
+      "main": {
+       "remote": "origin",
+       "branch": "main"
+      },
+      "update": {
+       "remote": "origin",
+       "branch": "update"
+      }
+     },
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    },
+    {
+     "root": "/srv/git/proj.git",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "8f42cd539f2aaa04705b8812cbc9d911fe93a85a",
+      "refs/heads/update": "e6194f1d5645f9de86a470ddfaa3ee735b094654"
+     },
+     "objects": {
+      "908ec466e0e4735695bd4e23642058938eaefc06": {
+       "type": "blob",
+       "content": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: bash test.sh\n"
+      },
+      "626799f0f85326a8c1fc522db584e86cdfccd51f": {
+       "type": "blob",
+       "content": "v1\n"
+      },
+      "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146": {
+       "type": "blob",
+       "content": "test -s app.txt\n"
+      },
+      "f011ed204c7ca5246eb953d0abbb1596ec651a48": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "ci.yml",
+         "hash": "908ec466e0e4735695bd4e23642058938eaefc06"
+        }
+       ]
+      },
+      "36c815760b8b44c6beba537632543fdac46d1d8c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": "workflows",
+         "hash": "f011ed204c7ca5246eb953d0abbb1596ec651a48"
+        }
+       ]
+      },
+      "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": ".github",
+         "hash": "36c815760b8b44c6beba537632543fdac46d1d8c"
+        },
+        {
+         "mode": "100644",
+         "name": "app.txt",
+         "hash": "626799f0f85326a8c1fc522db584e86cdfccd51f"
+        },
+        {
+         "mode": "100644",
+         "name": "test.sh",
+         "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146"
+        }
+       ]
+      },
+      "840e940eb480984d25e310a6c7130287bd4867ef": {
+       "type": "commit",
+       "tree": "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "message": "Start\n"
+      },
+      "8c1384d825dbbe41309b7dc18ee7991a9085c46e": {
+       "type": "blob",
+       "content": "v2\n"
+      },
+      "d2197a73704b7f18208252ace6bfbaec4f0cabdb": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": ".github",
+         "hash": "36c815760b8b44c6beba537632543fdac46d1d8c"
+        },
+        {
+         "mode": "100644",
+         "name": "app.txt",
+         "hash": "8c1384d825dbbe41309b7dc18ee7991a9085c46e"
+        },
+        {
+         "mode": "100644",
+         "name": "test.sh",
+         "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146"
+        }
+       ]
+      },
+      "e6194f1d5645f9de86a470ddfaa3ee735b094654": {
+       "type": "commit",
+       "tree": "d2197a73704b7f18208252ace6bfbaec4f0cabdb",
+       "parents": [
+        "840e940eb480984d25e310a6c7130287bd4867ef"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226380,
+        "tz": "+0000"
+       },
+       "message": "Update app. Fixes #1\n"
+      },
+      "8f42cd539f2aaa04705b8812cbc9d911fe93a85a": {
+       "type": "commit",
+       "tree": "d2197a73704b7f18208252ace6bfbaec4f0cabdb",
+       "parents": [
+        "840e940eb480984d25e310a6c7130287bd4867ef"
+       ],
+       "author": {
+        "name": "student",
+        "email": "student@users.noreply.github.com",
+        "time": 1767226560,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "student",
+        "email": "student@users.noreply.github.com",
+        "time": 1767226560,
+        "tz": "+0000"
+       },
+       "message": "Update app (#2)\n\n* Update app. Fixes #1\n"
+      }
+     },
+     "index": {},
+     "merge": null,
+     "stash": [],
+     "bare": true,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "hub": {
+      "next": 3,
+      "nextRun": 2,
+      "issues": [
+       {
+        "number": 1,
+        "title": "Update the app",
+        "body": "",
+        "state": "closed",
+        "author": "teacher",
+        "labels": [],
+        "comments": [],
+        "time": 1767222600,
+        "closedBy": "#2"
+       }
+      ],
+      "prs": [
+       {
+        "number": 2,
+        "title": "Update app",
+        "body": "Fixes #1",
+        "state": "merged",
+        "head": "update",
+        "base": "main",
+        "author": "student",
+        "comments": [],
+        "reviews": [],
+        "labels": [],
+        "time": 1767226500,
+        "mergedBy": "student",
+        "mergeCommit": "8f42cd539f2aaa04705b8812cbc9d911fe93a85a",
+        "method": "squash"
+       }
+      ],
+      "runs": [
+       {
+        "id": 1,
+        "workflow": "CI",
+        "path": ".github/workflows/ci.yml",
+        "event": "push",
+        "branch": "main",
+        "sha": "8f42cd539f2aaa04705b8812cbc9d911fe93a85a",
+        "title": "Update app (#2)",
+        "status": "completed",
+        "conclusion": "success",
+        "actor": "student",
+        "time": 1767226560,
+        "jobs": [
+         {
+          "name": "test",
+          "conclusion": "success",
+          "steps": [
+           {
+            "name": "Set up job",
+            "conclusion": "success",
+            "log": ""
+           },
+           {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success",
+            "log": "actions/checkout@v4 (simulated, nothing to do)\n"
+           },
+           {
+            "name": "Run bash test.sh",
+            "conclusion": "success",
+            "log": ""
+           },
+           {
+            "name": "Complete job",
+            "conclusion": "success",
+            "log": ""
+           }
+          ]
+         }
+        ],
+        "error": null
+       }
+      ],
+      "protected": [
+       "main"
+      ],
+      "requireReview": false
+     }
+    }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "table": "dos",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "nginx",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.583333,
+   "passed": [
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "gh-flow-untouched",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "gh_issue",
+    "number": 1,
+    "state": "closed",
+    "weight": 1
+   },
+   {
+    "type": "gh_issue",
+    "title": "update the",
+    "state": "open",
+    "weight": 1
+   },
+   {
+    "type": "gh_pr",
+    "title": "Update",
+    "state": "merged",
+    "base": "main",
+    "weight": 1
+   },
+   {
+    "type": "gh_pr",
+    "head": "update",
+    "method": "squash",
+    "weight": 1
+   },
+   {
+    "type": "gh_pr",
+    "number": 7,
+    "weight": 1
+   },
+   {
+    "type": "gh_run",
+    "workflow": "CI",
+    "branch": "main",
+    "weight": 1
+   },
+   {
+    "type": "gh_run",
+    "workflow": "ci.yml",
+    "event": "push",
+    "conclusion": "failure",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "jobs.test.steps.1.run",
+    "value": "bash test.sh",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "on.push.branches.0",
+    "value": "main",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "jobs.test",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "jobs.build",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/app.txt",
+    "key": "v1",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "hostname": "lab01",
+   "cwd": "/home/student/proj",
+   "status": 0,
+   "startClock": 1767226200,
+   "clock": 1767226260,
+   "history": [
+    "ls"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/cron.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/crontab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/crontab: system-wide crontab\n# Unlike a crontab of a user, every line here and in the files of /etc/cron.d\n# names the user that runs the command.\n\nSHELL=/bin/sh\n\n# m h dom mon dow user  command\n"
+    },
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n/swapfile none swap sw 0 0\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj/.github": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj/.github/workflows": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj/.github/workflows/ci.yml": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: bash test.sh\n"
+    },
+    "/home/student/proj/app.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "v1\n"
+    },
+    "/home/student/proj/test.sh": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "test -s app.txt\n"
+    },
+    "/srv": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/git": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/git/proj.git": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/swapfile": {
+     "type": "file",
+     "mode": "0600",
+     "owner": "root",
+     "group": "root",
+     "content": ""
+    },
+    "/usr/bin/bc": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program bc\n"
+    },
+    "/usr/bin/getfacl": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program getfacl\n"
+    },
+    "/usr/bin/quota": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program quota\n"
+    },
+    "/usr/bin/repquota": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program repquota\n"
+    },
+    "/usr/bin/rsync": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program rsync\n"
+    },
+    "/usr/bin/setfacl": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program setfacl\n"
+    },
+    "/usr/bin/setquota": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program setquota\n"
+    },
+    "/usr/bin/tree": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program tree\n"
+    },
+    "/usr/bin/xxd": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program xxd\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/sbin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/sbin/nginx": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program nginx\n"
+    },
+    "/usr/share": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/acl": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/acl/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package acl is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/bc": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/bc/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package bc is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/nginx": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/nginx/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package nginx is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/quota": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/quota/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package quota is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/rsync": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/rsync/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package rsync is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/tree": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/tree/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package tree is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/xxd": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/xxd/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package xxd is simulated by ShellLab.\n"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/proj",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "840e940eb480984d25e310a6c7130287bd4867ef",
+      "refs/remotes/origin/main": "840e940eb480984d25e310a6c7130287bd4867ef"
+     },
+     "objects": {
+      "908ec466e0e4735695bd4e23642058938eaefc06": {
+       "type": "blob",
+       "content": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: bash test.sh\n"
+      },
+      "626799f0f85326a8c1fc522db584e86cdfccd51f": {
+       "type": "blob",
+       "content": "v1\n"
+      },
+      "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146": {
+       "type": "blob",
+       "content": "test -s app.txt\n"
+      },
+      "f011ed204c7ca5246eb953d0abbb1596ec651a48": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "ci.yml",
+         "hash": "908ec466e0e4735695bd4e23642058938eaefc06"
+        }
+       ]
+      },
+      "36c815760b8b44c6beba537632543fdac46d1d8c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": "workflows",
+         "hash": "f011ed204c7ca5246eb953d0abbb1596ec651a48"
+        }
+       ]
+      },
+      "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": ".github",
+         "hash": "36c815760b8b44c6beba537632543fdac46d1d8c"
+        },
+        {
+         "mode": "100644",
+         "name": "app.txt",
+         "hash": "626799f0f85326a8c1fc522db584e86cdfccd51f"
+        },
+        {
+         "mode": "100644",
+         "name": "test.sh",
+         "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146"
+        }
+       ]
+      },
+      "840e940eb480984d25e310a6c7130287bd4867ef": {
+       "type": "commit",
+       "tree": "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "message": "Start\n"
+      }
+     },
+     "index": {
+      ".github/workflows/ci.yml": {
+       "hash": "908ec466e0e4735695bd4e23642058938eaefc06",
+       "mode": "100644"
+      },
+      "app.txt": {
+       "hash": "626799f0f85326a8c1fc522db584e86cdfccd51f",
+       "mode": "100644"
+      },
+      "test.sh": {
+       "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {
+      "origin": "/srv/git/proj.git"
+     },
+     "upstream": {
+      "main": {
+       "remote": "origin",
+       "branch": "main"
+      }
+     },
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    },
+    {
+     "root": "/srv/git/proj.git",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "840e940eb480984d25e310a6c7130287bd4867ef"
+     },
+     "objects": {
+      "908ec466e0e4735695bd4e23642058938eaefc06": {
+       "type": "blob",
+       "content": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: bash test.sh\n"
+      },
+      "626799f0f85326a8c1fc522db584e86cdfccd51f": {
+       "type": "blob",
+       "content": "v1\n"
+      },
+      "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146": {
+       "type": "blob",
+       "content": "test -s app.txt\n"
+      },
+      "f011ed204c7ca5246eb953d0abbb1596ec651a48": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "ci.yml",
+         "hash": "908ec466e0e4735695bd4e23642058938eaefc06"
+        }
+       ]
+      },
+      "36c815760b8b44c6beba537632543fdac46d1d8c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": "workflows",
+         "hash": "f011ed204c7ca5246eb953d0abbb1596ec651a48"
+        }
+       ]
+      },
+      "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": ".github",
+         "hash": "36c815760b8b44c6beba537632543fdac46d1d8c"
+        },
+        {
+         "mode": "100644",
+         "name": "app.txt",
+         "hash": "626799f0f85326a8c1fc522db584e86cdfccd51f"
+        },
+        {
+         "mode": "100644",
+         "name": "test.sh",
+         "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146"
+        }
+       ]
+      },
+      "840e940eb480984d25e310a6c7130287bd4867ef": {
+       "type": "commit",
+       "tree": "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "message": "Start\n"
+      }
+     },
+     "index": {},
+     "merge": null,
+     "stash": [],
+     "bare": true,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "hub": {
+      "next": 2,
+      "nextRun": 1,
+      "issues": [
+       {
+        "number": 1,
+        "title": "Update the app",
+        "body": "",
+        "state": "open",
+        "author": "teacher",
+        "labels": [],
+        "comments": [],
+        "time": 1767222600,
+        "closedBy": null
+       }
+      ],
+      "prs": [],
+      "runs": [],
+      "protected": [
+       "main"
+      ],
+      "requireReview": false
+     }
+    }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "table": "dos",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "nginx",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.333333,
+   "passed": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "name": "gh-protected-push",
+  "clock": 1767225600,
+  "assertions": [
+   {
+    "type": "gh_issue",
+    "number": 1,
+    "state": "closed",
+    "weight": 1
+   },
+   {
+    "type": "gh_issue",
+    "title": "update the",
+    "state": "open",
+    "weight": 1
+   },
+   {
+    "type": "gh_pr",
+    "title": "Update",
+    "state": "merged",
+    "base": "main",
+    "weight": 1
+   },
+   {
+    "type": "gh_pr",
+    "head": "update",
+    "method": "squash",
+    "weight": 1
+   },
+   {
+    "type": "gh_pr",
+    "number": 7,
+    "weight": 1
+   },
+   {
+    "type": "gh_run",
+    "workflow": "CI",
+    "branch": "main",
+    "weight": 1
+   },
+   {
+    "type": "gh_run",
+    "workflow": "ci.yml",
+    "event": "push",
+    "conclusion": "failure",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "jobs.test.steps.1.run",
+    "value": "bash test.sh",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "on.push.branches.0",
+    "value": "main",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "jobs.test",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/.github/workflows/ci.yml",
+    "key": "jobs.build",
+    "weight": 1
+   },
+   {
+    "type": "file_yaml",
+    "path": "/home/student/proj/app.txt",
+    "key": "v1",
+    "weight": 1
+   }
+  ],
+  "snapshot": {
+   "schema": "shelllab-snapshot-v1",
+   "user": "student",
+   "hostname": "lab01",
+   "cwd": "/home/student/proj",
+   "status": 1,
+   "startClock": 1767226200,
+   "clock": 1767226380,
+   "history": [
+    "echo v2 > app.txt",
+    "git commit -qam \"Direct\"",
+    "git push origin main"
+   ],
+   "edits": [],
+   "files": {
+    "/etc/cron.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/crontab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/crontab: system-wide crontab\n# Unlike a crontab of a user, every line here and in the files of /etc/cron.d\n# names the user that runs the command.\n\nSHELL=/bin/sh\n\n# m h dom mon dow user  command\n"
+    },
+    "/etc/fstab": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "# /etc/fstab: static file system information.\n#\n# <file system> <mount point> <type> <options> <dump> <pass>\nUUID=f730c836-90e9-430f-a23e-7aa2f3528528 / ext4 errors=remount-ro 0 1\n/swapfile none swap sw 0 0\n"
+    },
+    "/etc/group": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:\nnogroup:x:65534:\nstudent:x:1000:\n"
+    },
+    "/etc/passwd": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nstudent:x:1000:1000::/home/student:/bin/bash\n"
+    },
+    "/etc/sudoers": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\nDefaults\tenv_reset\n\nroot\tALL=(ALL:ALL) ALL\n%sudo\tALL=(ALL:ALL) ALL\n\n@includedir /etc/sudoers.d\n"
+    },
+    "/etc/sudoers.d": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/etc/sudoers.d/90-lab": {
+     "type": "file",
+     "mode": "0440",
+     "owner": "root",
+     "group": "root",
+     "content": "student ALL=(ALL:ALL) NOPASSWD: ALL\n"
+    },
+    "/home/student": {
+     "type": "dir",
+     "mode": "0750",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj/.github": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj/.github/workflows": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/home/student/proj/.github/workflows/ci.yml": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: bash test.sh\n"
+    },
+    "/home/student/proj/app.txt": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "v2\n"
+    },
+    "/home/student/proj/test.sh": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "student",
+     "group": "student",
+     "content": "test -s app.txt\n"
+    },
+    "/srv": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/git": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/srv/git/proj.git": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "student",
+     "group": "student"
+    },
+    "/swapfile": {
+     "type": "file",
+     "mode": "0600",
+     "owner": "root",
+     "group": "root",
+     "content": ""
+    },
+    "/usr/bin/bc": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program bc\n"
+    },
+    "/usr/bin/getfacl": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program getfacl\n"
+    },
+    "/usr/bin/quota": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program quota\n"
+    },
+    "/usr/bin/repquota": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program repquota\n"
+    },
+    "/usr/bin/rsync": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program rsync\n"
+    },
+    "/usr/bin/setfacl": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program setfacl\n"
+    },
+    "/usr/bin/setquota": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program setquota\n"
+    },
+    "/usr/bin/tree": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program tree\n"
+    },
+    "/usr/bin/xxd": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program xxd\n"
+    },
+    "/usr/local": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/local/bin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/sbin": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/sbin/nginx": {
+     "type": "file",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root",
+     "content": "ELF ShellLab program nginx\n"
+    },
+    "/usr/share": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/acl": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/acl/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package acl is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/bc": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/bc/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package bc is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/nginx": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/nginx/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package nginx is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/quota": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/quota/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package quota is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/rsync": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/rsync/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package rsync is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/tree": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/tree/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package tree is simulated by ShellLab.\n"
+    },
+    "/usr/share/doc/xxd": {
+     "type": "dir",
+     "mode": "0755",
+     "owner": "root",
+     "group": "root"
+    },
+    "/usr/share/doc/xxd/copyright": {
+     "type": "file",
+     "mode": "0644",
+     "owner": "root",
+     "group": "root",
+     "content": "The package xxd is simulated by ShellLab.\n"
+    }
+   },
+   "repos": [
+    {
+     "root": "/home/student/proj",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "d073ed257280d80c62d90706f0b1eba04d09daa8",
+      "refs/remotes/origin/main": "840e940eb480984d25e310a6c7130287bd4867ef"
+     },
+     "objects": {
+      "908ec466e0e4735695bd4e23642058938eaefc06": {
+       "type": "blob",
+       "content": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: bash test.sh\n"
+      },
+      "626799f0f85326a8c1fc522db584e86cdfccd51f": {
+       "type": "blob",
+       "content": "v1\n"
+      },
+      "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146": {
+       "type": "blob",
+       "content": "test -s app.txt\n"
+      },
+      "f011ed204c7ca5246eb953d0abbb1596ec651a48": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "ci.yml",
+         "hash": "908ec466e0e4735695bd4e23642058938eaefc06"
+        }
+       ]
+      },
+      "36c815760b8b44c6beba537632543fdac46d1d8c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": "workflows",
+         "hash": "f011ed204c7ca5246eb953d0abbb1596ec651a48"
+        }
+       ]
+      },
+      "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": ".github",
+         "hash": "36c815760b8b44c6beba537632543fdac46d1d8c"
+        },
+        {
+         "mode": "100644",
+         "name": "app.txt",
+         "hash": "626799f0f85326a8c1fc522db584e86cdfccd51f"
+        },
+        {
+         "mode": "100644",
+         "name": "test.sh",
+         "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146"
+        }
+       ]
+      },
+      "840e940eb480984d25e310a6c7130287bd4867ef": {
+       "type": "commit",
+       "tree": "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "message": "Start\n"
+      },
+      "8c1384d825dbbe41309b7dc18ee7991a9085c46e": {
+       "type": "blob",
+       "content": "v2\n"
+      },
+      "d2197a73704b7f18208252ace6bfbaec4f0cabdb": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": ".github",
+         "hash": "36c815760b8b44c6beba537632543fdac46d1d8c"
+        },
+        {
+         "mode": "100644",
+         "name": "app.txt",
+         "hash": "8c1384d825dbbe41309b7dc18ee7991a9085c46e"
+        },
+        {
+         "mode": "100644",
+         "name": "test.sh",
+         "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146"
+        }
+       ]
+      },
+      "d073ed257280d80c62d90706f0b1eba04d09daa8": {
+       "type": "commit",
+       "tree": "d2197a73704b7f18208252ace6bfbaec4f0cabdb",
+       "parents": [
+        "840e940eb480984d25e310a6c7130287bd4867ef"
+       ],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226320,
+        "tz": "+0000"
+       },
+       "message": "Direct\n"
+      }
+     },
+     "index": {
+      ".github/workflows/ci.yml": {
+       "hash": "908ec466e0e4735695bd4e23642058938eaefc06",
+       "mode": "100644"
+      },
+      "app.txt": {
+       "hash": "8c1384d825dbbe41309b7dc18ee7991a9085c46e",
+       "mode": "100644"
+      },
+      "test.sh": {
+       "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146",
+       "mode": "100644"
+      }
+     },
+     "merge": null,
+     "stash": [],
+     "bare": false,
+     "remotes": {
+      "origin": "/srv/git/proj.git"
+     },
+     "upstream": {
+      "main": {
+       "remote": "origin",
+       "branch": "main"
+      }
+     },
+     "config": {},
+     "exclude": "# git ls-files --others --exclude-from=.git/info/exclude\n# Lines that start with '#' are comments.\n# For a project mostly in C, the following would be a good set of\n# exclude patterns (uncomment them if you want to use them):\n# *.[oa]\n# *~\n"
+    },
+    {
+     "root": "/srv/git/proj.git",
+     "head": {
+      "ref": "refs/heads/main"
+     },
+     "refs": {
+      "refs/heads/main": "840e940eb480984d25e310a6c7130287bd4867ef"
+     },
+     "objects": {
+      "908ec466e0e4735695bd4e23642058938eaefc06": {
+       "type": "blob",
+       "content": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: bash test.sh\n"
+      },
+      "626799f0f85326a8c1fc522db584e86cdfccd51f": {
+       "type": "blob",
+       "content": "v1\n"
+      },
+      "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146": {
+       "type": "blob",
+       "content": "test -s app.txt\n"
+      },
+      "f011ed204c7ca5246eb953d0abbb1596ec651a48": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "100644",
+         "name": "ci.yml",
+         "hash": "908ec466e0e4735695bd4e23642058938eaefc06"
+        }
+       ]
+      },
+      "36c815760b8b44c6beba537632543fdac46d1d8c": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": "workflows",
+         "hash": "f011ed204c7ca5246eb953d0abbb1596ec651a48"
+        }
+       ]
+      },
+      "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff": {
+       "type": "tree",
+       "entries": [
+        {
+         "mode": "40000",
+         "name": ".github",
+         "hash": "36c815760b8b44c6beba537632543fdac46d1d8c"
+        },
+        {
+         "mode": "100644",
+         "name": "app.txt",
+         "hash": "626799f0f85326a8c1fc522db584e86cdfccd51f"
+        },
+        {
+         "mode": "100644",
+         "name": "test.sh",
+         "hash": "ab4ef4b862cc77804612ff74d7f4c11bf3e5b146"
+        }
+       ]
+      },
+      "840e940eb480984d25e310a6c7130287bd4867ef": {
+       "type": "commit",
+       "tree": "47c25134029c922fd5bf0c6bf4c4d5a8e2dd52ff",
+       "parents": [],
+       "author": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "committer": {
+        "name": "Student",
+        "email": "student@shelllab.local",
+        "time": 1767226020,
+        "tz": "+0000"
+       },
+       "message": "Start\n"
+      }
+     },
+     "index": {},
+     "merge": null,
+     "stash": [],
+     "bare": true,
+     "remotes": {},
+     "upstream": {},
+     "config": {},
+     "hub": {
+      "next": 2,
+      "nextRun": 1,
+      "issues": [
+       {
+        "number": 1,
+        "title": "Update the app",
+        "body": "",
+        "state": "open",
+        "author": "teacher",
+        "labels": [],
+        "comments": [],
+        "time": 1767222600,
+        "closedBy": null
+       }
+      ],
+      "prs": [],
+      "runs": [],
+      "protected": [
+       "main"
+      ],
+      "requireReview": false
+     }
+    }
+   ],
+   "services": [
+    {
+     "name": "cron",
+     "active": "active",
+     "enabled": true
+    },
+    {
+     "name": "nginx",
+     "active": "inactive",
+     "enabled": false
+    },
+    {
+     "name": "ssh",
+     "active": "inactive",
+     "enabled": false
+    }
+   ],
+   "disks": [
+    {
+     "device": "/dev/sda1",
+     "table": "dos",
+     "sectors": 41940992,
+     "type": "83",
+     "fstype": "ext4",
+     "label": "",
+     "uuid": "f730c836-90e9-430f-a23e-7aa2f3528528",
+     "mountpoint": "/"
+    }
+   ],
+   "packages": [
+    "acl",
+    "bc",
+    "nginx",
+    "quota",
+    "rsync",
+    "tree",
+    "xxd"
+   ]
+  },
+  "expected": {
+   "fraction": 0.333333,
+   "passed": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
     false
    ]
   }

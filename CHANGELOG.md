@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 (2026120702), 2026-12-07
+
+- New checks `gh_issue`, `gh_pr`, `gh_run` (simulated GitHub: issue state, pull request state, base and merge method,
+  latest workflow run) and `file_yaml` (a key of a YAML file, with an optional value), also in the Test Builder (a new
+  GitHub group). The server checks the state of the simulated GitHub (a merged pull request needs its merge commit) and
+  reads YAML with the Symfony parser of Moodle.
+- A merge commit made by `gh pr merge` counts as made by a command line of the student.
+- Needs filter_shelllab 0.7.0.
+
 ## 0.5.0 (2026120701), 2026-12-07
 
 - Test Builder on the editing form: a list of forms for all checks (files, commands, Git), with weight, text for the

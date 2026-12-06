@@ -43,7 +43,7 @@ class verifier {
     public const CLOCK_STEP = 60;
 
     /** @var string A command line that can create commits. */
-    public const COMMIT_COMMANDS = '/\bgit\b.*\b(commit|merge|revert|cherry-pick|rebase|pull|stash)\b/';
+    public const COMMIT_COMMANDS = '/\bgit\b.*\b(commit|merge|revert|cherry-pick|rebase|pull|stash)\b|\bgh\b.*\bpr\b.*\bmerge\b/';
 
     /** @var string[] Known assertion types. */
     public const TYPES = ['file_exists', 'dir_exists', 'file_not_exists', 'file_content_equals', 'file_content_regex',
@@ -51,7 +51,56 @@ class verifier {
         'sudo_allowed', 'service_state', 'disk_partition', 'mounted', 'package_state', 'symlink_target', 'cwd_equals',
         'command_used', 'command_not_used',
         'max_commands', 'last_exit_code', 'git_branch_exists', 'git_head_branch', 'git_commit_count', 'git_file_tracked',
-        'git_file_not_tracked', 'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced'];
+        'git_file_not_tracked', 'git_clean_working_tree', 'git_merged_into', 'git_tag_exists', 'git_remote_synced',
+        'gh_issue', 'gh_pr', 'gh_run', 'file_yaml'];
+
+    /**
+     * Is the simulated GitHub state of a remote repository well formed, and is a merged pull request backed by a commit?
+     *
+     * @param array $repo
+     * @return bool
+     */
+    private static function hub_is_valid(array $repo): bool {
+        $hub = $repo['hub'];
+        if (!is_array($hub)) {
+            return false;
+        }
+        foreach (['issues' => 200, 'prs' => 200, 'runs' => 100] as $list => $max) {
+            if (!is_array($hub[$list] ?? null) || count($hub[$list]) > $max) {
+                return false;
+            }
+        }
+        foreach ($hub['issues'] as $issue) {
+            if (
+                !is_array($issue) || !is_int($issue['number'] ?? null) || !is_string($issue['title'] ?? null)
+                    || !in_array($issue['state'] ?? '', ['open', 'closed'], true)
+            ) {
+                return false;
+            }
+        }
+        foreach ($hub['prs'] as $pr) {
+            if (
+                !is_array($pr) || !is_int($pr['number'] ?? null) || !is_string($pr['title'] ?? null)
+                    || !is_string($pr['head'] ?? null) || !is_string($pr['base'] ?? null)
+                    || !in_array($pr['state'] ?? '', ['open', 'closed', 'merged'], true)
+            ) {
+                return false;
+            }
+            if ($pr['state'] === 'merged' && !isset($repo['objects'][$pr['mergeCommit'] ?? ''])) {
+                return false;
+            }
+        }
+        foreach ($hub['runs'] as $run) {
+            if (
+                !is_array($run) || !is_string($run['workflow'] ?? null) || !is_string($run['path'] ?? null)
+                    || !is_string($run['branch'] ?? null) || !is_string($run['event'] ?? null)
+                    || !in_array($run['conclusion'] ?? '', ['success', 'failure'], true)
+            ) {
+                return false;
+            }
+        }
+        return true;
+    }
 
     /**
      * Verify and grade a snapshot.
@@ -206,6 +255,9 @@ class verifier {
         foreach ($snap['repos'] as $repo) {
             if (!is_array($repo) || !self::repo_is_consistent($repo)) {
                 return 'integrity';
+            }
+            if (isset($repo['hub']) && !self::hub_is_valid($repo)) {
+                return 'invalid';
             }
         }
         // The clock moves 60 s for every command line, starting at the scenario's clock or later.
@@ -848,6 +900,121 @@ class verifier {
     }
 
     /**
+     * Canonical text of a scalar for comparisons: true, false, null or the string.
+     *
+     * @param mixed $value
+     * @return string|null null for lists and maps
+     */
+    private static function scalar_text($value): ?string {
+        if (is_bool($value)) {
+            return $value ? 'true' : 'false';
+        }
+        if ($value === null) {
+            return 'null';
+        }
+        return is_scalar($value) ? (string)$value : null;
+    }
+
+    /**
+     * Does a YAML document have the key (a dotted path) and the value an assertion asks for?
+     *
+     * @param string $text content of the file
+     * @param array $a the assertion {key, value}
+     * @return bool
+     */
+    private static function yaml_holds(string $text, array $a): bool {
+        if (!class_exists(\Symfony\Component\Yaml\Yaml::class)) {
+            return false;
+        }
+        try {
+            $data = \Symfony\Component\Yaml\Yaml::parse($text);
+        } catch (\Throwable $e) {
+            return false;
+        }
+        foreach (array_filter(explode('.', (string)($a['key'] ?? '')), 'strlen') as $part) {
+            if (!is_array($data) || !array_key_exists($part, $data)) {
+                return false;
+            }
+            $data = $data[$part];
+        }
+        if (!array_key_exists('value', $a)) {
+            return true;
+        }
+        $actual = self::scalar_text($data);
+        return $actual !== null && $actual === self::scalar_text($a['value']);
+    }
+
+    /**
+     * The first item of a hub list that matches the number, title or head of an assertion.
+     *
+     * @param array $list issues or pull requests
+     * @param array $a assertion
+     * @return array|null
+     */
+    private static function hub_find(array $list, array $a): ?array {
+        $found = null;
+        foreach ($list as $item) {
+            if (isset($a['number']) && $a['number'] !== '' && (int)$a['number'] !== ($item['number'] ?? null)) {
+                continue;
+            }
+            $title = (string)($item['title'] ?? '');
+            if (isset($a['title']) && $a['title'] !== '' && stripos($title, (string)$a['title']) === false) {
+                continue;
+            }
+            if (isset($a['head']) && $a['head'] !== '' && ($item['head'] ?? null) !== $a['head']) {
+                continue;
+            }
+            $found = $item;
+        }
+        return $found;
+    }
+
+    /**
+     * Assertions about the simulated GitHub of the remote repository: gh_issue, gh_pr, gh_run.
+     *
+     * @param array $snap
+     * @param array $a
+     * @return bool
+     */
+    private static function check_hub(array $snap, array $a): bool {
+        $hub = null;
+        foreach ($snap['repos'] as $r) {
+            if (isset($r['hub']) && is_array($r['hub'])) {
+                $hub = $r['hub'];
+                break;
+            }
+        }
+        if ($hub === null) {
+            return false;
+        }
+        $state = isset($a['state']) && is_string($a['state']) && $a['state'] !== '' ? $a['state'] : null;
+        switch ($a['type']) {
+            case 'gh_issue':
+                $issue = self::hub_find($hub['issues'], $a);
+                return $issue !== null && ($state === null || $issue['state'] === $state);
+            case 'gh_pr':
+                $pr = self::hub_find($hub['prs'], $a);
+                return $pr !== null && ($state === null || $pr['state'] === $state)
+                    && (empty($a['base']) || $pr['base'] === $a['base'])
+                    && (empty($a['method']) || ($pr['method'] ?? null) === $a['method']);
+            default:
+                $run = null;
+                foreach ($hub['runs'] as $candidate) {
+                    $name = strtolower($candidate['workflow'] . ' ' . $candidate['path']);
+                    if (
+                        (empty($a['workflow']) || strpos($name, strtolower((string)$a['workflow'])) !== false)
+                            && (empty($a['branch']) || $candidate['branch'] === $a['branch'])
+                            && (empty($a['event']) || $candidate['event'] === $a['event'])
+                    ) {
+                        $run = $candidate;
+                    }
+                }
+                $want = !empty($a['conclusion']) && is_string($a['conclusion']) ? $a['conclusion'] : 'success';
+                return $run !== null && $run['conclusion'] === $want;
+        }
+    }
+
+    /**
      * Evaluate one assertion.
      *
      * @param array $snap
@@ -858,7 +1025,12 @@ class verifier {
         $files = $snap['files'];
         $f = isset($a['path']) && is_string($a['path']) ? ($files[self::norm($a['path'])] ?? null) : null;
         $history = $snap['history'];
+        if (in_array($a['type'], ['gh_issue', 'gh_pr', 'gh_run'], true)) {
+            return self::check_hub($snap, $a);
+        }
         switch ($a['type']) {
+            case 'file_yaml':
+                return $f !== null && $f['type'] === 'file' && self::yaml_holds($f['content'], $a);
             case 'file_exists':
                 return $f !== null && $f['type'] === 'file';
             case 'dir_exists':
