@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.4.1 (2026120601), 2026-12-06
 
 - The `disk_partition` check also knows `swap`, `active`, `gpt`, `extended` and `logical`.
 - Grading fixtures for the swap, logical partition and GPT exercises of filter_shelllab.
+- Requires filter_shelllab 0.5.1.
 
 ## 0.4.0 (2026120500), 2026-12-05
 
