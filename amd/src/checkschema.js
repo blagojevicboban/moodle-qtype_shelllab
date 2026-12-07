@@ -53,7 +53,8 @@ export const CHECKS = [
     {type: 'git_merged_into', group: 'git', fields: [txt('branch'), txt('into'), txt('repo')]},
     {type: 'git_remote_synced', group: 'git', fields: [txt('remote'), txt('branch'), txt('repo')]},
     {type: 'gh_issue', group: 'github', fields: [num('number'), txt('title'), txt('state')]},
-    {type: 'gh_pr', group: 'github', fields: [num('number'), txt('title'), txt('head'), txt('base'), txt('state'), txt('method')]},
+    {type: 'gh_pr', group: 'github',
+        fields: [num('number'), txt('title'), txt('head'), txt('base'), txt('state'), txt('method'), txt('reviewer')]},
     {type: 'gh_run', group: 'github', fields: [txt('workflow'), txt('branch'), txt('event'), txt('conclusion')]},
     // The checks below have structured data (ACL entries, quotas, services, partitions): they are edited as JSON.
     {type: 'file_acl', group: 'system', fields: null},

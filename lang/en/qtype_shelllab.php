@@ -101,6 +101,7 @@ $string['field_path'] = 'Path';
 $string['field_pattern'] = 'Pattern (regular expression)';
 $string['field_remote'] = 'Remote (empty: origin)';
 $string['field_repo'] = 'Repository folder (empty: the first one)';
+$string['field_reviewer'] = 'Approved by (account name)';
 $string['field_state'] = 'State (open, closed, merged)';
 $string['field_tag'] = 'Tag';
 $string['field_title'] = 'Title contains';

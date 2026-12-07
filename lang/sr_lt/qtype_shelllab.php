@@ -101,6 +101,7 @@ $string['field_path'] = 'Putanja';
 $string['field_pattern'] = 'Šablon (regularni izraz)';
 $string['field_remote'] = 'Udaljeni repozitorijum (prazno: origin)';
 $string['field_repo'] = 'Folder repozitorijuma (prazno: prvi)';
+$string['field_reviewer'] = 'Odobrio (ime naloga)';
 $string['field_state'] = 'Stanje (open, closed, merged)';
 $string['field_tag'] = 'Oznaka';
 $string['field_title'] = 'Naslov sadrži';

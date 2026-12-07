@@ -101,6 +101,7 @@ $string['field_path'] = 'Путања';
 $string['field_pattern'] = 'Шаблон (регуларни израз)';
 $string['field_remote'] = 'Удаљени репозиторијум (празно: оригин)';
 $string['field_repo'] = 'Фолдер репозиторијума (празно: први)';
+$string['field_reviewer'] = 'Одобрио (име налога)';
 $string['field_state'] = 'Стање (open, closed, merged)';
 $string['field_tag'] = 'Ознака';
 $string['field_title'] = 'Наслов садржи';

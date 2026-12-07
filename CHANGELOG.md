@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (2026120703), 2026-12-07
+
+- The check `gh_pr` has a new field `reviewer`: the pull request must be approved by that account (also in the Test
+  Builder). The server checks the reviews in the snapshot.
+- Needs filter_shelllab 0.8.0.
+
 ## 0.6.0 (2026120702), 2026-12-07
 
 - New checks `gh_issue`, `gh_pr`, `gh_run` (simulated GitHub: issue state, pull request state, base and merge method,

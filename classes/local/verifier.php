@@ -970,6 +970,22 @@ class verifier {
     }
 
     /**
+     * Has the account approved the pull request in a review?
+     *
+     * @param array $pr
+     * @param string $user
+     * @return bool
+     */
+    private static function approved_by(array $pr, string $user): bool {
+        foreach ($pr['reviews'] ?? [] as $review) {
+            if (($review['author'] ?? null) === $user && ($review['state'] ?? null) === 'APPROVED') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Assertions about the simulated GitHub of the remote repository: gh_issue, gh_pr, gh_run.
      *
      * @param array $snap
@@ -996,7 +1012,8 @@ class verifier {
                 $pr = self::hub_find($hub['prs'], $a);
                 return $pr !== null && ($state === null || $pr['state'] === $state)
                     && (empty($a['base']) || $pr['base'] === $a['base'])
-                    && (empty($a['method']) || ($pr['method'] ?? null) === $a['method']);
+                    && (empty($a['method']) || ($pr['method'] ?? null) === $a['method'])
+                    && (empty($a['reviewer']) || self::approved_by($pr, (string) $a['reviewer']));
             default:
                 $run = null;
                 foreach ($hub['runs'] as $candidate) {
