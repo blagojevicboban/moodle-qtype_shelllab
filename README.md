@@ -1,5 +1,7 @@
 # ShellLab question type for Moodle (qtype_shelllab)
 
+**Website:** [ShellLab on CodeLab Edu](https://codelabedu.com/linux-git-terminal-moodle) · [playground](https://codelabedu.com/play-shelllab) · [free question packs](https://codelabedu.com/packs)
+
 Linux and Git questions: the student solves a task in the simulated ShellLab terminal (from `filter_shelllab`), and
 the question is graded automatically from the final state: files, permissions, ACLs, disk quotas, sudo rules,
 services, disks, packages, owners, the working directory, the commands used, branches and commits.
