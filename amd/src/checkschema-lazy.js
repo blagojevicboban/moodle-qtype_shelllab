@@ -16,7 +16,7 @@
 /**
  * The fields of every check type of a ShellLab question, used by the Test Builder on the editing form.
  *
- * @module     qtype_shelllab/checkschema
+ * @module     qtype_shelllab/checkschema-lazy
  * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

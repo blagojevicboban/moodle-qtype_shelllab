@@ -3,10 +3,27 @@ name: Moodle Plugin CI
 on: [push, pull_request]
 
 jobs:
-  # Needs filter_shelllab, which is private until the first release: set the repository variable
-  # SHELLLAB_MOODLE_CI to true when the filter repository is public.
+  js-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: qtype
+      - uses: actions/checkout@v4
+        with:
+          repository: blagojevicboban/moodle-filter_shelllab
+          path: filter
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Test Builder schema tests
+        working-directory: qtype
+        run: node --test tests/*.test.mjs
+      - name: Check grading.json freshness against filter_shelllab
+        working-directory: filter
+        run: node --import ./tests/register.mjs tests/fixtures/write-grading-json.mjs --check ../qtype/tests/fixtures/grading.json
+
   test:
-    if: ${{ vars.SHELLLAB_MOODLE_CI == 'true' }}
     runs-on: ubuntu-24.04
 
     services:

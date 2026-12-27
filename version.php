@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'qtype_shelllab';
-$plugin->version   = 2026120703;
+$plugin->version   = 2026122700;
 $plugin->requires  = 2024100700; // Moodle 4.5.
 $plugin->supported = [405, 503];
-$plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.7.0';
-$plugin->dependencies = ['filter_shelllab' => 2026120703];
+$plugin->maturity  = MATURITY_BETA;
+$plugin->release   = '0.8.0';
+$plugin->dependencies = ['filter_shelllab' => 2026122700];
 $plugin->source    = 'https://github.com/blagojevicboban/moodle-qtype_shelllab';
 $plugin->tracker   = 'https://github.com/blagojevicboban/moodle-qtype_shelllab/issues';

@@ -25,6 +25,7 @@
     * uniq - string, unique part of the element ids
     * rows - list of checks: index, number, typelabel, advanced, json, label, weight, fields, canup, candown
     * groups - the menu of check types: label and types (value, label)
+    * presetgroups - the menu of built-in presets: label and items (id, label)
 
     Example context (json):
     {
@@ -41,11 +42,30 @@
         ],
         "groups": [
             {"label": "Files", "types": [{"value": "file_exists", "label": "File exists"}]}
+        ],
+        "presetgroups": [
+            {"label": "Linux", "items": [{"id": "first-steps", "label": "First steps"}]}
         ]
     }
 }}
 <div class="qtype-shelllab-builder-body">
     <p class="text-muted">{{#str}} builder_intro, qtype_shelllab {{/str}}</p>
+    <div class="form-inline mb-2">
+        <label for="qsl-preset-{{uniq}}" class="mr-2">{{#str}} builder_preset, qtype_shelllab {{/str}}</label>
+        <select id="qsl-preset-{{uniq}}" class="custom-select custom-select-sm mr-2" data-field="loadpreset">
+            <option value="">{{#str}} builder_preset_none, qtype_shelllab {{/str}}</option>
+            {{#presetgroups}}
+            <optgroup label="{{label}}">
+                {{#items}}
+                <option value="{{id}}">{{label}}</option>
+                {{/items}}
+            </optgroup>
+            {{/presetgroups}}
+        </select>
+        <button type="button" class="btn btn-sm btn-outline-secondary mr-2" data-action="loadpreset">{{#str}} builder_loadpreset, qtype_shelllab {{/str}}</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-action="try">{{#str}} builder_try, qtype_shelllab {{/str}}</button>
+    </div>
+    <div class="mb-3 d-none" data-region="preview"></div>
     {{#rows}}
     <fieldset class="border rounded p-2 mb-2" data-region="check" data-index="{{index}}">
         <legend class="h6 w-auto px-1 mb-1">{{number}}. {{typelabel}}</legend>

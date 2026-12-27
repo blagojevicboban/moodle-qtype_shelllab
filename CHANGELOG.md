@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 (2026122700), 2026-12-27
+
+- Fixed missing field labels in the Test Builder for `file_yaml`, `gh_issue`, `gh_pr` (including `reviewer`) and `gh_run` by deriving field string keys automatically from `checkschema-lazy.js`.
+- Added **Start from a preset / Load preset** (all 61 Linux and Git presets) and **Try scenario** live terminal preview directly in the question editing form.
+- Lazy-loaded `edit-lazy.js`, `checkschema-lazy.js` and `attempt-lazy.js` behind thin entry points.
+- Extracted snapshot structure, Git SHA-1 and history validation into `classes/local/snapshot_integrity.php`.
+- Added CI `js-tests` job with `en`/`sr_lt`/`sr_cr` schema string checks and `grading.json` freshness verification; raised maturity to beta. Requires `filter_shelllab` 0.9.0.
+
 ## 0.7.0 (2026120703), 2026-12-07
 
 - The check `gh_pr` has a new field `reviewer`: the pull request must be approved by that account (also in the Test

@@ -25,23 +25,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {CHECKS, find, readField, writeField, create} from '../amd/src/checkschema.js';
+import {CHECKS, find, readField, writeField, create} from '../amd/src/checkschema-lazy.js';
 
 const php = fs.readFileSync(new URL('../classes/local/verifier.php', import.meta.url), 'utf8');
-const lang = fs.readFileSync(new URL('../lang/en/qtype_shelllab.php', import.meta.url), 'utf8');
+const langs = ['en', 'sr_lt', 'sr_cr'].map((code) => ({
+    code,
+    text: fs.readFileSync(new URL(`../lang/${code}/qtype_shelllab.php`, import.meta.url), 'utf8'),
+}));
 const types = [...php.match(/public const TYPES = \[([^\]]*)\]/)[1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
 
 test('every verifier type has a builder entry and the other way round', () => {
     assert.deepEqual(CHECKS.map((c) => c.type).sort(), [...types].sort());
 });
 
-test('every type and field has a language string', () => {
-    for (const c of CHECKS) {
-        assert.ok(lang.includes(`$string['check_${c.type}']`), c.type);
-        for (const f of c.fields || []) {
-            assert.ok(lang.includes(`$string['field_${f.name}']`), f.name);
+test('every type and field has a language string in en, sr_lt and sr_cr', () => {
+    for (const {code, text} of langs) {
+        for (const c of CHECKS) {
+            assert.ok(text.includes(`$string['check_${c.type}']`), `${code}: check_${c.type}`);
+            for (const f of c.fields || []) {
+                assert.ok(text.includes(`$string['field_${f.name}']`), `${code}: field_${f.name}`);
+            }
         }
     }
+});
+
+test('edit.js loads language strings for every checkschema field', () => {
+    const editSrc = fs.readFileSync(new URL('../amd/src/edit-lazy.js', import.meta.url), 'utf8');
+    assert.ok(editSrc.includes('CHECKS.reduce'), 'FIELDS should be derived from CHECKS');
 });
 
 test('fields round trip', () => {
