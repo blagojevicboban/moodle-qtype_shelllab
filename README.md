@@ -6,7 +6,7 @@ Linux and Git questions: the student solves a task in the simulated ShellLab ter
 the question is graded automatically from the final state: files, permissions, ACLs, disk quotas, sudo rules,
 services, disks, packages, owners, the working directory, the commands used, branches and commits.
 
-**Status: 0.5.0 alpha.** The student works in the full terminal of filter_shelllab 0.5.1 (Linux and Git, colours, Tab
+**Status: 0.8.0 beta.** The student works in the full terminal of filter_shelllab (Linux and Git, colours, Tab
 completion, history search, file tree, nano, live Git graph). The question saves a snapshot of the final state, with the
 commands and the nano edits, and grades it on the server with the assertions of the scenario (JSON). The Test Builder on
 the editing form adds, fills, moves and removes the checks, and the review of an attempt has a replay bar that shows the
@@ -26,7 +26,7 @@ terminal after the first N commands of the student.
 
 ## Requirements
 
-Moodle 4.5 to 5.3, PHP 8.2 or later, `filter_shelllab` 0.5.1 or later.
+Moodle 4.5 to 5.3, PHP 8.2 or later, `filter_shelllab` 0.9.0 or later.
 
 ## Support the project
 
