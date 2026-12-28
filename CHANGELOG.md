@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 (2026122800), 2026-12-28
+
+- Fixed **Load preset**: the preset was applied once more in the terminal, so every check was listed twice and the checks or files that the teacher removed came back for the student. Questions already saved with 0.8.0 are shown correctly too.
+
 ## 0.8.0 (2026122700), 2026-12-27
 
 - Fixed missing field labels in the Test Builder for `file_yaml`, `gh_issue`, `gh_pr` (including `reviewer`) and `gh_run` by deriving field string keys automatically from `checkschema-lazy.js`.

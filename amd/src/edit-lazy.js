@@ -26,6 +26,7 @@ import Templates from 'core/templates';
 import Notification from 'core/notification';
 import {get_strings as getStrings} from 'core/str';
 import {CHECKS, GROUPS, find, readField, writeField, create} from 'qtype_shelllab/checkschema-lazy';
+import {markExpanded} from 'qtype_shelllab/scenario-lazy';
 import {PRESETS, PRESET_IDS} from 'filter_shelllab/presets-lazy';
 import {normalise} from 'filter_shelllab/config-lazy';
 import {mount} from 'filter_shelllab/viewer-lazy';
@@ -224,9 +225,8 @@ export const init = async() => {
                 if (!presetId || !PRESETS[presetId]) {
                     return;
                 }
-                const expanded = normalise({schema: 'shelllab-v1', preset: presetId});
-                delete expanded.presetApplied;
-                config = expanded;
+                // The scenario keeps presetApplied: its files and checks are the ones in the form from now on.
+                config = normalise({schema: 'shelllab-v1', preset: presetId});
                 break;
             }
             case 'try': {
@@ -238,7 +238,7 @@ export const init = async() => {
                 preview.classList.toggle('d-none', !show);
                 button.textContent = show ? texts.builder_try_hide : texts.builder_try;
                 if (show) {
-                    mount(preview, config).catch(Notification.exception);
+                    mount(preview, markExpanded(config)).catch(Notification.exception);
                 } else {
                     preview.replaceChildren();
                 }

@@ -29,6 +29,7 @@ import Templates from 'core/templates';
 import {get_string as getString} from 'core/str';
 import {mount} from 'filter_shelllab/viewer-lazy';
 import {serialiseSnapshot} from 'filter_shelllab/snapshot-lazy';
+import {markExpanded} from 'qtype_shelllab/scenario-lazy';
 
 /**
  * Mount the terminal for one question.
@@ -63,7 +64,7 @@ export const init = (params) => {
     if (replayHost) {
         container.before(replayHost);
     }
-    mount(container, params.config, {
+    mount(container, markExpanded(params.config), {
         readOnly: params.readOnly,
         replay,
         edits,
