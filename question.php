@@ -39,6 +39,9 @@ class qtype_shelllab_question extends question_graded_automatically {
     /** @var string shelllab-v1 JSON: starting files, Git history, interface and checks. */
     public $config = '';
 
+    /** @var int|bool May students ask the Lab Tutor for hints on this question. */
+    public $aihints = 0;
+
     /** @var int 2026-01-01 00:00:00 UTC, the default start of the virtual clock. */
     public const DEFAULT_CLOCK = 1767225600;
 

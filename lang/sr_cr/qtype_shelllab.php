@@ -22,6 +22,9 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['aihints'] = 'Lab Tutor наговештаји';
+$string['aihints_desc'] = 'Дозволи ученицима да траже постепене наговештаје од Lab Tutor-а на овом питању';
+$string['aihints_help'] = 'Када је укључено и опциони додатак Lab Tutor (local_labtutor) је активан на сајту, ученици могу тражити постепене наговештаје без готовог решења.';
 $string['builder_add'] = 'Нова провера';
 $string['builder_addbutton'] = 'Додај проверу';
 $string['builder_down'] = 'Доле';

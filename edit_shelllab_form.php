@@ -54,6 +54,15 @@ class qtype_shelllab_edit_form extends question_edit_form {
         $mform->setType('config', PARAM_RAW);
         $mform->setDefault('config', self::DEFAULT_CONFIG);
         $mform->addHelpButton('config', 'config', 'qtype_shelllab');
+
+        $mform->addElement(
+            'advcheckbox',
+            'aihints',
+            get_string('aihints', 'qtype_shelllab'),
+            get_string('aihints_desc', 'qtype_shelllab')
+        );
+        $mform->addHelpButton('aihints', 'aihints', 'qtype_shelllab');
+        $mform->setDefault('aihints', 0);
     }
 
     /**

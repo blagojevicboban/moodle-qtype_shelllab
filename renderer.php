@@ -38,6 +38,9 @@ class qtype_shelllab_renderer extends qtype_renderer {
      * @return string
      */
     public function formulation_and_controls(question_attempt $qa, question_display_options $options): string {
+        if (class_exists('\\local_labtutor\\local\\question')) {
+            \local_labtutor\local\question::mount($this->page, $qa, $options, 'shelllab');
+        }
         $question = $qa->get_question();
         $containerid = 'qtype-shelllab-' . $qa->get_outer_question_div_unique_id();
         $inputid = $containerid . '-snapshot';

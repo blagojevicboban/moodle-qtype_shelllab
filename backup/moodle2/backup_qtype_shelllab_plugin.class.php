@@ -41,7 +41,7 @@ class backup_qtype_shelllab_plugin extends backup_qtype_plugin {
         $pluginwrapper = new backup_nested_element($this->get_recommended_name());
         $plugin->add_child($pluginwrapper);
 
-        $shelllab = new backup_nested_element('shelllab', ['id'], ['config']);
+        $shelllab = new backup_nested_element('shelllab', ['id'], ['config', 'aihints']);
         $pluginwrapper->add_child($shelllab);
 
         $shelllab->set_source_table('qtype_shelllab_options', ['questionid' => backup::VAR_PARENTID]);

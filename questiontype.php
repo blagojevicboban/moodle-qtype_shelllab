@@ -41,7 +41,7 @@ class qtype_shelllab extends question_type {
      * @return array
      */
     public function extra_question_fields(): array {
-        return ['qtype_shelllab_options', 'config'];
+        return ['qtype_shelllab_options', 'config', 'aihints'];
     }
 
     /**
@@ -52,5 +52,22 @@ class qtype_shelllab extends question_type {
      */
     public function get_possible_responses($questiondata) {
         return [];
+    }
+
+    /**
+     * Import from Moodle XML. A question of this type has no answers, which the parent expects to find.
+     *
+     * @param array $data
+     * @param stdClass $question
+     * @param qformat_xml $format
+     * @param mixed $extra
+     * @return stdClass|bool
+     */
+    public function import_from_xml($data, $question, qformat_xml $format, $extra = null) {
+        if (($data['@']['type'] ?? '') !== $this->name()) {
+            return false;
+        }
+        $data['#'] += ['answer' => []];
+        return parent::import_from_xml($data, $question, $format, $extra);
     }
 }
