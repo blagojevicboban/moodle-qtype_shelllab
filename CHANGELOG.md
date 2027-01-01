@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 (2027010100), 2027-01-01
+
+- Graduated from beta to `MATURITY_STABLE` (1.0.0) alongside `filter_shelllab` 1.0.0.
+
 ## 0.8.1 (2026122800), 2026-12-28
 
 - Fixed **Load preset**: the preset was applied once more in the terminal, so every check was listed twice and the checks or files that the teacher removed came back for the student. Questions already saved with 0.8.0 are shown correctly too.
